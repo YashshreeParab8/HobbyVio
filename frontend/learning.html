@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learning &amp; Progress Tracker — HobbyVio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/learning.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">H</span>
+        <span>Hobbyvio</span>
+      </a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation">Menu</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="hobbies.html">Discover Hobbies</a></li>
+        <li><a href="learning.html" class="active">Learning Hub</a></li>
+        <li><a href="challenges.html">Challenges</a></li>
+        <li><a href="workshops.html">Workshops &amp; Stores</a></li>
+        <li><a href="profile.html">My Profile</a></li>
+        <li><a href="admin.html">Admin</a></li>
+      </ul>
+      <div class="nav-actions">
+        <div id="navGuestActions" style="display:flex;gap:0.5rem;">
+          <button type="button" class="btn btn-outline btn-sm" data-open-modal="loginModal">Sign In</button>
+          <button type="button" class="btn btn-primary btn-sm" data-open-modal="registerModal">Join Free</button>
+        </div>
+        <div id="navUserActions" style="display:none;align-items:center;gap:0.5rem;">
+          <a href="profile.html" class="user-pill">&#9679; <span id="navUserName">Member</span></a>
+          <button type="button" id="logoutBtn" class="btn btn-ghost btn-sm">Sign Out</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page Banner -->
+  <section class="page-banner">
+    <div class="container banner-row">
+      <div>
+        <span class="badge badge-sage">Module 2 • Learning &amp; Progress Tracking</span>
+        <h1 style="margin-top:0.5rem;">Structured Roadmaps &amp; Curated Tutorials</h1>
+        <p>Select a hobby roadmap, preview curated YouTube tutorials in a popup, and check off lessons to track your milestones.</p>
+      </div>
+      <div style="min-width:250px;">
+        <label for="roadmapHobbySelect" style="display:block;margin-bottom:0.35rem;">Active Hobby Roadmap</label>
+        <select id="roadmapHobbySelect">
+          <option value="watercolor">Watercolor Painting</option>
+          <option value="guitar">Acoustic Guitar</option>
+          <option value="sourdough">Sourdough Baking</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <!-- Progress Overview & Roadmap -->
+  <section class="section">
+    <div class="container">
+      <!-- Live Progress Box -->
+      <div class="card" style="margin-bottom:2rem;">
+        <div class="banner-row" style="margin-bottom:0.85rem;">
+          <div>
+            <h2 style="font-size:1.35rem;margin-bottom:0.2rem;">Your Roadmap Progress</h2>
+            <p id="learningProgressText" style="margin-bottom:0;font-weight:600;color:var(--accent-primary);">2 of 4 lessons completed (50%)</p>
+          </div>
+          <a href="challenges.html" class="btn btn-outline btn-sm">View Earned Milestones</a>
+        </div>
+        <div class="progress-wrap" style="height:12px;">
+          <div id="learningProgressBar" class="progress-fill" style="width:50%;"></div>
+        </div>
+      </div>
+
+      <!-- Roadmap 1: Watercolor Painting -->
+      <div data-roadmap-group="watercolor">
+        <div class="section-header">
+          <div>
+            <h2>Watercolor Painting Roadmap</h2>
+            <p>4 foundational lessons covering materials, washes, color mixing, and a finished botanical leaf study.</p>
+          </div>
+          <span class="badge badge-gold">Milestone: Botanical Mini-Print</span>
+        </div>
+
+        <div class="roadmap-list">
+          <div class="lesson-item">
+            <div class="lesson-left">
+              <input type="checkbox" class="lesson-check" data-lesson-id="wp-1" aria-label="Mark Lesson 1 complete" />
+              <div>
+                <div class="lesson-title">Lesson 1: Paper Weights, Brushes &amp; Water Control</div>
+                <p class="lesson-desc">Understand cold-press vs. hot-press paper and how water-to-pigment ratios affect flow.</p>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="btn btn-outline btn-sm"
+              data-open-tutorial
+              data-lesson-target="wp-1"
+              data-tutorial-title="Paper Weights, Brushes &amp; Water Control"
+              data-tutorial-creator="Studio Botanicals (YouTube Curated)"
+              data-tutorial-duration="14 mins"
+              data-tutorial-summary="Covers taping down 300gsm paper, loading round brushes, and practicing damp vs. wet puddle control."
+            >Watch Tutorial</button>
+          </div>
+
+          <div class="lesson-item">
+            <div class="lesson-left">
+              <input type="checkbox" class="lesson-check" data-lesson-id="wp-2" aria-label="Mark Lesson 2 complete" />
+              <div>
+                <div class="lesson-title">Lesson 2: Flat, Graded &amp; Wet-on-Wet Washes</div>
+                <p class="lesson-desc">Paint smooth skies and soft transitions without streaks or hard watermarks.</p>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="btn btn-outline btn-sm"
+              data-open-tutorial
+              data-lesson-target="wp-2"
+              data-tutorial-title="Flat, Graded &amp; Wet-on-Wet Washes"
+              data-tutorial-creator="Calm Palette Academy (YouTube Curated)"
+              data-tutorial-duration="19 mins"
+              data-tutorial-summary="Step-by-step angle tilts, bead control across paper, and soft edge blooms."
+            >Watch Tutorial</button>
+          </div>
+
+          <div class="lesson-item">
+            <div class="lesson-left">
+              <input type="checkbox" class="lesson-check" data-lesson-id="wp-3" aria-label="Mark Lesson 3 complete" />
+              <div>
+                <div class="lesson-title">Lesson 3: Mixing Natural Greens &amp; Warm Shadows</div>
+                <p class="lesson-desc">Mix natural olive, sage, and terracotta tones using just three primary pigments.</p>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="btn btn-outline btn-sm"
+              data-open-tutorial
+              data-lesson-target="wp-3"
+              data-tutorial-title="Mixing Natural Greens &amp; Warm Shadows"
+              data-tutorial-creator="Earth &amp; Pigment (YouTube Curated)"
+              data-tutorial-duration="16 mins"
+              data-tutorial-summary="Create a 12-swatch botanical palette and avoid muddy mixtures when layering glazes."
+            >Watch Tutorial</button>
+          </div>
+
+          <div class="lesson-item">
+            <div class="lesson-left">
+              <input type="checkbox" class="lesson-check" data-lesson-id="wp-4" aria-label="Mark Lesson 4 complete" />
+              <div>
+                <div class="lesson-title">Lesson 4: Milestone Project — Eucalyptus Branch Study</div>
+                <p class="lesson-desc">Combine light pencil layout, transparent leaf layers, and fine stem details into your first piece.</p>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="btn btn-primary btn-sm"
+              data-open-tutorial
+              data-lesson-target="wp-4"
+              data-tutorial-title="Eucalyptus Branch Study"
+              data-tutorial-creator="Studio Botanicals (YouTube Curated)"
+              data-tutorial-duration="24 mins"
+              data-tutorial-summary="Full guided paint-along from light graphite sketch to final dry-brush leaf highlights."
+            >Watch Tutorial</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Roadmap 2: Acoustic Guitar -->
+      <div data-roadmap-group="guitar" hidden>
+        <div class="section-header">
+          <div>
+            <h2>Acoustic Guitar Roadmap</h2>
+            <p>4 structured sessions to help beginners tune up, switch chords cleanly, and strum full songs.</p>
+          </div>
+          <span class="badge badge-gold">Milestone: First 3-Chord Song</span>
+        </div>
+
+        <div class="roadmap-list">
+          <div class="lesson-item">
+            <div class="lesson-left">
+              <input type="checkbox" class="lesson-check" data-lesson-id="ag-1" aria-label="Mark Guitar Lesson 1 complete" />
+              <div>
+                <div class="lesson-title">Lesson 1: Posture, Tuning &amp; Fretboard Basics</div>
+                <p class="lesson-desc">Learn standard EADGBE tuning, relaxed fretting thumb placement, and clean single notes.</p>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="btn btn-outline btn-sm"
+              data-open-tutorial
+              data-lesson-target="ag-1"
+              data-tutorial-title="Posture, Tuning &amp; Fretboard Basics"
+              data-tutorial-creator="Fretboard Foundations (YouTube Curated)"
+              data-tutorial-duration="12 mins"
+              data-tutorial-summary="Shows how to hold an acoustic guitar comfortably and tune accurately before every practice."
+            >Watch Tutorial</button>
+          </div>
+
+          <div class="lesson-item">
+            <div class="lesson-left">
+              <input type="checkbox" class="lesson-check" data-lesson-id="ag-2" aria-label="Mark Guitar Lesson 2 complete" />
+              <div>
+                <div class="lesson-title">Lesson 2: Open Chords — Em, C, G, and D</div>
+                <p class="lesson-desc">Shape four versatile open chords cleanly with zero string buzz.</p>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="btn btn-outline btn-sm"
+              data-open-tutorial
+              data-lesson-target="ag-2"
+              data-tutorial-title="Open Chords — Em, C, G, and D"
+              data-tutorial-creator="Fretboard Foundations (YouTube Curated)"
+              data-tutorial-duration="18 mins"
+              data-tutorial-summary="1-minute chord change drills to build smooth transitions between essential folk chords."
+            >Watch Tutorial</button>
+          </div>
+
+          <div class="lesson-item">
+            <div class="lesson-left">
+              <input type="checkbox" class="lesson-check" data-lesson-id="ag-3" aria-label="Mark Guitar Lesson 3 complete" />
+              <div>
+                <div class="lesson-title">Lesson 3: Steady Down-Up Strumming &amp; Metronome Timing</div>
+                <p class="lesson-desc">Keep your strumming wrist moving steadily on the beat while switching chords.</p>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="btn btn-outline btn-sm"
+              data-open-tutorial
+              data-lesson-target="ag-3"
+              data-tutorial-title="Steady Strumming &amp; Metronome Timing"
+              data-tutorial-creator="Acoustic Porch (YouTube Curated)"
+              data-tutorial-duration="15 mins"
+              data-tutorial-summary="Practice the classic D-DU-UDU pattern at 70 BPM and 90 BPM."
+            >Watch Tutorial</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Roadmap 3: Sourdough Baking -->
+      <div data-roadmap-group="sourdough" hidden>
+        <div class="section-header">
+          <div>
+            <h2>Sourdough Baking Roadmap</h2>
+            <p>3 focused guides from feeding an active starter to scoring and baking a golden country loaf.</p>
+          </div>
+          <span class="badge badge-gold">Milestone: First Country Loaf</span>
+        </div>
+
+        <div class="roadmap-list">
+          <div class="lesson-item">
+            <div class="lesson-left">
+              <input type="checkbox" class="lesson-check" data-lesson-id="sd-1" aria-label="Mark Sourdough Lesson 1 complete" />
+              <div>
+                <div class="lesson-title">Lesson 1: Starter Feeding Ratios &amp; Peak Readiness</div>
+                <p class="lesson-desc">Spot when your starter has doubled with airy domes and a pleasant yogurt aroma.</p>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="btn btn-outline btn-sm"
+              data-open-tutorial
+              data-lesson-target="sd-1"
+              data-tutorial-title="Starter Feeding Ratios &amp; Peak Readiness"
+              data-tutorial-creator="Warm Hearth Kitchen (YouTube Curated)"
+              data-tutorial-duration="11 mins"
+              data-tutorial-summary="1:2:2 feeding schedule, water temperature cues, and float-test guidance."
+            >Watch Tutorial</button>
+          </div>
+
+          <div class="lesson-item">
+            <div class="lesson-left">
+              <input type="checkbox" class="lesson-check" data-lesson-id="sd-2" aria-label="Mark Sourdough Lesson 2 complete" />
+              <div>
+                <div class="lesson-title">Lesson 2: Autolyse, Stretch &amp; Fold, and Bulk Fermentation</div>
+                <p class="lesson-desc">Develop strong dough structure gently without heavy stand-mixer kneading.</p>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="btn btn-outline btn-sm"
+              data-open-tutorial
+              data-lesson-target="sd-2"
+              data-tutorial-title="Autolyse &amp; Bulk Fermentation"
+              data-tutorial-creator="Warm Hearth Kitchen (YouTube Curated)"
+              data-tutorial-duration="21 mins"
+              data-tutorial-summary="Visual signs that bulk fermentation is ready for shaping."
+            >Watch Tutorial</button>
+          </div>
+
+          <div class="lesson-item">
+            <div class="lesson-left">
+              <input type="checkbox" class="lesson-check" data-lesson-id="sd-3" aria-label="Mark Sourdough Lesson 3 complete" />
+              <div>
+                <div class="lesson-title">Lesson 3: Shaping, Scoring &amp; Dutch Oven Bake</div>
+                <p class="lesson-desc">Build surface tension, score a clean ear, and bake with steam for a blistered crust.</p>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="btn btn-primary btn-sm"
+              data-open-tutorial
+              data-lesson-target="sd-3"
+              data-tutorial-title="Shaping, Scoring &amp; Dutch Oven Bake"
+              data-tutorial-creator="Warm Hearth Kitchen (YouTube Curated)"
+              data-tutorial-duration="17 mins"
+              data-tutorial-summary="Covers cold-proofing overnight and baking covered vs. uncovered temperatures."
+            >Watch Tutorial</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Curated Resources Shelf -->
+  <section class="section section-subtle">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2>Curated Learning Resources</h2>
+          <p>Handpicked YouTube playlists, printable practice sheets, and reference guides across hobbies.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <span class="badge badge-sage">Video Guide</span>
+              <span class="badge badge-neutral">18 mins</span>
+            </div>
+            <h3>Color Mixing Wheel Explained</h3>
+            <p>Visual demonstration on creating muted earth tones using warm and cool primaries.</p>
+          </div>
+          <div class="card-actions">
+            <button
+              type="button"
+              class="btn btn-outline btn-sm btn-block"
+              data-open-tutorial
+              data-tutorial-title="Color Mixing Wheel Explained"
+              data-tutorial-creator="Earth &amp; Pigment (YouTube Curated)"
+              data-tutorial-duration="18 mins"
+              data-tutorial-summary="Learn split-primary palettes and how complementary pigments neutralize bright colors naturally."
+            >Open Preview Popup</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <span class="badge badge-warm">Practice Sheet</span>
+              <span class="badge badge-neutral">Beginner</span>
+            </div>
+            <h3>15-Minute Daily Chord Routine</h3>
+            <p>Structured warm-up sequence for finger independence and smooth chord switching.</p>
+          </div>
+          <div class="card-actions">
+            <button
+              type="button"
+              class="btn btn-outline btn-sm btn-block"
+              data-open-tutorial
+              data-tutorial-title="15-Minute Daily Chord Routine"
+              data-tutorial-creator="Fretboard Foundations (YouTube Curated)"
+              data-tutorial-duration="15 mins"
+              data-tutorial-summary="5 minutes finger stretching, 5 minutes chord transitions, 5 minutes metronome strumming."
+            >Open Preview Popup</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <span class="badge badge-gold">Reference Guide</span>
+              <span class="badge badge-neutral">Checklist</span>
+            </div>
+            <h3>Beginner Photography Exposure Cheat Sheet</h3>
+            <p>Quick reference comparing aperture, shutter speed, and ISO in outdoor daylight.</p>
+          </div>
+          <div class="card-actions">
+            <button
+              type="button"
+              class="btn btn-outline btn-sm btn-block"
+              data-open-tutorial
+              data-tutorial-title="Exposure Triangle Cheat Sheet"
+              data-tutorial-creator="Lens &amp; Light (YouTube Curated)"
+              data-tutorial-duration="13 mins"
+              data-tutorial-summary="Practical outdoor examples showing motion freeze, shallow depth of field, and low-light balance."
+            >Open Preview Popup</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>&copy; 2026 Hobbyvio • Module 2: Learning &amp; Progress Tracking</span>
+        <span><a href="challenges.html">Earn Challenge Badges &rarr;</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Tutorial Preview Modal -->
+  <div id="tutorialModal" class="modal-overlay" aria-hidden="true" role="dialog" aria-labelledby="tutorialModalTitle">
+    <div class="modal-box modal-lg">
+      <div class="modal-header">
+        <h3 id="tutorialModalTitle">Tutorial Preview</h3>
+        <button type="button" class="modal-close" data-close-modal="tutorialModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="video-placeholder">
+          <div style="font-size:2.2rem;margin-bottom:0.4rem;">&#9654;</div>
+          <strong id="tutorialModalCreator">Curated YouTube Tutorial</strong>
+          <span style="font-size:0.88rem;color:rgba(255,255,255,0.8);">Video player frame ready for backend/YouTube embed integration</span>
+        </div>
+        <div style="display:flex;gap:0.5rem;margin-bottom:0.85rem;">
+          <span class="badge badge-sage">Curated Resource</span>
+          <span id="tutorialModalDuration" class="badge badge-gold">15 mins</span>
+        </div>
+        <p id="tutorialModalSummary" style="margin-bottom:0;"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close-modal="tutorialModal">Close</button>
+        <button type="button" id="tutorialMarkCompleteBtn" class="btn btn-primary">Mark Lesson Complete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+  <div id="loginModal" class="modal-overlay" aria-hidden="true" role="dialog" aria-labelledby="loginModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="loginModalTitle">Sign In to Hobbyvio</h3>
+        <button type="button" class="modal-close" data-close-modal="loginModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="loginForm">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="loginEmail">Email Address</label>
+            <input type="email" id="loginEmail" name="email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" name="password" placeholder="Enter password" required />
+          </div>
+          <p style="font-size:0.86rem;margin-bottom:0;">New to Hobbyvio? <a href="#" data-switch-modal="registerModal">Create an account</a></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal="loginModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Sign In</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Register Modal -->
+  <div id="registerModal" class="modal-overlay" aria-hidden="true" role="dialog" aria-labelledby="registerModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="registerModalTitle">Create Your Hobbyvio Account</h3>
+        <button type="button" class="modal-close" data-close-modal="registerModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="registerForm">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="regName">Full Name</label>
+            <input type="text" id="regName" name="fullName" placeholder="Your name" required />
+          </div>
+          <div class="form-group">
+            <label for="regEmail">Email Address</label>
+            <input type="email" id="regEmail" name="email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="regSkill">Preferred Starting Level</label>
+            <select id="regSkill" name="skill">
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Interests</label>
+            <div class="checkbox-row">
+              <label class="checkbox-item"><input type="checkbox" name="interests" value="Arts &amp; Crafts" checked /> Arts &amp; Crafts</label>
+              <label class="checkbox-item"><input type="checkbox" name="interests" value="Music" /> Music</label>
+              <label class="checkbox-item"><input type="checkbox" name="interests" value="Culinary" /> Culinary</label>
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:0.4rem;">
+            <label for="regPass">Password</label>
+            <input type="password" id="regPass" name="password" placeholder="Create a password" required />
+          </div>
+          <p style="font-size:0.86rem;margin-bottom:0;">Already registered? <a href="#" data-switch-modal="loginModal">Sign in here</a></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal="registerModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Account</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
