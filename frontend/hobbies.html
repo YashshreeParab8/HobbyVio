@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Discover Hobbies — HobbyVio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">H</span>
+        <span>Hobbyvio</span>
+      </a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation">Menu</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="hobbies.html" class="active">Discover Hobbies</a></li>
+        <li><a href="learning.html">Learning Hub</a></li>
+        <li><a href="challenges.html">Challenges</a></li>
+        <li><a href="workshops.html">Workshops &amp; Stores</a></li>
+        <li><a href="profile.html">My Profile</a></li>
+        <li><a href="admin.html">Admin</a></li>
+      </ul>
+      <div class="nav-actions">
+        <div id="navGuestActions" style="display:flex;gap:0.5rem;">
+          <button type="button" class="btn btn-outline btn-sm" data-open-modal="loginModal">Sign In</button>
+          <button type="button" class="btn btn-primary btn-sm" data-open-modal="registerModal">Join Free</button>
+        </div>
+        <div id="navUserActions" style="display:none;align-items:center;gap:0.5rem;">
+          <a href="profile.html" class="user-pill">&#9679; <span id="navUserName">Member</span></a>
+          <button type="button" id="logoutBtn" class="btn btn-ghost btn-sm">Sign Out</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page Banner -->
+  <section class="page-banner">
+    <div class="container banner-row">
+      <div>
+        <span class="badge badge-sage">Module 1 • Hobby Discovery</span>
+        <h1 style="margin-top:0.5rem;">Explore Hobbies by Interest &amp; Skill Level</h1>
+        <p>Search curated hobby guides, filter by category or experience level, inspect starter kits, and save your favourites.</p>
+      </div>
+      <a href="profile.html" class="btn btn-outline">View Saved Hobbies</a>
+    </div>
+  </section>
+
+  <!-- Filter & Directory Section -->
+  <section class="section">
+    <div class="container">
+      <div class="filter-bar">
+        <div class="form-group">
+          <label for="hobbySearch">Search Hobbies</label>
+          <input type="search" id="hobbySearch" placeholder="Search e.g. watercolor, guitar, sourdough..." />
+        </div>
+        <div class="form-group">
+          <label for="hobbyCategoryFilter">Category</label>
+          <select id="hobbyCategoryFilter">
+            <option value="all">All Categories</option>
+            <option value="Arts & Crafts">Arts &amp; Crafts</option>
+            <option value="Music">Music</option>
+            <option value="Culinary">Culinary</option>
+            <option value="Photography">Photography</option>
+            <option value="Gardening">Gardening</option>
+            <option value="Makers & DIY">Makers &amp; DIY</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="hobbySkillFilter">Skill Level</label>
+          <select id="hobbySkillFilter">
+            <option value="all">All Skill Levels</option>
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Advanced">Advanced</option>
+          </select>
+        </div>
+        <button type="button" id="resetHobbyFilters" class="btn btn-outline">Reset</button>
+      </div>
+
+      <p id="hobbyResultCount" style="font-weight:600;margin-bottom:1.25rem;color:var(--text-primary);">Showing 9 hobbies</p>
+
+      <div class="grid-3">
+        <!-- Card 1 -->
+        <article class="card" data-hobby-card data-title="Watercolor Painting" data-category="Arts & Crafts" data-skill="Beginner" data-desc="Learn wash control, wet-on-wet pigment blending, and botanical sketching with simple brush techniques.">
+          <div>
+            <div class="card-top">
+              <div class="card-icon">&#127912;</div>
+              <span class="badge badge-sage">Arts &amp; Crafts</span>
+            </div>
+            <h3>Watercolor Painting</h3>
+            <p>Learn wash control, wet-on-wet pigment blending, and botanical sketching with simple brush techniques.</p>
+            <div class="card-meta">
+              <span class="badge badge-gold">Beginner</span>
+              <span>3 hrs / week</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="fav-btn" data-fav-hobby="Watercolor Painting">&#9825; Save</button>
+            <button
+              type="button"
+              class="btn btn-primary btn-sm"
+              data-open-hobby
+              data-title="Watercolor Painting"
+              data-category="Arts &amp; Crafts"
+              data-skill="Beginner"
+              data-time="3 hrs / week"
+              data-desc="Learn wash control, wet-on-wet pigment blending, and botanical sketching using accessible student-grade pans and cotton paper."
+              data-gear="300gsm Cold-Press Paper Pad|Round Brushes (Size 4, 8)|12-Pan Watercolor Set|Masking Tape &amp; Water Jars"
+            >View Details</button>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="card" data-hobby-card data-title="Acoustic Guitar" data-category="Music" data-skill="Beginner" data-desc="Master open chords, strumming patterns, fingerstyle rhythm, and your first acoustic songs.">
+          <div>
+            <div class="card-top">
+              <div class="card-icon">&#127928;</div>
+              <span class="badge badge-sage">Music</span>
+            </div>
+            <h3>Acoustic Guitar</h3>
+            <p>Master open chords, strumming patterns, fingerstyle rhythm, and your first acoustic songs.</p>
+            <div class="card-meta">
+              <span class="badge badge-gold">Beginner</span>
+              <span>20 mins / day</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="fav-btn" data-fav-hobby="Acoustic Guitar">&#9825; Save</button>
+            <button
+              type="button"
+              class="btn btn-primary btn-sm"
+              data-open-hobby
+              data-title="Acoustic Guitar"
+              data-category="Music"
+              data-skill="Beginner"
+              data-time="20 mins / day"
+              data-desc="Build finger strength and rhythm steadily through open major/minor chords, chord transitions, and classic folk strumming."
+              data-gear="6-String Acoustic Guitar|Clip-on Chromatic Tuner|Medium Guitar Picks (0.73mm)|Capo &amp; Spare String Set"
+            >View Details</button>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="card" data-hobby-card data-title="Sourdough Baking" data-category="Culinary" data-skill="Intermediate" data-desc="Cultivate a natural levain starter, fold artisan dough, and bake crusty loaves in a Dutch oven.">
+          <div>
+            <div class="card-top">
+              <div class="card-icon">&#127838;</div>
+              <span class="badge badge-warm">Culinary</span>
+            </div>
+            <h3>Sourdough Baking</h3>
+            <p>Cultivate a natural levain starter, fold artisan dough, and bake crusty loaves in a Dutch oven.</p>
+            <div class="card-meta">
+              <span class="badge badge-neutral">Intermediate</span>
+              <span>Weekend project</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="fav-btn" data-fav-hobby="Sourdough Baking">&#9825; Save</button>
+            <button
+              type="button"
+              class="btn btn-primary btn-sm"
+              data-open-hobby
+              data-title="Sourdough Baking"
+              data-category="Culinary"
+              data-skill="Intermediate"
+              data-time="Weekend project"
+              data-desc="Understand fermentation timing, hydration percentages, stretch-and-fold gluten development, and steam baking."
+              data-gear="Digital Kitchen Scale|Banneton Proofing Basket|Cast Iron Dutch Oven|Bench Scraper &amp; Bread Lame"
+            >View Details</button>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="card" data-hobby-card data-title="Street & Portrait Photography" data-category="Photography" data-skill="Beginner" data-desc="Compose compelling frames using natural light, exposure triangles, and storytelling angles.">
+          <div>
+            <div class="card-top">
+              <div class="card-icon">&#128247;</div>
+              <span class="badge badge-sage">Photography</span>
+            </div>
+            <h3>Street &amp; Portrait Photography</h3>
+            <p>Compose compelling frames using natural light, exposure triangles, and storytelling angles.</p>
+            <div class="card-meta">
+              <span class="badge badge-gold">Beginner</span>
+              <span>2-4 hrs / week</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="fav-btn" data-fav-hobby="Street &amp; Portrait Photography">&#9825; Save</button>
+            <button
+              type="button"
+              class="btn btn-primary btn-sm"
+              data-open-hobby
+              data-title="Street &amp; Portrait Photography"
+              data-category="Photography"
+              data-skill="Beginner"
+              data-time="2-4 hrs / week"
+              data-desc="Start with any smartphone or mirrorless camera to master framing, golden-hour lighting, shutter speed, and candid visual storytelling."
+              data-gear="Smartphone or Entry DSLR/Mirrorless|35mm or 50mm Prime Lens (Optional)|Microfiber Lens Cloth|SD Card &amp; Wrist Strap"
+            >View Details</button>
+          </div>
+        </article>
+
+        <!-- Card 5 -->
+        <article class="card" data-hobby-card data-title="Balcony Herb Gardening" data-category="Gardening" data-skill="Beginner" data-desc="Grow basil, mint, rosemary, and cherry tomatoes in compact terracotta pots with simple watering routines.">
+          <div>
+            <div class="card-top">
+              <div class="card-icon">&#127793;</div>
+              <span class="badge badge-sage">Gardening</span>
+            </div>
+            <h3>Balcony Herb Gardening</h3>
+            <p>Grow basil, mint, rosemary, and cherry tomatoes in compact terracotta pots with simple watering routines.</p>
+            <div class="card-meta">
+              <span class="badge badge-gold">Beginner</span>
+              <span>15 mins / day</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="fav-btn" data-fav-hobby="Balcony Herb Gardening">&#9825; Save</button>
+            <button
+              type="button"
+              class="btn btn-primary btn-sm"
+              data-open-hobby
+              data-title="Balcony Herb Gardening"
+              data-category="Gardening"
+              data-skill="Beginner"
+              data-time="15 mins / day"
+              data-desc="Learn sunlight mapping, well-draining potting mixes, pruning techniques, and organic compost feeding for home balconies."
+              data-gear="Terracotta Pots with Drainage|Organic Potting Soil &amp; Cocopeat|Hand Trowel &amp; Pruning Shears|Heirloom Herb Seeds"
+            >View Details</button>
+          </div>
+        </article>
+
+        <!-- Card 6 -->
+        <article class="card" data-hobby-card data-title="Hand-Built Pottery" data-category="Arts & Crafts" data-skill="Intermediate" data-desc="Shape pinch pots, coil vessels, and glazed mugs using air-dry or kiln stoneware clay.">
+          <div>
+            <div class="card-top">
+              <div class="card-icon">&#127994;</div>
+              <span class="badge badge-warm">Arts &amp; Crafts</span>
+            </div>
+            <h3>Hand-Built Pottery</h3>
+            <p>Shape pinch pots, coil vessels, and glazed mugs using air-dry or kiln stoneware clay.</p>
+            <div class="card-meta">
+              <span class="badge badge-neutral">Intermediate</span>
+              <span>3 hrs / week</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="fav-btn" data-fav-hobby="Hand-Built Pottery">&#9825; Save</button>
+            <button
+              type="button"
+              class="btn btn-primary btn-sm"
+              data-open-hobby
+              data-title="Hand-Built Pottery"
+              data-category="Arts &amp; Crafts"
+              data-skill="Intermediate"
+              data-time="3 hrs / week"
+              data-desc="Explore slab building, scoring and slipping joints, surface carving, and working with local community firing studios."
+              data-gear="Stoneware or Air-Dry Clay (2 kg)|Wooden Modeling Ribs &amp; Wire Cutter|Canvas Work Mat|Sponge &amp; Apron"
+            >View Details</button>
+          </div>
+        </article>
+
+        <!-- Card 7 -->
+        <article class="card" data-hobby-card data-title="Calligraphy & Brush Lettering" data-category="Arts & Crafts" data-skill="Beginner" data-desc="Practice thick downstrokes, thin upstrokes, and modern letterforms for cards and journals.">
+          <div>
+            <div class="card-top">
+              <div class="card-icon">&#9999;</div>
+              <span class="badge badge-sage">Arts &amp; Crafts</span>
+            </div>
+            <h3>Calligraphy &amp; Brush Lettering</h3>
+            <p>Practice thick downstrokes, thin upstrokes, and modern letterforms for cards and journals.</p>
+            <div class="card-meta">
+              <span class="badge badge-gold">Beginner</span>
+              <span>2 hrs / week</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="fav-btn" data-fav-hobby="Calligraphy &amp; Brush Lettering">&#9825; Save</button>
+            <button
+              type="button"
+              class="btn btn-primary btn-sm"
+              data-open-hobby
+              data-title="Calligraphy &amp; Brush Lettering"
+              data-category="Arts &amp; Crafts"
+              data-skill="Beginner"
+              data-time="2 hrs / week"
+              data-desc="Build muscle memory with foundational strokes, bounce lettering layouts, and greeting card composition."
+              data-gear="Fudenosuke or Tombow Brush Pens|Smooth Marker Practice Pad|Ruler &amp; Light Pencil|Dot-Grid Journal"
+            >View Details</button>
+          </div>
+        </article>
+
+        <!-- Card 8 -->
+        <article class="card" data-hobby-card data-title="Woodcarving & Spoon Making" data-category="Makers & DIY" data-skill="Advanced" data-desc="Whittle functional wooden spoons and small relief carvings safely with hand knives and gouges.">
+          <div>
+            <div class="card-top">
+              <div class="card-icon">&#129683;</div>
+              <span class="badge badge-warm">Makers &amp; DIY</span>
+            </div>
+            <h3>Woodcarving &amp; Spoon Making</h3>
+            <p>Whittle functional wooden spoons and small relief carvings safely with hand knives and gouges.</p>
+            <div class="card-meta">
+              <span class="badge badge-neutral">Advanced</span>
+              <span>4 hrs / week</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="fav-btn" data-fav-hobby="Woodcarving &amp; Spoon Making">&#9825; Save</button>
+            <button
+              type="button"
+              class="btn btn-primary btn-sm"
+              data-open-hobby
+              data-title="Woodcarving &amp; Spoon Making"
+              data-category="Makers &amp; DIY"
+              data-skill="Advanced"
+              data-time="4 hrs / week"
+              data-desc="Learn wood grain direction, safe knife grips, hook-knife bowl hollowing, and food-safe walnut oil finishing."
+              data-gear="Basswood Blanks|Sloyd Carving Knife &amp; Hook Knife|Cut-Resistant Carving Gloves|Leather Strop &amp; Compound"
+            >View Details</button>
+          </div>
+        </article>
+
+        <!-- Card 9 -->
+        <article class="card" data-hobby-card data-title="Manual Pour-Over Coffee" data-category="Culinary" data-skill="Beginner" data-desc="Dial in grind size, water temperature, and bloom timing for clean, flavorful single-origin coffee.">
+          <div>
+            <div class="card-top">
+              <div class="card-icon">&#9749;</div>
+              <span class="badge badge-warm">Culinary</span>
+            </div>
+            <h3>Manual Pour-Over Coffee</h3>
+            <p>Dial in grind size, water temperature, and bloom timing for clean, flavorful single-origin coffee.</p>
+            <div class="card-meta">
+              <span class="badge badge-gold">Beginner</span>
+              <span>10 mins / day</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="fav-btn" data-fav-hobby="Manual Pour-Over Coffee">&#9825; Save</button>
+            <button
+              type="button"
+              class="btn btn-primary btn-sm"
+              data-open-hobby
+              data-title="Manual Pour-Over Coffee"
+              data-category="Culinary"
+              data-skill="Beginner"
+              data-time="10 mins / day"
+              data-desc="Explore roast profiles, V60 spiral pouring techniques, and tasting notes across regional coffee beans."
+              data-gear="Ceramic V60 Dripper &amp; Paper Filters|Gooseneck Kettle|Burr Hand Grinder|Digital Brew Scale"
+            >View Details</button>
+          </div>
+        </article>
+      </div>
+
+      <div id="hobbyEmptyState" class="empty-state" style="display:none;margin-top:1.5rem;">
+        <h3>No matching hobbies found</h3>
+        <p>Try clearing a filter or searching with another keyword.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>&copy; 2026 Hobbyvio • Module 1: User &amp; Hobby Discovery</span>
+        <span><a href="learning.html">Continue to Learning Hub &rarr;</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Hobby Detail Modal -->
+  <div id="hobbyDetailModal" class="modal-overlay" aria-hidden="true" role="dialog" aria-labelledby="hobbyModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="hobbyModalTitle">Hobby Details</h3>
+        <button type="button" class="modal-close" data-close-modal="hobbyDetailModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.9rem;">
+          <span id="hobbyModalCategory" class="badge badge-sage">Category</span>
+          <span id="hobbyModalSkill" class="badge badge-gold">Skill Level</span>
+          <span id="hobbyModalTime" class="badge badge-neutral">Time</span>
+        </div>
+        <p id="hobbyModalDesc"></p>
+        <h4 style="font-size:1rem;margin-bottom:0.45rem;">Recommended Starter Kit</h4>
+        <ul id="hobbyModalGear" style="color:var(--text-secondary);font-size:0.93rem;"></ul>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="hobbyModalFavBtn" class="fav-btn" data-fav-hobby="">&#9825; Save</button>
+        <a href="learning.html" class="btn btn-primary">Go to Learning Roadmap</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+  <div id="loginModal" class="modal-overlay" aria-hidden="true" role="dialog" aria-labelledby="loginModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="loginModalTitle">Sign In to Hobbyvio</h3>
+        <button type="button" class="modal-close" data-close-modal="loginModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="loginForm">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="loginEmail">Email Address</label>
+            <input type="email" id="loginEmail" name="email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" name="password" placeholder="Enter password" required />
+          </div>
+          <p style="font-size:0.86rem;margin-bottom:0;">New to Hobbyvio? <a href="#" data-switch-modal="registerModal">Create an account</a></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal="loginModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Sign In</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Register Modal -->
+  <div id="registerModal" class="modal-overlay" aria-hidden="true" role="dialog" aria-labelledby="registerModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="registerModalTitle">Create Your Hobbyvio Account</h3>
+        <button type="button" class="modal-close" data-close-modal="registerModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="registerForm">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="regName">Full Name</label>
+            <input type="text" id="regName" name="fullName" placeholder="e.g., Sanskruti More" required />
+          </div>
+          <div class="form-group">
+            <label for="regEmail">Email Address</label>
+            <input type="email" id="regEmail" name="email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="regSkill">Preferred Starting Level</label>
+            <select id="regSkill" name="skill">
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Interests</label>
+            <div class="checkbox-row">
+              <label class="checkbox-item"><input type="checkbox" name="interests" value="Arts &amp; Crafts" checked /> Arts &amp; Crafts</label>
+              <label class="checkbox-item"><input type="checkbox" name="interests" value="Music" /> Music</label>
+              <label class="checkbox-item"><input type="checkbox" name="interests" value="Culinary" /> Culinary</label>
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:0.4rem;">
+            <label for="regPass">Password</label>
+            <input type="password" id="regPass" name="password" placeholder="Create a password" required />
+          </div>
+          <p style="font-size:0.86rem;margin-bottom:0;">Already registered? <a href="#" data-switch-modal="loginModal">Sign in here</a></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal="registerModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Account</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
