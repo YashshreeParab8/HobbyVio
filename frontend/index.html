@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HobbyVio — Dive In and Explore Your Hobbies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">H</span>
+        <span>HobbyVio</span>
+      </a>
+
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation">Menu</button>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="hobbies.html">Discover Hobbies</a></li>
+        <li><a href="learning.html">Learning Hub</a></li>
+        <li><a href="challenges.html">Challenges</a></li>
+        <li><a href="workshops.html">Workshops &amp; Stores</a></li>
+        <li><a href="profile.html">My Profile</a></li>
+        <li><a href="admin.html">Admin</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <div id="navGuestActions" style="display:flex;gap:0.5rem;">
+          <button type="button" class="btn btn-outline btn-sm" data-open-modal="loginModal">Sign In</button>
+          <button type="button" class="btn btn-primary btn-sm" data-open-modal="registerModal">Join Free</button>
+        </div>
+        <div id="navUserActions" style="display:none;align-items:center;gap:0.5rem;">
+          <a href="profile.html" class="user-pill">&#9679; <span id="navUserName">Member</span></a>
+          <button type="button" id="logoutBtn" class="btn btn-ghost btn-sm">Sign Out</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section (Behance #4C4185 Backdrop) -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-eyebrow">Centralized Hobby Workspace</span>
+        <h1 class="hero-display">Dive in and explore your hobbies today!</h1>
+        <p class="hero-lead">
+          Your calm gateway to discovering crafts, following structured roadmaps,
+          tracking completed lessons, joining challenges, and finding local workshops.
+        </p>
+
+        <div class="hobby-chip-row">
+          <span class="hobby-chip-label">Quick Preview:</span>
+          <button
+            type="button"
+            class="hobby-chip"
+            data-open-hobby
+            data-title="Watercolor Painting"
+            data-category="Arts &amp; Crafts"
+            data-skill="Beginner"
+            data-time="3 hrs / week"
+            data-desc="Learn wash control, wet-on-wet pigment blending, and botanical sketching using accessible student-grade pans and cotton paper."
+            data-gear="300gsm Cold-Press Paper Pad|Round Brushes (Size 4, 8)|12-Pan Watercolor Set|Masking Tape &amp; Water Jars"
+          >Watercolor</button>
+          <button
+            type="button"
+            class="hobby-chip"
+            data-open-hobby
+            data-title="Acoustic Guitar"
+            data-category="Music"
+            data-skill="Beginner"
+            data-time="20 mins / day"
+            data-desc="Build finger strength and rhythm steadily through open major/minor chords, chord transitions, and classic folk strumming."
+            data-gear="6-String Acoustic Guitar|Clip-on Chromatic Tuner|Medium Guitar Picks (0.73mm)|Capo &amp; Spare String Set"
+          >Acoustic Guitar</button>
+          <button
+            type="button"
+            class="hobby-chip"
+            data-open-hobby
+            data-title="Sourdough Baking"
+            data-category="Culinary"
+            data-skill="Intermediate"
+            data-time="Weekend project"
+            data-desc="Understand fermentation timing, hydration percentages, stretch-and-fold gluten development, and steam baking."
+            data-gear="Digital Kitchen Scale|Banneton Proofing Basket|Cast Iron Dutch Oven|Bench Scraper &amp; Bread Lame"
+          >Sourdough</button>
+          <button
+            type="button"
+            class="hobby-chip"
+            data-open-hobby
+            data-title="Street &amp; Portrait Photography"
+            data-category="Photography"
+            data-skill="Beginner"
+            data-time="2-4 hrs / week"
+            data-desc="Start with any smartphone or mirrorless camera to master framing, golden-hour lighting, shutter speed, and candid visual storytelling."
+            data-gear="Smartphone or Entry DSLR/Mirrorless|35mm or 50mm Prime Lens (Optional)|Microfiber Lens Cloth|SD Card &amp; Wrist Strap"
+          >Photography</button>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <strong>Explore</strong>
+            <span>Try something new</span>
+          </div>
+          <div class="hero-stat">
+            <strong>Learn</strong>
+            <span>Guided roadmaps</span>
+          </div>
+          <div class="hero-stat">
+            <strong>Connect</strong>
+            <span>Workshops &amp; stores</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-collage">
+        <!-- Top Staggered Card: Pottery Wheel -->
+        <article class="collage-card collage-card-top">
+          <img class="collage-art" src="pottery.png" alt="Hands shaping clay on a pottery wheel" />
+          <div class="collage-caption">
+            <div>
+              <strong>Hand-Built &amp; Wheel Pottery</strong>
+              <div><span>Arts &amp; Crafts • Intermediate</span></div>
+            </div>
+            <button
+              type="button"
+              class="btn btn-outline btn-sm"
+              data-open-hobby
+              data-title="Hand-Built Pottery"
+              data-category="Arts &amp; Crafts"
+              data-skill="Intermediate"
+              data-time="3 hrs / week"
+              data-desc="Explore slab building, wheel centering, scoring and slipping joints, and surface carving with local community studios."
+              data-gear="Stoneware or Air-Dry Clay (2 kg)|Wooden Modeling Ribs &amp; Wire Cutter|Canvas Work Mat|Sponge &amp; Apron"
+            >Preview</button>
+          </div>
+        </article>
+
+        <!-- Bottom Staggered Card: Easel Painting -->
+        <article class="collage-card collage-card-bottom">
+          <img class="collage-art" src="painting.png" alt="Artist painting on a canvas easel" />
+          <div class="collage-caption">
+            <div>
+              <strong>Watercolor &amp; Studio Painting</strong>
+              <div><span>Arts &amp; Crafts • Beginner</span></div>
+            </div>
+            <button
+              type="button"
+              class="btn btn-primary btn-sm"
+              data-open-tutorial
+              data-tutorial-title="Paper Weights, Brushes &amp; Water Control"
+              data-tutorial-creator="Studio Botanicals (YouTube Curated)"
+              data-tutorial-duration="14 mins"
+              data-tutorial-summary="Covers taping down 300gsm paper, loading round brushes, and practicing damp vs. wet puddle control."
+            >Watch Intro</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: Behance Bento Feature Grid -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2>Grow Your Skills, Learn from Anywhere</h2>
+          <p>Structured modules built to help you stay consistent, learn practically, and connect locally.</p>
+        </div>
+        <a href="hobbies.html" class="explore-arrow-link">Explore Now &rarr;</a>
+      </div>
+
+      <!-- Wide Green Bento Card -->
+      <article class="bento-wide theme-green">
+        <div>
+          <span class="badge badge-success" style="margin-bottom:0.65rem;">Module 4 • Community Engagement</span>
+          <h3>Challenges, Points &amp; Milestone Badges</h3>
+          <p style="margin-bottom:0;">
+            Stay motivated with themed hobby challenges like our 30-Day Sketchbook Habit.
+            Log daily progress, collect points, and unlock badges alongside fellow learners.
+          </p>
+        </div>
+        <div style="background:#FFFFFF;padding:1.15rem;border-radius:12px;border:1px solid #9ED6B5;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.4rem;">
+            <strong style="font-size:0.95rem;">30-Day Sketchbook Habit</strong>
+            <span class="badge badge-sage">+150 pts</span>
+          </div>
+          <div class="progress-wrap" style="margin-bottom:0.85rem;">
+            <div class="progress-fill" style="width:45%;"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:0.5rem;">
+            <a href="challenges.html" class="btn btn-outline btn-sm">All Badges</a>
+            <button
+              type="button"
+              class="btn btn-primary btn-sm"
+              data-open-challenge
+              data-challenge-title="30-Day Sketchbook Habit"
+              data-challenge-reward="150 Points + Sketchbook Streak Badge"
+              data-challenge-duration="30 Days"
+              data-challenge-rules="Create one quick 15-minute sketch per day for 30 days. Focus on observation rather than perfection, and log milestones as you go."
+            >Inspect Challenge</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2-Column Split Bento Cards (Indigo & Coral) -->
+      <div class="grid-2">
+        <article class="bento-box theme-indigo">
+          <div>
+            <span class="badge badge-gold" style="background:#FFFFFF;margin-bottom:0.65rem;">Module 2 • Learning Tracker</span>
+            <h3>Curated Roadmaps &amp; Lesson Tracking</h3>
+            <p>
+              Follow curated YouTube tutorials in sequence, monitor completed lessons, and hit clear skill milestones without getting lost in endless playlists.
+            </p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:0.5rem;">
+            <a href="learning.html" class="btn btn-indigo btn-sm">Open Roadmaps</a>
+            <button
+              type="button"
+              class="btn btn-outline btn-sm"
+              data-open-tutorial
+              data-lesson-target="wp-1"
+              data-tutorial-title="Paper Weights, Brushes &amp; Water Control"
+              data-tutorial-creator="Studio Botanicals (YouTube Curated)"
+              data-tutorial-duration="14 mins"
+              data-tutorial-summary="Covers taping down 300gsm paper, loading round brushes, and practicing damp vs. wet puddle control."
+            >Preview Lesson 1</button>
+          </div>
+        </article>
+
+        <article class="bento-box theme-coral">
+          <div>
+            <span class="badge badge-warm" style="background:#FFFFFF;margin-bottom:0.65rem;">Module 4 • Workshops &amp; Stores</span>
+            <h3>Hands-On Classes &amp; Local Supply Shops</h3>
+            <p>
+              Reserve seats in weekend craft workshops around Pune and locate trusted local stores for clay, watercolor paper, acoustic strings, and baking tools.
+            </p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:0.5rem;">
+            <button
+              type="button"
+              class="btn btn-indigo btn-sm"
+              data-open-workshop
+              data-workshop-title="Wheel-Thrown Pottery Basics"
+              data-workshop-host="Meera Kulkarni (Ceramicist)"
+              data-workshop-schedule="Saturday, 10:30 AM - 1:30 PM"
+              data-workshop-location="Kothrud Craft Studio, Pune"
+              data-workshop-fee="&#8377;850 (Clay &amp; firing included)"
+            >Reserve Pottery Seat</button>
+            <button
+              type="button"
+              class="btn btn-outline btn-sm"
+              data-open-store
+              data-store-name="Kala Kendra Fine Art Supplies"
+              data-store-area="Fergusson College Road, Pune"
+              data-store-hours="Mon - Sun, 10:00 AM - 8:30 PM"
+              data-store-specialty="Watercolor papers, artist brushes, stoneware clay, calligraphy inks"
+              data-store-contact="+91 98230 11223"
+            >Local Store Info</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  
