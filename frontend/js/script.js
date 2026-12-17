@@ -10,7 +10,9 @@
   /* ------------------------------------------------------------------------
      0. Constants, helpers & state
      ------------------------------------------------------------------------ */
-  const STORAGE_KEY = "hobbyvio_demo_state_v2";
+  const API_AUTH = "http://localhost:8081/api/auth";
+  const API_ADMIN = "http://localhost:8081/api/admin";
+    const STORAGE_KEY = "hobbyvio_demo_state_v2";
   const USERS_KEY = "hobbyvio_demo_users_v1";
 
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -324,7 +326,7 @@
   function initAuthForms() {
     const loginForm = document.getElementById("loginForm");
     if (loginForm) {
-      loginForm.addEventListener("submit", (e) => {
+      loginForm.addEventListener("submit", async (e) => {
         e.preventDefault();
         const emailInput = loginForm.querySelector("[name='email']");
         const passInput = loginForm.querySelector("[name='password']");
@@ -334,20 +336,36 @@
         if (!EMAIL_RE.test(email)) return invalid("Enter a valid email address.", emailInput);
         if (!password) return invalid("Enter your password.", passInput);
 
-        const record = loadUsers().find((u) => u.email === email && u.password === password);
-        if (!record) return invalid("Incorrect email or password. New here? Create an account.", passInput);
+        try {
+          const res = await fetch(`${API_AUTH}/login`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email, password })
+          });
+          const data = await res.json();
+          if (!res.ok) return invalid(data.error || "Incorrect email or password.", passInput);
 
-        saveState(appState); // store the previous user's progress before switching
-        startSession(record);
-        closeModal("loginModal");
-        showToast("Signed in as " + appState.user.name);
-        loginForm.reset();
+          saveState(appState);
+          startSession({
+            name: data.fullName,
+            email: data.email,
+            skill: data.preferredLevel || "Beginner",
+            interests: [],
+            role: data.role || "learner",
+            progress: freshProgress()
+          });
+          closeModal("loginModal");
+          showToast("Signed in as " + appState.user.name);
+          loginForm.reset();
+        } catch (err) {
+          showToast("Cannot reach backend server on port 8081.", "warm");
+        }
       });
     }
 
     const registerForm = document.getElementById("registerForm");
     if (registerForm) {
-      registerForm.addEventListener("submit", (e) => {
+      registerForm.addEventListener("submit", async (e) => {
         e.preventDefault();
         const nameInput = registerForm.querySelector("[name='fullName']");
         const emailInput = registerForm.querySelector("[name='email']");
@@ -363,18 +381,36 @@
         if (!PASSWORD_RE.test(password)) return invalid("Password needs 8+ characters with at least one letter and one number.", passInput);
         if (!interests.length) return invalid("Pick at least one interest.");
 
-        const users = loadUsers();
-        if (users.some((u) => u.email === email)) return invalid("This email is already registered. Please sign in.", emailInput);
+        try {
+          const res = await fetch(`${API_AUTH}/register`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              fullName,
+              email,
+              passwordHash: password,
+              preferredLevel: skill,
+              role: "learner"
+            })
+          });
+          const data = await res.json();
+          if (!res.ok) return invalid(data.error || "Could not create account.", emailInput);
 
-        const record = { name: fullName, email, password, skill, interests, role: "user", progress: freshProgress() };
-        users.push(record);
-        saveUsers(users);
-
-        saveState(appState);
-        startSession(record);
-        closeModal("registerModal");
-        showToast("Welcome to Hobbyvio, " + appState.user.name + "!");
-        registerForm.reset();
+          saveState(appState);
+          startSession({
+            name: data.fullName,
+            email: data.email,
+            skill: data.preferredLevel || skill,
+            interests,
+            role: data.role || "learner",
+            progress: freshProgress()
+          });
+          closeModal("registerModal");
+          showToast("Welcome to Hobbyvio, " + appState.user.name + "!");
+          registerForm.reset();
+        } catch (err) {
+          showToast("Cannot reach backend server on port 8081.", "warm");
+        }
       });
     }
 
@@ -391,7 +427,6 @@
       });
     }
   }
-
   /** Opens of login-required popups are intercepted for guests (capture phase). */
   function initLoginGate() {
     document.addEventListener(
@@ -1027,6 +1062,149 @@
     const adminForm = document.getElementById("adminEntryForm");
     const adminModalTitle = document.getElementById("adminFormModalTitle");
     const adminTargetTable = document.getElementById("adminTargetTable");
+    if (!adminForm) return;
+
+    async function loadAdminStats() {
+      try {
+        const res = await fetch(`${API_ADMIN}/stats`);
+        if (!res.ok) return;
+        const stats = await res.json();
+        const cards = document.querySelectorAll(".stat-card .stat-value");
+        if (cards[0] && stats.registeredLearners != null) cards[0].textContent = stats.registeredLearners;
+        if (cards[1] && stats.hobbyCategories != null) cards[1].textContent = stats.hobbyCategories;
+        if (cards[2] && stats.workshopsAndStores != null) cards[2].textContent = stats.workshopsAndStores;
+        if (cards[3] && stats.surveysAndReviews != null) cards[3].textContent = stats.surveysAndReviews;
+      } catch (err) {
+        console.warn("Could not load admin stats:", err);
+      }
+    }
+
+    function makeRow(id, endpoint, col1, col2, status, note) {
+      const tr = document.createElement("tr");
+      tr.dataset.id = id;
+      tr.dataset.endpoint = endpoint;
+      tr.innerHTML = `
+        <td><strong>${escapeHtml(col1)}</strong></td>
+        <td>${escapeHtml(col2)}</td>
+        <td><span class="badge badge-sage">${escapeHtml(status)}</span></td>
+        <td>
+          <button type="button" class="btn btn-outline btn-sm" data-admin-view="${escapeHtml(col1)}" data-admin-note="${escapeHtml(note)}">Inspect</button>
+          <button type="button" class="btn btn-danger btn-sm" data-admin-delete>Remove</button>
+        </td>`;
+      return tr;
+    }
+
+    async function loadAllTables() {
+      try {
+        const uRes = await fetch(`${API_ADMIN}/users`);
+        if (uRes.ok) {
+          const users = await uRes.json();
+          const tbody = document.querySelector("#adminUsersTable tbody");
+          if (tbody) {
+            tbody.innerHTML = "";
+            users.forEach((u) => {
+              tbody.appendChild(
+                makeRow(
+                  u.userId || u.id,
+                  "users",
+                  u.fullName || u.email,
+                  `${u.role || "learner"} • ${u.preferredLevel || "Beginner"}`,
+                  u.isActive === false ? "Inactive" : "Active",
+                  `Email: ${u.email} | Role: ${u.role || "learner"}`
+                )
+              );
+            });
+          }
+        }
+
+        const hRes = await fetch(`${API_ADMIN}/hobbies`);
+        if (hRes.ok) {
+          const hobbies = await hRes.json();
+          const tbody = document.querySelector("#adminHobbiesTable tbody");
+          if (tbody) {
+            tbody.innerHTML = "";
+            hobbies.forEach((h) => {
+              const cat = h.category ? (h.category.categoryName || h.category.name || h.category) : "General";
+              tbody.appendChild(
+                makeRow(
+                  h.hobbyId || h.id,
+                  "hobbies",
+                  h.title,
+                  cat,
+                  h.isActive === false ? "Draft" : "Published",
+                  `Skill Level: ${h.skillLevel || "Beginner"} | ${h.description || ""}`
+                )
+              );
+            });
+          }
+        }
+
+        const lRes = await fetch(`${API_ADMIN}/lessons`);
+        if (lRes.ok) {
+          const lessons = await lRes.json();
+          const tbody = document.querySelector("#adminResourcesTable tbody");
+          if (tbody) {
+            tbody.innerHTML = "";
+            lessons.forEach((l) => {
+              tbody.appendChild(
+                makeRow(
+                  l.lessonId || l.id,
+                  "lessons",
+                  l.lessonTitle || l.title,
+                  `${l.durationMinutes || 15} mins • +${l.pointsReward || 20} pts`,
+                  "Active",
+                  l.description || l.tutorialUrl || "Curated learning resource"
+                )
+              );
+            });
+          }
+        }
+
+        const wRes = await fetch(`${API_ADMIN}/workshops-stores`);
+        if (wRes.ok) {
+          const listings = await wRes.json();
+          const tbody = document.querySelector("#adminListingsTable tbody");
+          if (tbody) {
+            tbody.innerHTML = "";
+            listings.forEach((w) => {
+              tbody.appendChild(
+                makeRow(
+                  w.listingId || w.id,
+                  "workshops-stores",
+                  w.title,
+                  `${w.listingType || "Workshop"} • ${w.addressOrLocation || "Pune"}`,
+                  w.isActive === false ? "Draft" : "Upcoming",
+                  `${w.scheduleInfo || ""} | Fee/Contact: ${w.feeOrContact || ""}`
+                )
+              );
+            });
+          }
+        }
+
+        const rRes = await fetch(`${API_ADMIN}/reviews`);
+        if (rRes.ok) {
+          const reviews = await rRes.json();
+          const tbody = document.querySelector("#adminFeedbackTable tbody");
+          if (tbody) {
+            tbody.innerHTML = "";
+            reviews.forEach((r) => {
+              tbody.appendChild(
+                makeRow(
+                  r.reviewId || r.id,
+                  "reviews",
+                  r.topic || "Feedback",
+                  r.authorName || r.submittedBy || "Learner",
+                  r.rating ? `${r.rating} / 5 Review` : "Survey",
+                  r.comment || r.notes || ""
+                )
+              );
+            });
+          }
+        }
+      } catch (err) {
+        showToast("Could not load admin tables from backend (port 8081).", "warm");
+      }
+    }
 
     document.querySelectorAll("[data-admin-add]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1041,49 +1219,60 @@
       });
     });
 
-    if (adminForm) {
-      adminForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        if (!isAdmin()) return invalid("Admin access only.");
+    adminForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isAdmin()) return invalid("Admin access only.");
 
-        const titleInput = adminForm.querySelector("[name='entryName']");
-        const categoryInput = adminForm.querySelector("[name='entryCategory']");
-        const title = cleanText(titleInput.value);
-        const category = cleanText(categoryInput.value);
-        const status = adminForm.querySelector("[name='entryStatus']").value;
-        const tableId = adminTargetTable ? adminTargetTable.value : "";
-        const tbody = tableId ? document.querySelector(`#${cssEscape(tableId)} tbody`) : null;
+      const titleInput = adminForm.querySelector("[name='entryName']");
+      const categoryInput = adminForm.querySelector("[name='entryCategory']");
+      const title = cleanText(titleInput.value);
+      const category = cleanText(categoryInput.value);
+      const status = adminForm.querySelector("[name='entryStatus']").value;
+      const tableId = adminTargetTable ? adminTargetTable.value : "";
 
-        if (!tbody) return invalid("Could not find the table to add to. Close and try again.");
-        if (title.length < 2 || title.length > 80) return invalid("Title must be 2–80 characters.", titleInput);
-        if (category.length < 2 || category.length > 60) return invalid("Category / details must be 2–60 characters.", categoryInput);
-        if (!["Active", "Published", "Upcoming", "Draft"].includes(status)) return invalid("Choose a valid status.");
+      if (title.length < 2 || title.length > 80) return invalid("Title must be 2–80 characters.", titleInput);
+      if (category.length < 2 || category.length > 60) return invalid("Category / details must be 2–60 characters.", categoryInput);
 
-        const duplicate = Array.from(tbody.querySelectorAll("tr")).some((row) => {
-          const cell = row.querySelector("td");
-          return cell && cleanText(cell.textContent).toLowerCase() === title.toLowerCase();
+      let endpoint = "";
+      let payload = {};
+
+      if (tableId === "adminUsersTable") {
+        endpoint = "users";
+        payload = { fullName: title, email: `${title.toLowerCase().replace(/\s+/g, "")}@hobbyvio.com`, role: "learner", preferredLevel: category, isActive: status !== "Draft" };
+      } else if (tableId === "adminHobbiesTable") {
+        endpoint = "hobbies";
+        payload = { title, description: category, skillLevel: "Beginner", isActive: status !== "Draft" };
+      } else if (tableId === "adminResourcesTable") {
+        endpoint = "lessons";
+        payload = { lessonTitle: title, description: category, durationMinutes: 15, pointsReward: 20 };
+      } else if (tableId === "adminListingsTable") {
+        endpoint = "workshops-stores";
+        payload = { title, listingType: "Workshop", addressOrLocation: category, isActive: status !== "Draft" };
+      } else if (tableId === "adminFeedbackTable") {
+        endpoint = "reviews";
+        payload = { topic: title, authorName: category, rating: 5, comment: title };
+      }
+
+      if (!endpoint) return invalid("Could not match this table to an API endpoint.");
+
+      try {
+        const res = await fetch(`${API_ADMIN}/${endpoint}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
         });
-        if (duplicate) return invalid("An entry with this title already exists in this table.", titleInput);
-
-        const note = `${category} | Status: ${status} | Added this session (not saved after refresh).`;
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td><strong>${escapeHtml(title)}</strong></td>
-          <td>${escapeHtml(category)}</td>
-          <td><span class="badge badge-sage">${escapeHtml(status)}</span></td>
-          <td>
-            <button type="button" class="btn btn-outline btn-sm" data-admin-view="${escapeHtml(title)}" data-admin-note="${escapeHtml(note)}">Inspect</button>
-            <button type="button" class="btn btn-danger btn-sm" data-admin-delete>Remove</button>
-          </td>`;
-        tbody.prepend(tr);
+        if (!res.ok) return invalid("Backend rejected the new record. Check Eclipse console.");
 
         closeModal("adminFormModal");
-        showToast("Record added to dashboard preview.");
+        showToast("Record saved to MySQL!");
         adminForm.reset();
-      });
-    }
+        loadAdminStats();
+        loadAllTables();
+      } catch (err) {
+        showToast("Cannot reach backend server on port 8081.", "warm");
+      }
+    });
 
-    // Event delegation for admin inspect & remove popups
     let pendingRowToDelete = null;
     document.addEventListener("click", (e) => {
       const delBtn = e.target.closest("[data-admin-delete]");
@@ -1093,7 +1282,7 @@
         const firstCell = pendingRowToDelete ? pendingRowToDelete.querySelector("td") : null;
         const label = firstCell ? firstCell.textContent.trim() : "this item";
         const msgEl = document.getElementById("confirmDeleteMessage");
-        if (msgEl) msgEl.textContent = `Are you sure you want to remove "${label}" from the interface?`;
+        if (msgEl) msgEl.textContent = `Are you sure you want to remove "${label}" from the database?`;
         openModal("confirmDeleteModal");
       }
 
@@ -1103,28 +1292,43 @@
         const detailBody = document.getElementById("adminDetailText");
         const detailTitle = document.getElementById("adminDetailTitle");
         if (detailTitle) detailTitle.textContent = title;
-        if (detailBody) {
-          detailBody.textContent =
-            viewBtn.getAttribute("data-admin-note") ||
-            "Status: Verified and active in the Hobbyvio catalog. Backend persistence will connect via Spring Boot & MySQL in the next phase.";
-        }
+        if (detailBody) detailBody.textContent = viewBtn.getAttribute("data-admin-note") || "";
         openModal("adminDetailModal");
       }
     });
 
     const confirmBtn = document.getElementById("confirmDeleteBtn");
     if (confirmBtn) {
-      confirmBtn.addEventListener("click", () => {
+      confirmBtn.addEventListener("click", async () => {
         if (pendingRowToDelete && isAdmin()) {
+          const id = pendingRowToDelete.dataset.id;
+          const endpoint = pendingRowToDelete.dataset.endpoint;
+          if (id && endpoint) {
+            try {
+              const res = await fetch(`${API_ADMIN}/${endpoint}/${id}`, { method: "DELETE" });
+              if (!res.ok) {
+                showToast("Failed to delete from database.", "warm");
+                closeModal("confirmDeleteModal");
+                return;
+              }
+            } catch (err) {
+              showToast("Cannot reach backend server on port 8081.", "warm");
+              closeModal("confirmDeleteModal");
+              return;
+            }
+          }
           pendingRowToDelete.remove();
           pendingRowToDelete = null;
-          showToast("Entry removed.", "warm");
+          loadAdminStats();
+          showToast("Entry removed from MySQL.", "warm");
         }
         closeModal("confirmDeleteModal");
       });
     }
-  }
 
+    loadAdminStats();
+    loadAllTables();
+  }
   /* ------------------------------------------------------------------------
      9. Global Click Bindings & Initialization
      ------------------------------------------------------------------------ */
