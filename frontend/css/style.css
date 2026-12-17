@@ -3,7 +3,7 @@
   --color-coral: #F9A9A9;
   --color-green: #f8a2a2;
   --color-green-hover: #f6acac;
-  --color-indigo: #9a4eb5;
+  --color-indigo: #782e93;
   --color-indigo-dark: #3B326B;
 
   /* Surfaces */
@@ -1520,4 +1520,11 @@ tr:hover td {
   .collage-card-bottom {
     width: 100%;
   }
+}
+
+input[aria-invalid="true"],
+select[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+  border-color: #C0392B;
+  box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.15);
 }
