@@ -1278,6 +1278,14 @@ tr:hover td {
   flex-direction: column;
 }
 
+.modal-box > form {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
 .modal-box.modal-lg {
   max-width: 680px;
 }
@@ -1331,6 +1339,8 @@ tr:hover td {
 .modal-body {
   padding: 1.4rem;
   overflow-y: auto;
+  flex: 1 1 auto;
+  min-height: 0;
 }
 
 .modal-footer {
