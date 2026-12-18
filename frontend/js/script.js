@@ -177,6 +177,7 @@
     modal.classList.add("is-open");
     modal.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
+    syncPasswordToggles(modal);
     const first = modal.querySelector("input:not([type='hidden']), select, textarea");
     if (first) setTimeout(() => first.focus(), 50);
   }
@@ -186,6 +187,7 @@
     if (!modal) return;
     modal.classList.remove("is-open");
     modal.setAttribute("aria-hidden", "true");
+    resetPasswordVisibility(modal);
     if (!document.querySelector(".modal-overlay.is-open")) {
       document.body.style.overflow = "";
       if (lastFocused && document.body.contains(lastFocused) && lastFocused.focus) lastFocused.focus();
@@ -196,6 +198,7 @@
     document.querySelectorAll(".modal-overlay.is-open").forEach((m) => {
       m.classList.remove("is-open");
       m.setAttribute("aria-hidden", "true");
+      resetPasswordVisibility(m);
     });
     document.body.style.overflow = "";
   }
@@ -335,6 +338,63 @@
     Object.assign(appState, normalizeProgress(record.progress));
     saveState(appState);
     refreshAllUI();
+  }
+
+  function syncPasswordToggleState(input, toggleBtn) {
+    const hasValue = input.value.length > 0;
+    toggleBtn.hidden = !hasValue;
+    if (!hasValue && input.type !== "password") {
+      input.type = "password";
+    }
+    const isVisible = input.type === "text";
+    toggleBtn.textContent = isVisible ? "Hide" : "Show";
+    toggleBtn.setAttribute("aria-label", isVisible ? "Hide password" : "Show password");
+    toggleBtn.setAttribute("aria-pressed", String(isVisible));
+  }
+
+  function syncPasswordToggles(container) {
+    (container || document).querySelectorAll("[data-toggle-password]").forEach((toggleBtn) => {
+      const input = document.getElementById(toggleBtn.getAttribute("data-toggle-password"));
+      if (input) syncPasswordToggleState(input, toggleBtn);
+    });
+  }
+
+  function resetPasswordVisibility(container) {
+    (container || document).querySelectorAll("[data-toggle-password]").forEach((toggleBtn) => {
+      const input = document.getElementById(toggleBtn.getAttribute("data-toggle-password"));
+      if (!input) return;
+      input.type = "password";
+      syncPasswordToggleState(input, toggleBtn);
+    });
+  }
+
+  function initPasswordToggles() {
+    document.querySelectorAll("[data-toggle-password]").forEach((toggleBtn) => {
+      const input = document.getElementById(toggleBtn.getAttribute("data-toggle-password"));
+      if (!input) return;
+
+      syncPasswordToggleState(input, toggleBtn);
+
+      input.addEventListener("input", () => syncPasswordToggleState(input, toggleBtn));
+      input.addEventListener("change", () => syncPasswordToggleState(input, toggleBtn));
+
+      toggleBtn.addEventListener("click", () => {
+        if (!input.value.length) return;
+        input.type = input.type === "password" ? "text" : "password";
+        syncPasswordToggleState(input, toggleBtn);
+        input.focus();
+      });
+
+      const form = input.closest("form");
+      if (form) {
+        form.addEventListener("reset", () => {
+          setTimeout(() => {
+            input.type = "password";
+            syncPasswordToggleState(input, toggleBtn);
+          }, 0);
+        });
+      }
+    });
   }
 
   function initAuthForms() {
@@ -1619,6 +1679,7 @@
     initNavigation();
     initGlobalPopups();
     initLoginGate();
+    initPasswordToggles();
     initAuthForms();
     initHobbyFilters();
     initLearningTracker();
