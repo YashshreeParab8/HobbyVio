@@ -1,25 +1,24 @@
 /* ==========================================================================
    Hobbyvio — Frontend Popups, Modals, Validation & UI Interactions
-   (No backend: data lives in localStorage. Demo only — a real backend must
-   hash passwords and repeat every validation on the server.)
+   (Connected to Spring Boot + MySQL backend on localhost:8081)
    ========================================================================== */
 
 (function () {
   "use strict";
 
   /* ------------------------------------------------------------------------
-     0. Constants, helpers & state
+0. Constants, helpers & state
      ------------------------------------------------------------------------ */
   const API_AUTH = "http://localhost:8081/api/auth";
   const API_ADMIN = "http://localhost:8081/api/admin";
-    const STORAGE_KEY = "hobbyvio_demo_state_v2";
+  const API_BASE = "http://localhost:8081/api";
+  const STORAGE_KEY = "hobbyvio_demo_state_v2";
   const USERS_KEY = "hobbyvio_demo_users_v1";
 
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   const NAME_RE = /^[A-Za-z][A-Za-z .'-]{1,49}$/;
   const PASSWORD_RE = /^(?=.*[A-Za-z])(?=.*\d).{8,64}$/;
 
-  // Demo admin account (admin.html is only reachable with this role)
   const DEMO_ADMIN = {
     name: "Site Admin",
     email: "admin@hobbyvio.com",
@@ -29,8 +28,34 @@
     role: "admin"
   };
 
-  // Modals that need a signed-in user
   const LOGIN_REQUIRED_MODALS = ["surveyModal", "reviewModal", "editProfileModal"];
+
+  const BADGE_DEFINITIONS = [
+    {
+      name: "Community Voice",
+      icon: "&#128172;",
+      threshold: 30,
+      desc: "Submitted feedback or completed a learner survey."
+    },
+    {
+      name: "First Brushstroke",
+      icon: "&#127793;",
+      threshold: 50,
+      desc: "Completed your first introductory hobby lesson in the Learning Hub."
+    },
+    {
+      name: "Curious Explorer",
+      icon: "&#128218;",
+      threshold: 75,
+      desc: "Saved multiple hobby paths across different creative categories."
+    },
+    {
+      name: "Master Finisher",
+      icon: "&#127942;",
+      threshold: 250,
+      desc: "Complete every lesson in any full hobby roadmap."
+    }
+  ];
 
   function cleanText(value) {
     return String(value == null ? "" : value).replace(/\s+/g, " ").trim();
@@ -50,7 +75,7 @@
       completedLessons: [],
       joinedChallenges: [],
       points: 0,
-      milestones: {}, // { challengeTitle: "YYYY-MM-DD" }
+      milestones: {},
       surveyDone: false,
       registeredWorkshops: []
     };
@@ -74,7 +99,6 @@
     return normalizeProgress(state);
   }
 
-  /* ---- users (demo "database") ---- */
   function loadUsers() {
     try {
       const list = JSON.parse(localStorage.getItem(USERS_KEY) || "[]");
@@ -87,9 +111,7 @@
   function saveUsers(users) {
     try {
       localStorage.setItem(USERS_KEY, JSON.stringify(users));
-    } catch (e) {
-      /* ignore quota / private mode */
-    }
+    } catch (e) {}
   }
 
   function ensureSeedAdmin() {
@@ -100,13 +122,12 @@
     }
   }
 
-  /* ---- app state ---- */
   function loadState() {
     const fallback = {
       user: null,
       ...freshProgress(),
-      seatsTaken: {}, // { workshopTitle: number }
-      reviews: [] // community reviews
+      seatsTaken: {},
+      reviews: []
     };
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -126,10 +147,7 @@
   function saveState(state) {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch (e) {
-      /* ignore */
-    }
-    // Keep the signed-in user's progress in their own record
+    } catch (e) {}
     if (state.user) {
       const users = loadUsers();
       const idx = users.findIndex((u) => u.email === state.user.email);
@@ -150,7 +168,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     1. Modal / Popup System
+1. Modal / Popup System
      ------------------------------------------------------------------------ */
   function openModal(modalId) {
     const modal = document.getElementById(modalId);
@@ -183,7 +201,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. Toasts & validation feedback
+2. Toasts & validation feedback
      ------------------------------------------------------------------------ */
   function ensureToastContainer() {
     let container = document.getElementById("toastContainer");
@@ -218,7 +236,6 @@
       .replace(/'/g, "&#39;");
   }
 
-  /** Shows a validation error, marks/focuses the field, and returns false. */
   function invalid(message, input) {
     showToast(message, "warm");
     if (input) {
@@ -238,7 +255,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. Navigation, Auth UI & Authentication
+3. Navigation, Auth UI & Authentication
      ------------------------------------------------------------------------ */
   function initNavigation() {
     const toggle = document.querySelector(".nav-toggle");
@@ -252,12 +269,8 @@
   }
 
   function computeBadgeCount() {
-    let count = 0;
-    if (appState.completedLessons.length >= 1) count++; // First Brushstroke
-    if (appState.favorites.length >= 2) count++; // Curious Explorer
-    const email = appState.user && appState.user.email;
-    if (appState.surveyDone || appState.reviews.some((r) => r.email === email)) count++; // Community Voice
-    return count;
+    const pts = appState.points || 0;
+    return BADGE_DEFINITIONS.filter((b) => pts >= b.threshold).length;
   }
 
   function updateAuthUI() {
@@ -276,13 +289,11 @@
       }
     }
 
-    // Only admins see the Admin link
     document.querySelectorAll('a[href="admin.html"]').forEach((a) => {
       const holder = a.closest("li") || a;
       holder.style.display = isAdmin() ? "" : "none";
     });
 
-    // Profile page
     const profileName = document.getElementById("profileDisplayName");
     const profileEmail = document.getElementById("profileDisplayEmail");
     const profileSkill = document.getElementById("profileDisplaySkill");
@@ -305,6 +316,8 @@
   function refreshAllUI() {
     updateAuthUI();
     syncFavoriteButtons();
+    renderProfileWorkshops();
+    renderProfileBadges();
     refreshLearningUI();
     updateSeatBadges();
     renderReviews();
@@ -312,6 +325,7 @@
 
   function startSession(record) {
     appState.user = {
+      userId: record.userId,
       name: record.name,
       email: record.email,
       skill: record.skill || "Beginner",
@@ -347,6 +361,7 @@
 
           saveState(appState);
           startSession({
+            userId: data.userId,
             name: data.fullName,
             email: data.email,
             skill: data.preferredLevel || "Beginner",
@@ -398,6 +413,7 @@
 
           saveState(appState);
           startSession({
+            userId: data.userId,
             name: data.fullName,
             email: data.email,
             skill: data.preferredLevel || skill,
@@ -427,7 +443,7 @@
       });
     }
   }
-  /** Opens of login-required popups are intercepted for guests (capture phase). */
+
   function initLoginGate() {
     document.addEventListener(
       "click",
@@ -456,7 +472,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. Hobby Discovery Filters, Favourites & Detail Popup
+4. Hobby Discovery Filters, Favourites, Workshops & Badges
      ------------------------------------------------------------------------ */
   function syncFavoriteButtons() {
     document.querySelectorAll("[data-fav-hobby]").forEach((btn) => {
@@ -517,6 +533,67 @@
     container.querySelectorAll("[data-remove-fav]").forEach((btn) => {
       btn.addEventListener("click", () => toggleFavorite(btn.getAttribute("data-remove-fav")));
     });
+  }
+
+  function renderProfileWorkshops() {
+    const container = document.getElementById("profileWorkshopsList");
+    if (!container) return;
+    if (!appState.user) {
+      container.innerHTML = `<div class="empty-state"><p>Sign in to see your reserved workshops.</p><button type="button" class="btn btn-primary btn-sm" data-open-modal="loginModal">Sign In</button></div>`;
+      return;
+    }
+    if (!appState.registeredWorkshops.length) {
+      container.innerHTML = `<div class="empty-state"><p>You haven't reserved any workshop seats yet.</p><a href="workshops.html" class="btn btn-primary btn-sm">Browse Workshops</a></div>`;
+      return;
+    }
+    container.innerHTML = appState.registeredWorkshops
+      .map(
+        (title) => `
+      <div class="card">
+        <div>
+          <div class="card-top">
+            <h3>${escapeHtml(title)}</h3>
+            <span class="badge badge-sage">Seat Reserved ✓</span>
+          </div>
+          <p>Your spot is confirmed in our database. Show your name at the venue check-in.</p>
+        </div>
+        <div class="card-actions">
+          <a href="workshops.html" class="btn btn-outline btn-sm">View Workshops</a>
+        </div>
+      </div>`
+      )
+      .join("");
+  }
+
+  function renderProfileBadges() {
+    const container = document.getElementById("profileBadgesList");
+    if (!container) return;
+
+    const pts = appState.points || 0;
+    container.innerHTML = BADGE_DEFINITIONS.map((b) => {
+      const unlocked = pts >= b.threshold;
+      const pct = Math.min(100, Math.round((pts / b.threshold) * 100));
+      return `
+        <article class="card" style="${unlocked ? "" : "opacity:0.75;"}">
+          <div>
+            <div class="card-top">
+              <div class="card-icon">${b.icon}</div>
+              <span class="badge ${unlocked ? "badge-success" : "badge-sage"}">
+                ${unlocked ? "&#10003; Unlocked" : `${pct}%`}
+              </span>
+            </div>
+            <h3>${escapeHtml(b.name)}</h3>
+            <p>${escapeHtml(b.desc)}</p>
+            <div style="height:6px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-top:0.75rem;">
+              <div style="height:100%;width:${pct}%;background:${unlocked ? "#16a34a" : "#f59e0b"};transition:width 0.3s ease;"></div>
+            </div>
+          </div>
+          <div class="card-meta">
+            <span>${unlocked ? "Earned!" : `${b.threshold - pts} more pts needed`}</span>
+            <span>${Math.min(pts, b.threshold)} / ${b.threshold} pts</span>
+          </div>
+        </article>`;
+    }).join("");
   }
 
   function initHobbyFilters() {
@@ -604,7 +681,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. Learning Roadmap, Lesson Tracking & Tutorial Popup
+5. Learning Roadmap, Lesson Tracking & Tutorial Popup
      ------------------------------------------------------------------------ */
   function completeLesson(id) {
     if (appState.completedLessons.includes(id)) return;
@@ -612,6 +689,7 @@
     appState.points += 20;
     saveState(appState);
     updateAuthUI();
+    renderProfileBadges();
     showToast("Lesson completed! +20 learning points.");
   }
 
@@ -621,6 +699,7 @@
     appState.points = Math.max(0, appState.points - 20);
     saveState(appState);
     updateAuthUI();
+    renderProfileBadges();
   }
 
   function initLearningTracker() {
@@ -710,7 +789,7 @@
           const cb = document.querySelector(`.lesson-check[data-lesson-id="${cssEscape(lessonId)}"]`);
           if (cb) {
             cb.checked = true;
-            cb.dispatchEvent(new Event("change")); // checkbox handler awards the points once
+            cb.dispatchEvent(new Event("change"));
           } else {
             completeLesson(lessonId);
           }
@@ -723,7 +802,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. Challenges, Workshops, Stores, Surveys & Reviews
+6. Challenges, Workshops, Stores, Surveys & Reviews
      ------------------------------------------------------------------------ */
   function openChallengePopup(trigger) {
     const title = trigger.getAttribute("data-challenge-title") || "Hobby Challenge";
@@ -757,13 +836,13 @@
       }
       saveState(appState);
       updateAuthUI();
+      renderProfileBadges();
       closeModal("challengeModal");
     };
 
     openModal("challengeModal");
   }
 
-  /* ---- workshop seats (read from the "N Seats Left" badge on each card) ---- */
   function seatBadgeFor(trigger) {
     const card = trigger.closest(".card");
     if (!card) return null;
@@ -776,7 +855,7 @@
 
   function seatsLeftFor(trigger) {
     const badge = seatBadgeFor(trigger);
-    if (!badge) return Infinity; // no limit published for this workshop
+    if (!badge) return Infinity;
     if (badge.dataset.baseSeats === undefined) {
       const n = parseInt(badge.textContent, 10);
       badge.dataset.baseSeats = String(Number.isFinite(n) ? n : 0);
@@ -846,36 +925,48 @@
     openModal("storeModal");
   }
 
-  /* ---- reviews ---- */
-  function renderReviews() {
+  async function renderReviews() {
     const feedList = document.getElementById("recentReviewsList");
     if (!feedList) return;
-    feedList.querySelectorAll("[data-user-review]").forEach((el) => el.remove());
-    appState.reviews
-      .slice()
-      .reverse()
-      .forEach((r) => {
-        const item = document.createElement("div");
-        item.className = "card";
-        item.setAttribute("data-user-review", "true");
-        item.innerHTML = `
-          <div>
-            <div class="card-top">
-              <h3>${escapeHtml(r.topic)}</h3>
-              <span class="badge badge-gold">${escapeHtml(String(r.rating))} / 5 &#9733;</span>
+
+    try {
+      const res = await fetch(`${API_BASE}/reviews`);
+      if (!res.ok) return;
+      const reviews = await res.json();
+
+      feedList.querySelectorAll("[data-user-review]").forEach((el) => el.remove());
+
+      reviews
+        .slice()
+        .reverse()
+        .forEach((r) => {
+          const author = r.user && r.user.fullName ? r.user.fullName : "Learner";
+          const dateText = r.createdAt
+            ? new Date(r.createdAt).toLocaleDateString()
+            : "Recently";
+          const item = document.createElement("div");
+          item.className = "card";
+          item.setAttribute("data-user-review", "true");
+          item.innerHTML = `
+            <div>
+              <div class="card-top">
+                <h3>${escapeHtml(r.topicTitle || "Feedback")}</h3>
+                <span class="badge badge-gold">${escapeHtml(String(r.rating || 5))} / 5 &#9733;</span>
+              </div>
+              <p>${escapeHtml(r.comment || r.notes || "")}</p>
             </div>
-            <p>${escapeHtml(r.comment)}</p>
-          </div>
-          <div class="card-meta"><span>By ${escapeHtml(r.author)}</span><span>${escapeHtml(new Date(r.ts).toLocaleDateString())}</span></div>`;
-        feedList.prepend(item);
-      });
+            <div class="card-meta"><span>By ${escapeHtml(author)}</span><span>${escapeHtml(dateText)}</span></div>`;
+          feedList.prepend(item);
+        });
+    } catch (err) {
+      console.warn("Could not load reviews from backend:", err);
+    }
   }
 
   function initModule4Forms() {
-    /* Workshop registration */
     const workshopForm = document.getElementById("workshopRegForm");
     if (workshopForm) {
-      workshopForm.addEventListener("submit", (e) => {
+      workshopForm.addEventListener("submit", async (e) => {
         e.preventDefault();
         if (!requireLogin("reserve a workshop seat")) return;
 
@@ -884,27 +975,43 @@
         const name = cleanText(nameInput.value);
         const email = emailInput.value.trim().toLowerCase();
         const title = (document.getElementById("workshopFormTarget") || {}).value || "";
+        const listingId = Number(
+          (currentWorkshopTrigger && currentWorkshopTrigger.getAttribute("data-listing-id")) || 1
+        );
 
         if (!NAME_RE.test(name)) return invalid("Enter a valid full name (letters only).", nameInput);
         if (!EMAIL_RE.test(email)) return invalid("Enter a valid contact email.", emailInput);
         if (!title) return invalid("Please choose a workshop first.");
-        if (appState.registeredWorkshops.includes(title)) return invalid("You are already registered for this workshop.");
-        if (currentWorkshopTrigger && seatsLeftFor(currentWorkshopTrigger) <= 0) return invalid("Sorry, this workshop is fully booked.");
 
-        appState.registeredWorkshops.push(title);
-        appState.seatsTaken[title] = (appState.seatsTaken[title] || 0) + 1;
-        saveState(appState);
-        updateSeatBadges();
-        closeModal("workshopModal");
-        showToast("Seat reserved for " + title + "!");
-        workshopForm.reset();
+        try {
+          const res = await fetch(`${API_BASE}/workshops/register`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              userId: appState.user.userId,
+              listingId: listingId
+            })
+          });
+          const data = await res.json();
+          if (!res.ok) return invalid(data.error || "Could not register for this workshop.");
+
+          appState.registeredWorkshops.push(title);
+          appState.seatsTaken[title] = (appState.seatsTaken[title] || 0) + 1;
+          saveState(appState);
+          updateSeatBadges();
+          renderProfileWorkshops();
+          closeModal("workshopModal");
+          showToast("Seat reserved for " + title + " & saved to MySQL!");
+          workshopForm.reset();
+        } catch (err) {
+          showToast("Cannot reach backend server on port 8081.", "warm");
+        }
       });
     }
 
-    /* Survey (+30 points, once per user) */
     const surveyForm = document.getElementById("surveyForm");
     if (surveyForm) {
-      surveyForm.addEventListener("submit", (e) => {
+      surveyForm.addEventListener("submit", async (e) => {
         e.preventDefault();
         if (!requireLogin("take the survey")) return;
 
@@ -918,17 +1025,36 @@
           return;
         }
 
-        appState.surveyDone = true;
-        appState.points += 30;
-        saveState(appState);
-        updateAuthUI();
-        closeModal("surveyModal");
-        showToast("Thank you! Survey submitted (+30 points).", "gold");
-        surveyForm.reset();
+        try {
+          const res = await fetch(`${API_BASE}/reviews`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              topicTitle: "Learner Survey Response",
+              rating: 5,
+              comment: notes || "Completed the learner preference survey.",
+              hobbyId: 1,
+              user: { userId: appState.user.userId || 1 }
+            })
+          });
+
+          if (!res.ok) return invalid("Backend rejected the survey. Check Eclipse console.");
+
+          appState.surveyDone = true;
+          appState.points += 30;
+          saveState(appState);
+          await renderReviews();
+          updateAuthUI();
+          renderProfileBadges();
+          closeModal("surveyModal");
+          showToast("Thank you! Survey saved to MySQL (+30 points).", "gold");
+          surveyForm.reset();
+        } catch (err) {
+          showToast("Cannot reach backend server on port 8081.", "warm");
+        }
       });
     }
 
-    /* Star rating selector */
     const starBtns = document.querySelectorAll("#reviewStarPicker .star-btn");
     const ratingInput = document.getElementById("reviewRatingValue");
     function paintStars(val) {
@@ -944,10 +1070,9 @@
       });
     }
 
-    /* Review */
     const reviewForm = document.getElementById("reviewForm");
     if (reviewForm) {
-      reviewForm.addEventListener("submit", (e) => {
+      reviewForm.addEventListener("submit", async (e) => {
         e.preventDefault();
         if (!requireLogin("write a review")) return;
 
@@ -962,36 +1087,42 @@
         if (comment.length < 10) return invalid("Please write at least 10 characters.", commentInput);
         if (comment.length > 500) return invalid("Review must be 500 characters or fewer.", commentInput);
 
-        appState.reviews.unshift({
-          topic,
-          rating,
-          comment,
-          author: appState.user.name,
-          email: appState.user.email,
-          ts: Date.now()
-        });
-        appState.reviews = appState.reviews.slice(0, 20);
-        saveState(appState);
-        renderReviews();
-        updateAuthUI();
+        try {
+          const res = await fetch(`${API_BASE}/reviews`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              topicTitle: topic,
+              rating,
+              comment,
+              hobbyId: 1,
+              user: { userId: appState.user.userId || 1 }
+            })
+          });
 
-        closeModal("reviewModal");
-        showToast("Feedback published! Thank you for sharing.");
-        reviewForm.reset();
-        if (ratingInput) ratingInput.value = "5";
-        paintStars(5);
+          if (!res.ok) return invalid("Backend rejected the review. Check Eclipse console.");
+
+          await renderReviews();
+          updateAuthUI();
+          closeModal("reviewModal");
+          showToast("Feedback published to database!");
+          reviewForm.reset();
+          if (ratingInput) ratingInput.value = "5";
+          paintStars(5);
+        } catch (err) {
+          showToast("Cannot reach backend server on port 8081.", "warm");
+        }
       });
     }
   }
 
   /* ------------------------------------------------------------------------
-     7. Profile Edit Popup
+7. Profile Edit Popup (persisted to MySQL via PUT /api/admin/users/{id})
      ------------------------------------------------------------------------ */
   function initProfileEdit() {
     const editForm = document.getElementById("editProfileForm");
     if (!editForm) return;
 
-    // Pre-fill with the signed-in user's details when the popup opens
     document.addEventListener("click", (e) => {
       if (!e.target.closest('[data-open-modal="editProfileModal"]') || !appState.user) return;
       editForm.querySelector("[name='displayName']").value = appState.user.name;
@@ -999,7 +1130,7 @@
       editForm.querySelector("[name='skillLevel']").value = appState.user.skill || "Beginner";
     });
 
-    editForm.addEventListener("submit", (e) => {
+    editForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!requireLogin("edit your profile")) return;
 
@@ -1013,28 +1144,37 @@
       if (!EMAIL_RE.test(email)) return invalid("Enter a valid email address.", emailInput);
       if (!["Beginner", "Intermediate", "Advanced"].includes(skill)) return invalid("Choose a valid skill level.");
 
-      const users = loadUsers();
-      if (email !== appState.user.email && users.some((u) => u.email === email)) {
-        return invalid("That email is already used by another account.", emailInput);
-      }
+      const userId = appState.user.userId;
+      if (!userId) return invalid("Please sign out and sign back in to sync your account ID.");
 
-      const idx = users.findIndex((u) => u.email === appState.user.email);
-      if (idx >= 0) {
-        users[idx].name = name;
-        users[idx].email = email;
-        users[idx].skill = skill;
-        saveUsers(users);
+      try {
+        const res = await fetch(`${API_ADMIN}/users/${userId}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            fullName: name,
+            email: email,
+            preferredLevel: skill.toLowerCase(),
+            role: appState.user.role || "learner",
+            isActive: true
+          })
+        });
+
+        if (!res.ok) return invalid("Backend rejected the profile update. Check Eclipse console.");
+
+        appState.user = { ...appState.user, name, email, skill };
+        saveState(appState);
+        updateAuthUI();
+        closeModal("editProfileModal");
+        showToast("Profile updated in MySQL!");
+      } catch (err) {
+        showToast("Cannot reach backend server on port 8081.", "warm");
       }
-      appState.user = { ...appState.user, name, email, skill };
-      saveState(appState);
-      updateAuthUI();
-      closeModal("editProfileModal");
-      showToast("Profile updated.");
     });
   }
 
   /* ------------------------------------------------------------------------
-     8. Administration Tabs & Popups (admin role only)
+8. Administration Tabs & Popups (admin role only — Full CRUD with PUT)
      ------------------------------------------------------------------------ */
   function initTabs() {
     document.querySelectorAll("[data-tabs-root]").forEach((root) => {
@@ -1064,6 +1204,8 @@
     const adminTargetTable = document.getElementById("adminTargetTable");
     if (!adminForm) return;
 
+    let editingRecord = null;
+
     async function loadAdminStats() {
       try {
         const res = await fetch(`${API_ADMIN}/stats`);
@@ -1083,12 +1225,16 @@
       const tr = document.createElement("tr");
       tr.dataset.id = id;
       tr.dataset.endpoint = endpoint;
+      tr.dataset.col1 = col1;
+      tr.dataset.col2 = col2;
+      tr.dataset.status = status;
       tr.innerHTML = `
         <td><strong>${escapeHtml(col1)}</strong></td>
         <td>${escapeHtml(col2)}</td>
         <td><span class="badge badge-sage">${escapeHtml(status)}</span></td>
         <td>
           <button type="button" class="btn btn-outline btn-sm" data-admin-view="${escapeHtml(col1)}" data-admin-note="${escapeHtml(note)}">Inspect</button>
+          <button type="button" class="btn btn-outline btn-sm" data-admin-edit>Edit</button>
           <button type="button" class="btn btn-danger btn-sm" data-admin-delete>Remove</button>
         </td>`;
       return tr;
@@ -1188,20 +1334,22 @@
           if (tbody) {
             tbody.innerHTML = "";
             reviews.forEach((r) => {
+              const author = r.user && r.user.fullName ? r.user.fullName : "Learner";
               tbody.appendChild(
                 makeRow(
                   r.reviewId || r.id,
                   "reviews",
-                  r.topic || "Feedback",
-                  r.authorName || r.submittedBy || "Learner",
+                  r.topicTitle || "Feedback",
+                  author,
                   r.rating ? `${r.rating} / 5 Review` : "Survey",
-                  r.comment || r.notes || ""
+                  r.comment || ""
                 )
               );
             });
           }
         }
       } catch (err) {
+        console.error("loadAllTables error:", err);
         showToast("Could not load admin tables from backend (port 8081).", "warm");
       }
     }
@@ -1209,6 +1357,8 @@
     document.querySelectorAll("[data-admin-add]").forEach((btn) => {
       btn.addEventListener("click", () => {
         if (!isAdmin()) return;
+        editingRecord = null;
+        adminForm.reset();
         const type = btn.getAttribute("data-admin-add");
         const tableId = btn.getAttribute("data-table-id") || "";
         if (adminModalTitle) adminModalTitle.textContent = "Add New " + type;
@@ -1250,21 +1400,32 @@
         payload = { title, listingType: "Workshop", addressOrLocation: category, isActive: status !== "Draft" };
       } else if (tableId === "adminFeedbackTable") {
         endpoint = "reviews";
-        payload = { topic: title, authorName: category, rating: 5, comment: title };
+        payload = {
+          topicTitle: title,
+          rating: 5,
+          comment: category,
+          hobbyId: 1,
+          user: { userId: appState.user.userId || 1 }
+        };
       }
 
       if (!endpoint) return invalid("Could not match this table to an API endpoint.");
 
+      const isEdit = !!(editingRecord && editingRecord.id);
+      const url = isEdit ? `${API_ADMIN}/${endpoint}/${editingRecord.id}` : `${API_ADMIN}/${endpoint}`;
+      const method = isEdit ? "PUT" : "POST";
+
       try {
-        const res = await fetch(`${API_ADMIN}/${endpoint}`, {
-          method: "POST",
+        const res = await fetch(url, {
+          method,
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload)
         });
-        if (!res.ok) return invalid("Backend rejected the new record. Check Eclipse console.");
+        if (!res.ok) return invalid("Backend rejected the request. Check Eclipse console.");
 
+        editingRecord = null;
         closeModal("adminFormModal");
-        showToast("Record saved to MySQL!");
+        showToast(isEdit ? "Record updated in MySQL!" : "Record saved to MySQL!");
         adminForm.reset();
         loadAdminStats();
         loadAllTables();
@@ -1284,6 +1445,29 @@
         const msgEl = document.getElementById("confirmDeleteMessage");
         if (msgEl) msgEl.textContent = `Are you sure you want to remove "${label}" from the database?`;
         openModal("confirmDeleteModal");
+      }
+
+      const editBtn = e.target.closest("[data-admin-edit]");
+      if (editBtn) {
+        if (!isAdmin()) return;
+        const row = editBtn.closest("tr");
+        const table = row ? row.closest("table") : null;
+        if (!row || !table) return;
+
+        const tableId = table.id;
+        editingRecord = { id: row.dataset.id, endpoint: row.dataset.endpoint, tableId };
+
+        if (adminModalTitle) adminModalTitle.textContent = "Edit Entry";
+        if (adminTargetTable) adminTargetTable.value = tableId;
+        const label = document.querySelector("label[for='entryCategory']");
+        if (label && ADMIN_FIELD_LABELS[tableId]) label.textContent = ADMIN_FIELD_LABELS[tableId];
+
+        const titleInput = adminForm.querySelector("[name='entryName']");
+        const categoryInput = adminForm.querySelector("[name='entryCategory']");
+        if (titleInput) titleInput.value = row.dataset.col1 || "";
+        if (categoryInput) categoryInput.value = row.dataset.col2 || "";
+
+        openModal("adminFormModal");
       }
 
       const viewBtn = e.target.closest("[data-admin-view]");
@@ -1329,8 +1513,9 @@
     loadAdminStats();
     loadAllTables();
   }
+
   /* ------------------------------------------------------------------------
-     9. Global Click Bindings & Initialization
+9. Global Click Bindings & Initialization
      ------------------------------------------------------------------------ */
   function initGlobalPopups() {
     document.addEventListener("click", (e) => {
@@ -1429,7 +1614,7 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     ensureSeedAdmin();
-    if (!initAdminGuard()) return; // non-admins are redirected away from admin.html
+    if (!initAdminGuard()) return;
 
     initNavigation();
     initGlobalPopups();
