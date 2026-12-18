@@ -30,7 +30,7 @@
       <div class="nav-actions">
         <div id="navGuestActions" style="display:flex;gap:0.5rem;">
           <button type="button" class="btn btn-outline btn-sm" data-open-modal="loginModal">Sign In</button>
-          <button type="button" class="btn btn-primary btn-sm" data-open-modal="registerModal">Join Free</button>
+          <button type="button" class="btn btn-primary btn-sm" data-open-modal="registerModal">Register</button>
         </div>
         <div id="navUserActions" style="display:none;align-items:center;gap:0.5rem;">
           <a href="profile.html" class="user-pill">&#9679; <span id="navUserName">Member</span></a>
@@ -61,15 +61,15 @@
       <div class="grid-4" style="margin-bottom:2.25rem;">
         <div class="stat-card">
           <div class="stat-label">Saved Hobbies</div>
-          <div id="profileFavCount" class="stat-value">2</div>
+          <div id="profileFavCount" class="stat-value">0</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">Lessons Completed</div>
-          <div id="profileLessonCount" class="stat-value">3</div>
+          <div id="profileLessonCount" class="stat-value">0</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">Earned Points</div>
-          <div id="profilePointsCount" class="stat-value">340</div>
+          <div id="profilePointsCount" class="stat-value">0</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">Unlocked Badges</div>
@@ -87,7 +87,17 @@
       </div>
       <div id="profileFavoritesList" class="grid-3" style="margin-bottom:2.5rem;"></div>
 
-      <!-- Earned Badges Preview -->
+      <!-- Registered Workshops -->
+      <div class="section-header">
+        <div>
+          <h2>My Registered Workshops</h2>
+          <p>Seats you have reserved for upcoming local sessions.</p>
+        </div>
+        <a href="workshops.html" class="btn btn-outline btn-sm">Browse Workshops</a>
+      </div>
+      <div id="profileWorkshopsList" class="grid-3" style="margin-bottom:2.5rem;"></div>
+
+      <!-- Earned Badges (Dynamic) -->
       <div class="section-header">
         <div>
           <h2>Recent Achievements &amp; Badges</h2>
@@ -95,43 +105,7 @@
         </div>
         <a href="challenges.html" class="btn btn-outline btn-sm">All Challenges &amp; Badges</a>
       </div>
-      <div class="grid-3">
-        <article class="card">
-          <div>
-            <div class="card-top">
-              <div class="card-icon">&#127793;</div>
-              <span class="badge badge-success">Unlocked</span>
-            </div>
-            <h3>First Brushstroke</h3>
-            <p>Completed your first introductory hobby lesson in the Learning Hub.</p>
-          </div>
-          <div class="card-meta"><span>+50 Points</span></div>
-        </article>
-
-        <article class="card">
-          <div>
-            <div class="card-top">
-              <div class="card-icon">&#128218;</div>
-              <span class="badge badge-success">Unlocked</span>
-            </div>
-            <h3>Curious Explorer</h3>
-            <p>Saved multiple hobby paths across different creative categories.</p>
-          </div>
-          <div class="card-meta"><span>+75 Points</span></div>
-        </article>
-
-        <article class="card">
-          <div>
-            <div class="card-top">
-              <div class="card-icon">&#127942;</div>
-              <span class="badge badge-gold">Active</span>
-            </div>
-            <h3>30-Day Sketchbook Habit</h3>
-            <p>Enrolled in a community consistency challenge to practice 15 minutes daily.</p>
-          </div>
-          <div class="card-meta"><span>In Progress</span></div>
-        </article>
-      </div>
+      <div id="profileBadgesList" class="grid-3"></div>
     </div>
   </section>
 
