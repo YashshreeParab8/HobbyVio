@@ -1,8 +1,8 @@
 :root {
   /* Reference Brand Palette */
-  --color-coral: #F9A9A9;
-  --color-green: #f8a2a2;
-  --color-green-hover: #f6acac;
+  --color-coral: #f07c7c;
+  --color-green: #f07c7c;
+  --color-green-hover: #e46464;
   --color-indigo: #782e93;
   --color-indigo-dark: #3B326B;
 
@@ -12,7 +12,7 @@
   --bg-subtle: #F6F6FA;
   --bg-muted: #E9E9F2;
 
-  /* Light Tinted Card Surfaces  */
+  /* Light Tinted Card Surfaces */
   --tint-green: #BFE8CF;
   --tint-indigo: #C8C4E4;
   --tint-coral: #FAD0D0;
@@ -30,7 +30,7 @@
   --warning: #B57614;
   --danger: #C93B4B;
 
-  /* Typography*/
+  /* Typography */
   --font-sans: "Plus Jakarta Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
   --font-display: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
 
@@ -166,7 +166,7 @@ button, input, select, textarea {
   gap: 1.25rem;
 }
 
-/* Header & Navigation (Deep Indigo #4C4185 Bar) */
+/* Header & Navigation */
 .site-header {
   position: sticky;
   top: 0;
@@ -353,12 +353,12 @@ button, input, select, textarea {
 
 .btn-warm {
   background-color: var(--color-coral);
-  color: var(--text-primary);
+  color: var(--text-inverse);
 }
 
 .btn-warm:hover {
-  background-color: #F48E8E;
-  color: var(--text-primary);
+  background-color: var(--color-green-hover);
+  color: var(--text-inverse);
 }
 
 .btn-outline {
@@ -441,7 +441,7 @@ button, input, select, textarea {
   color: var(--text-inverse);
 }
 
-/* Hero Section (Behance #4C4185 Backdrop + Clean Pattern) */
+/* Hero Section */
 .hero {
   padding: 3.5rem 0 4rem;
   background-color: var(--color-indigo);
@@ -460,9 +460,9 @@ button, input, select, textarea {
   display: inline-block;
   margin-bottom: 0.75rem;
   padding: 0.28rem 0.85rem;
-  background-color: rgba(249, 169, 169, 0.22);
+  background-color: rgba(240, 124, 124, 0.22);
   border: 1px solid var(--color-coral);
-  color: var(--color-coral);
+  color: #FFD5D5;
   border-radius: var(--radius-pill);
   font-size: 0.76rem;
   font-weight: 700;
@@ -499,7 +499,7 @@ button, input, select, textarea {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--color-coral);
+  color: #FFD5D5;
   margin-right: 0.2rem;
 }
 
@@ -535,7 +535,7 @@ button, input, select, textarea {
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--color-green);
+  color: #FFD5D5;
   margin-bottom: 0.15rem;
 }
 
@@ -626,7 +626,7 @@ button, input, select, textarea {
   gap: 1rem;
 }
 
-/* Behance Bento Feature Cards (Green, Indigo, Coral) */
+/* Bento Feature Cards */
 .explore-arrow-link {
   display: inline-flex;
   align-items: center;
@@ -769,7 +769,7 @@ button, input, select, textarea {
   border-radius: var(--radius-pill);
 }
 
-/* Staggered 3+2 Testimonials Grid (Behance Pattern) */
+/* Staggered 3+2 Testimonials Grid */
 .testimonials-top {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -812,7 +812,7 @@ button, input, select, textarea {
   flex-shrink: 0;
 }
 
-/* FAQ Accordion (Behance Pattern) */
+/* FAQ Accordion */
 .faq-list {
   max-width: 820px;
   margin: 0 auto;
@@ -961,10 +961,10 @@ button, input, select, textarea {
 .fav-btn.is-fav {
   background-color: var(--color-coral);
   border-color: var(--color-coral);
-  color: var(--text-primary);
+  color: var(--text-inverse);
 }
 
-/* Bottom Showcase Box (Behance App/Action Box Pattern) */
+/* Bottom Showcase Box */
 .showcase-box {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-strong);
@@ -1030,7 +1030,7 @@ select:focus,
 textarea:focus {
   outline: none;
   border-color: var(--color-indigo);
-  box-shadow: 0 0 0 3px rgba(76, 65, 133, 0.16);
+  box-shadow: 0 0 0 3px rgba(120, 46, 147, 0.16);
 }
 
 .checkbox-row {
@@ -1089,7 +1089,7 @@ textarea:focus {
 
 .lesson-item.completed {
   background-color: #F1FAF4;
-  border-color: var(--color-green);
+  border-color: var(--success);
 }
 
 .lesson-left {
@@ -1102,7 +1102,7 @@ textarea:focus {
   width: 20px;
   height: 20px;
   margin-top: 0.2rem;
-  accent-color: var(--color-green);
+  accent-color: var(--success);
   cursor: pointer;
   flex-shrink: 0;
 }
@@ -1245,9 +1245,7 @@ tr:hover td {
   color: var(--text-inverse);
 }
 
-/* ==========================================================================
-   Popups / Modals & Toast Notifications
-   ========================================================================== */
+/* Popups / Modals & Toast Notifications */
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -1393,10 +1391,7 @@ tr:hover td {
   gap: 0.75rem;
 }
 
-.toast.toast-warm {
-  border-left-color: var(--color-coral);
-}
-
+.toast.toast-warm,
 .toast.toast-gold {
   border-left-color: var(--color-coral);
 }
@@ -1410,7 +1405,39 @@ tr:hover td {
   border-radius: var(--radius-md);
 }
 
-/* Footer (Behance #4C4185 Solid Indigo Footer) */
+/* Achievement Badges Polish */
+#profileBadgesList .card {
+  position: relative;
+  border-radius: 14px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#profileBadgesList .card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+}
+
+#profileBadgesList .card-icon {
+  width: 48px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fff7e6, #fde2b8);
+  border: 2px solid #f5b942;
+  box-shadow: 0 4px 10px rgba(245, 185, 66, 0.25);
+}
+
+#profileBadgesList .card[style*="opacity"] .card-icon {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  box-shadow: none;
+  filter: grayscale(100%);
+}
+
+/* Footer */
 .site-footer {
   background-color: var(--color-indigo);
   color: rgba(255, 255, 255, 0.88);
@@ -1451,7 +1478,7 @@ tr:hover td {
 }
 
 .site-footer a:hover {
-  color: var(--color-coral);
+  color: #FFD5D5;
   text-decoration: underline;
 }
 
