@@ -46,7 +46,7 @@
       <div>
         <span class="badge badge-sage">Module 2 • Learning &amp; Progress Tracking</span>
         <h1 style="margin-top:0.5rem;">Structured Roadmaps &amp; Curated Tutorials</h1>
-        <p>Select a hobby roadmap, preview curated YouTube tutorials in a popup, and check off lessons to track your milestones.</p>
+        <p>Select a hobby roadmap, watch curated YouTube tutorials in a popup, and check off lessons to track your milestones.</p>
       </div>
       <div style="min-width:250px;">
         <label for="roadmapHobbySelect" style="display:block;margin-bottom:0.35rem;">Active Hobby Roadmap</label>
@@ -104,6 +104,7 @@
               data-tutorial-creator="Studio Botanicals (YouTube Curated)"
               data-tutorial-duration="14 mins"
               data-tutorial-summary="Covers taping down 300gsm paper, loading round brushes, and practicing damp vs. wet puddle control."
+              data-tutorial-url="https://www.youtube.com/watch?v=REPLACE_WITH_WP_1"
             >Watch Tutorial</button>
           </div>
 
@@ -124,6 +125,7 @@
               data-tutorial-creator="Calm Palette Academy (YouTube Curated)"
               data-tutorial-duration="19 mins"
               data-tutorial-summary="Step-by-step angle tilts, bead control across paper, and soft edge blooms."
+              data-tutorial-url="https://www.youtube.com/watch?v=REPLACE_WITH_WP_2"
             >Watch Tutorial</button>
           </div>
 
@@ -144,6 +146,7 @@
               data-tutorial-creator="Earth &amp; Pigment (YouTube Curated)"
               data-tutorial-duration="16 mins"
               data-tutorial-summary="Create a 12-swatch botanical palette and avoid muddy mixtures when layering glazes."
+              data-tutorial-url="https://www.youtube.com/watch?v=REPLACE_WITH_WP_3"
             >Watch Tutorial</button>
           </div>
 
@@ -164,6 +167,7 @@
               data-tutorial-creator="Studio Botanicals (YouTube Curated)"
               data-tutorial-duration="24 mins"
               data-tutorial-summary="Full guided paint-along from light graphite sketch to final dry-brush leaf highlights."
+              data-tutorial-url="https://www.youtube.com/watch?v=REPLACE_WITH_WP_4"
             >Watch Tutorial</button>
           </div>
         </div>
@@ -197,6 +201,7 @@
               data-tutorial-creator="Fretboard Foundations (YouTube Curated)"
               data-tutorial-duration="12 mins"
               data-tutorial-summary="Shows how to hold an acoustic guitar comfortably and tune accurately before every practice."
+              data-tutorial-url="https://www.youtube.com/watch?v=REPLACE_WITH_AG_1"
             >Watch Tutorial</button>
           </div>
 
@@ -217,6 +222,7 @@
               data-tutorial-creator="Fretboard Foundations (YouTube Curated)"
               data-tutorial-duration="18 mins"
               data-tutorial-summary="1-minute chord change drills to build smooth transitions between essential folk chords."
+              data-tutorial-url="https://www.youtube.com/watch?v=REPLACE_WITH_AG_2"
             >Watch Tutorial</button>
           </div>
 
@@ -237,6 +243,7 @@
               data-tutorial-creator="Acoustic Porch (YouTube Curated)"
               data-tutorial-duration="15 mins"
               data-tutorial-summary="Practice the classic D-DU-UDU pattern at 70 BPM and 90 BPM."
+              data-tutorial-url="https://www.youtube.com/watch?v=REPLACE_WITH_AG_3"
             >Watch Tutorial</button>
           </div>
         </div>
@@ -270,6 +277,7 @@
               data-tutorial-creator="Warm Hearth Kitchen (YouTube Curated)"
               data-tutorial-duration="11 mins"
               data-tutorial-summary="1:2:2 feeding schedule, water temperature cues, and float-test guidance."
+              data-tutorial-url="https://www.youtube.com/watch?v=REPLACE_WITH_SD_1"
             >Watch Tutorial</button>
           </div>
 
@@ -290,6 +298,7 @@
               data-tutorial-creator="Warm Hearth Kitchen (YouTube Curated)"
               data-tutorial-duration="21 mins"
               data-tutorial-summary="Visual signs that bulk fermentation is ready for shaping."
+              data-tutorial-url="https://www.youtube.com/watch?v=REPLACE_WITH_SD_2"
             >Watch Tutorial</button>
           </div>
 
@@ -310,6 +319,7 @@
               data-tutorial-creator="Warm Hearth Kitchen (YouTube Curated)"
               data-tutorial-duration="17 mins"
               data-tutorial-summary="Covers cold-proofing overnight and baking covered vs. uncovered temperatures."
+              data-tutorial-url="https://www.youtube.com/watch?v=REPLACE_WITH_SD_3"
             >Watch Tutorial</button>
           </div>
         </div>
@@ -346,6 +356,7 @@
               data-tutorial-creator="Earth &amp; Pigment (YouTube Curated)"
               data-tutorial-duration="18 mins"
               data-tutorial-summary="Learn split-primary palettes and how complementary pigments neutralize bright colors naturally."
+              data-tutorial-url="https://www.youtube.com/watch?v=REPLACE_WITH_RES_1"
             >Open Preview Popup</button>
           </div>
         </article>
@@ -368,6 +379,7 @@
               data-tutorial-creator="Fretboard Foundations (YouTube Curated)"
               data-tutorial-duration="15 mins"
               data-tutorial-summary="5 minutes finger stretching, 5 minutes chord transitions, 5 minutes metronome strumming."
+              data-tutorial-url="https://www.youtube.com/watch?v=REPLACE_WITH_RES_2"
             >Open Preview Popup</button>
           </div>
         </article>
@@ -390,6 +402,7 @@
               data-tutorial-creator="Lens &amp; Light (YouTube Curated)"
               data-tutorial-duration="13 mins"
               data-tutorial-summary="Practical outdoor examples showing motion freeze, shallow depth of field, and low-light balance."
+              data-tutorial-url="https://www.youtube.com/watch?v=REPLACE_WITH_RES_3"
             >Open Preview Popup</button>
           </div>
         </article>
@@ -407,7 +420,7 @@
     </div>
   </footer>
 
-  <!-- Tutorial Preview Modal -->
+  <!-- Tutorial Preview Modal (Embedded YouTube Player) -->
   <div id="tutorialModal" class="modal-overlay" aria-hidden="true" role="dialog" aria-labelledby="tutorialModalTitle">
     <div class="modal-box modal-lg">
       <div class="modal-header">
@@ -415,13 +428,18 @@
         <button type="button" class="modal-close" data-close-modal="tutorialModal" aria-label="Close">&times;</button>
       </div>
       <div class="modal-body">
-        <div class="video-placeholder">
-          <div style="font-size:2.2rem;margin-bottom:0.4rem;">&#9654;</div>
-          <strong id="tutorialModalCreator">Curated YouTube Tutorial</strong>
-          <span style="font-size:0.88rem;color:rgba(255,255,255,0.8);">Video player frame ready for backend/YouTube embed integration</span>
+        <div id="tutorialVideoWrap" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin-bottom:1rem;background:#1b1b24;">
+          <iframe
+            id="tutorialVideoFrame"
+            src=""
+            title="Hobbyvio Tutorial Video"
+            style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
         </div>
-        <div style="display:flex;gap:0.5rem;margin-bottom:0.85rem;">
-          <span class="badge badge-sage">Curated Resource</span>
+        <div style="display:flex;gap:0.5rem;margin-bottom:0.85rem;flex-wrap:wrap;align-items:center;">
+          <span id="tutorialModalCreator" class="badge badge-sage">Curated YouTube Tutorial</span>
           <span id="tutorialModalDuration" class="badge badge-gold">15 mins</span>
         </div>
         <p id="tutorialModalSummary" style="margin-bottom:0;"></p>
