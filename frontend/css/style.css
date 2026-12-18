@@ -1033,6 +1033,53 @@ textarea:focus {
   box-shadow: 0 0 0 3px rgba(120, 46, 147, 0.16);
 }
 
+.password-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-input-wrap input {
+  padding-right: 4.5rem;
+}
+
+.password-input-wrap input::-ms-reveal,
+.password-input-wrap input::-ms-clear {
+  display: none;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 0.45rem;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: var(--color-indigo);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  line-height: 1.2;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.password-toggle:hover {
+  background-color: var(--bg-subtle);
+  color: var(--color-indigo-dark);
+}
+
+.password-toggle:focus-visible {
+  outline: 2px solid var(--color-indigo);
+  outline-offset: 1px;
+}
+
+.password-toggle[hidden] {
+  display: none;
+}
+
 .checkbox-row {
   display: flex;
   flex-wrap: wrap;
