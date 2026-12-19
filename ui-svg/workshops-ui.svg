@@ -1,0 +1,223 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1320" viewBox="0 0 1440 1320" fill="none">
+  <defs>
+    <style>
+      .sans { font-family: 'Plus Jakarta Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif; }
+      .h1 { font-size: 32px; font-weight: 700; letter-spacing: -0.4px; fill: #1B1B24; }
+      .h2 { font-size: 26px; font-weight: 700; letter-spacing: -0.3px; fill: #1B1B24; }
+      .h3 { font-size: 17.5px; font-weight: 700; fill: #1B1B24; }
+      .body { font-size: 14.5px; font-weight: 400; fill: #525260; }
+      .label { font-size: 12px; font-weight: 700; }
+      .btn-text { font-size: 13px; font-weight: 600; }
+    </style>
+    <filter id="shadowSm" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#1B1B24" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <rect width="1440" height="1320" fill="#FFFFFF"/>
+
+  <!-- HEADER -->
+  <rect x="0" y="0" width="1440" height="62" fill="#9a4eb5"/>
+  <g transform="translate(150, 17)">
+    <rect x="0" y="0" width="28" height="28" rx="8" fill="#f8a2a2"/>
+    <text x="14" y="19" text-anchor="middle" class="sans" font-size="14" font-weight="700" fill="#FFFFFF">H</text>
+    <text x="38" y="20" class="sans" font-size="20" font-weight="700" fill="#FFFFFF">Hobbyvio</text>
+  </g>
+  <g transform="translate(360, 15)" class="sans" font-size="13.5" font-weight="600">
+    <text x="33" y="20.5" text-anchor="middle" fill="#FFFFFF" fill-opacity="0.88">Home</text>
+    <text x="128" y="20.5" text-anchor="middle" fill="#FFFFFF" fill-opacity="0.88">Discover Hobbies</text>
+    <text x="242" y="20.5" text-anchor="middle" fill="#FFFFFF" fill-opacity="0.88">Learning Hub</text>
+    <text x="338" y="20.5" text-anchor="middle" fill="#FFFFFF" fill-opacity="0.88">Challenges</text>
+    <rect x="388" y="0" width="144" height="32" rx="16" fill="#f8a2a2"/>
+    <text x="460" y="20.5" text-anchor="middle" fill="#FFFFFF">Workshops &amp; Stores</text>
+    <text x="572" y="20.5" text-anchor="middle" fill="#FFFFFF" fill-opacity="0.88">My Profile</text>
+    <text x="646" y="20.5" text-anchor="middle" fill="#FFFFFF" fill-opacity="0.88">Admin</text>
+  </g>
+  <g transform="translate(1110, 15)">
+    <rect x="0" y="0" width="80" height="32" rx="16" fill="none" stroke="#FFFFFF" stroke-opacity="0.45"/>
+    <text x="40" y="20.5" text-anchor="middle" class="sans" font-size="13" font-weight="600" fill="#FFFFFF">Sign In</text>
+    <rect x="88" y="0" width="92" height="32" rx="16" fill="#f8a2a2"/>
+    <text x="134" y="20.5" text-anchor="middle" class="sans" font-size="13" font-weight="600" fill="#FFFFFF">Join Free</text>
+  </g>
+
+  <!-- PAGE BANNER -->
+  <rect x="0" y="62" width="1440" height="162" fill="#F6F6FA"/>
+  <line x1="0" y1="224" x2="1440" y2="224" stroke="#E2E2EC"/>
+  <g transform="translate(150, 98)">
+    <rect x="0" y="0" width="320" height="24" rx="12" fill="#FAD0D0"/>
+    <text x="160" y="16" text-anchor="middle" class="sans label" fill="#8E2C2C">Module 4 • Workshops, Stores, Surveys &amp; Feedback</text>
+    <text x="0" y="58" class="sans h1">Local Workshops, Hobby Stores &amp; Community Feedback</text>
+    <text x="0" y="86" class="sans body">Find hands-on classes nearby, locate trusted local supply stores, participate in surveys, and read learner reviews.</text>
+
+    <rect x="882" y="30" width="122" height="38" rx="19" fill="#f8a2a2"/>
+    <text x="943" y="53.5" text-anchor="middle" class="sans btn-text" fill="#FFFFFF">Take Survey</text>
+    <rect x="1014" y="30" width="126" height="38" rx="19" fill="#FFFFFF" stroke="#C9C9D8"/>
+    <text x="1077" y="53.5" text-anchor="middle" class="sans btn-text" fill="#1B1B24">Leave Review</text>
+  </g>
+
+  <!-- SECTION 1: WORKSHOPS -->
+  <g transform="translate(150, 266)">
+    <text x="0" y="0" class="sans h2">Upcoming Workshops &amp; Classes</text>
+    <text x="0" y="26" class="sans body">Reserve a spot in small-group sessions led by local artisans and mentors.</text>
+
+    <!-- Workshop 1 -->
+    <g transform="translate(0, 50)" filter="url(#shadowSm)">
+      <rect x="0" y="0" width="364" height="222" rx="14" fill="#FFFFFF" stroke="#E2E2EC"/>
+      <rect x="22" y="20" width="68" height="24" rx="12" fill="#FAD0D0"/>
+      <text x="56" y="36" text-anchor="middle" class="sans label" fill="#8E2C2C">Pottery</text>
+      <rect x="242" y="20" width="100" height="24" rx="12" fill="#F6F6FA" stroke="#E2E2EC"/>
+      <text x="292" y="36" text-anchor="middle" class="sans label" fill="#525260">12 Seats Left</text>
+      <text x="22" y="74" class="sans h3">Wheel-Thrown Pottery Basics</text>
+      <text x="22" y="100" class="sans" font-size="13.5" fill="#525260">Learn clay centering, pulling cylinder walls,</text>
+      <text x="22" y="120" class="sans" font-size="13.5" fill="#525260">and shaping your own stoneware mug.</text>
+      <text x="22" y="150" class="sans" font-size="12.5" fill="#767686">Sat, 10:30 AM • Kothrud Craft Studio</text>
+      <line x1="22" y1="166" x2="342" y2="166" stroke="#E2E2EC"/>
+      <text x="22" y="198" class="sans" font-size="16" font-weight="700" fill="#1B1B24">₹850</text>
+      <rect x="228" y="178" width="114" height="30" rx="15" fill="#f8a2a2"/>
+      <text x="285" y="197.5" text-anchor="middle" class="sans btn-text" fill="#FFFFFF">Reserve Seat</text>
+    </g>
+
+    <!-- Workshop 2 -->
+    <g transform="translate(388, 50)" filter="url(#shadowSm)">
+      <rect x="0" y="0" width="364" height="222" rx="14" fill="#FFFFFF" stroke="#E2E2EC"/>
+      <rect x="22" y="20" width="76" height="24" rx="12" fill="#BFE8CF"/>
+      <text x="60" y="36" text-anchor="middle" class="sans label" fill="#1D6138">Painting</text>
+      <rect x="248" y="20" width="94" height="24" rx="12" fill="#F6F6FA" stroke="#E2E2EC"/>
+      <text x="295" y="36" text-anchor="middle" class="sans label" fill="#525260">8 Seats Left</text>
+      <text x="22" y="74" class="sans h3">Botanical Watercolor Morning</text>
+      <text x="22" y="100" class="sans" font-size="13.5" fill="#525260">Guided outdoor-inspired session painting</text>
+      <text x="22" y="120" class="sans" font-size="13.5" fill="#525260">eucalyptus and hibiscus studies.</text>
+      <text x="22" y="150" class="sans" font-size="12.5" fill="#767686">Sun, 9:00 AM • Deccan Art Loft</text>
+      <line x1="22" y1="166" x2="342" y2="166" stroke="#E2E2EC"/>
+      <text x="22" y="198" class="sans" font-size="16" font-weight="700" fill="#1B1B24">₹600</text>
+      <rect x="228" y="178" width="114" height="30" rx="15" fill="#f8a2a2"/>
+      <text x="285" y="197.5" text-anchor="middle" class="sans btn-text" fill="#FFFFFF">Reserve Seat</text>
+    </g>
+
+    <!-- Workshop 3 -->
+    <g transform="translate(776, 50)" filter="url(#shadowSm)">
+      <rect x="0" y="0" width="364" height="222" rx="14" fill="#FFFFFF" stroke="#E2E2EC"/>
+      <rect x="22" y="20" width="66" height="24" rx="12" fill="#C8C4E4"/>
+      <text x="55" y="36" text-anchor="middle" class="sans label" fill="#9a4eb5">Music</text>
+      <rect x="256" y="20" width="86" height="24" rx="12" fill="#F6F6FA" stroke="#E2E2EC"/>
+      <text x="299" y="36" text-anchor="middle" class="sans label" fill="#525260">Open Jam</text>
+      <text x="22" y="74" class="sans h3">Acoustic Guitar Campfire Circle</text>
+      <text x="22" y="100" class="sans" font-size="13.5" fill="#525260">Beginner-friendly group chord practice and</text>
+      <text x="22" y="120" class="sans" font-size="13.5" fill="#525260">sing-along session with rhythm coaching.</text>
+      <text x="22" y="150" class="sans" font-size="12.5" fill="#767686">Sat, 5:00 PM • Shivajinagar Music Room</text>
+      <line x1="22" y1="166" x2="342" y2="166" stroke="#E2E2EC"/>
+      <text x="22" y="198" class="sans" font-size="16" font-weight="700" fill="#1B1B24">Free</text>
+      <rect x="228" y="178" width="114" height="30" rx="15" fill="#f8a2a2"/>
+      <text x="285" y="197.5" text-anchor="middle" class="sans btn-text" fill="#FFFFFF">Reserve Seat</text>
+    </g>
+  </g>
+
+  <!-- SECTION 2: LOCAL HOBBY STORES -->
+  <g transform="translate(0, 576)">
+    <rect x="0" y="0" width="1440" height="348" fill="#F6F6FA"/>
+    <line x1="0" y1="0" x2="1440" y2="0" stroke="#E2E2EC"/>
+    <line x1="0" y1="348" x2="1440" y2="348" stroke="#E2E2EC"/>
+
+    <g transform="translate(150, 42)">
+      <text x="0" y="0" class="sans h2">Local Hobby Supply Stores</text>
+      <text x="0" y="26" class="sans body">Trusted neighborhood shops for paints, papers, musical accessories, baking tools, and seeds.</text>
+
+      <!-- Store 1 -->
+      <g transform="translate(0, 48)" filter="url(#shadowSm)">
+        <rect x="0" y="0" width="364" height="218" rx="14" fill="#FFFFFF" stroke="#E2E2EC"/>
+        <rect x="22" y="20" width="42" height="42" rx="12" fill="#F6F6FA" stroke="#E2E2EC"/>
+        <rect x="31" y="34" width="24" height="16" rx="2" fill="#F9A9A9"/>
+        <rect x="252" y="20" width="90" height="24" rx="12" fill="#BFE8CF"/>
+        <text x="297" y="36" text-anchor="middle" class="sans label" fill="#1D6138">Art &amp; Craft</text>
+        <text x="22" y="88" class="sans h3">Kala Kendra Fine Art Supplies</text>
+        <text x="22" y="114" class="sans" font-size="13.5" fill="#525260">Cold-press watercolor blocks, pigments,</text>
+        <text x="22" y="134" class="sans" font-size="13.5" fill="#525260">calligraphy nibs, and carving tools.</text>
+        <text x="22" y="158" class="sans" font-size="12.5" fill="#767686">FC Road • Open 10 AM - 8:30 PM</text>
+        <rect x="22" y="174" width="320" height="30" rx="15" fill="#FFFFFF" stroke="#C9C9D8"/>
+        <text x="182" y="193.5" text-anchor="middle" class="sans btn-text" fill="#1B1B24">Store Details &amp; Contact</text>
+      </g>
+
+      <!-- Store 2 -->
+      <g transform="translate(388, 48)" filter="url(#shadowSm)">
+        <rect x="0" y="0" width="364" height="218" rx="14" fill="#FFFFFF" stroke="#E2E2EC"/>
+        <rect x="22" y="20" width="42" height="42" rx="12" fill="#F6F6FA" stroke="#E2E2EC"/>
+        <circle cx="40" cy="45" r="5" fill="#9a4eb5"/>
+        <path d="M44 45 V32 L51 34" stroke="#9a4eb5" stroke-width="2.2" fill="none"/>
+        <rect x="250" y="20" width="92" height="24" rx="12" fill="#C8C4E4"/>
+        <text x="296" y="36" text-anchor="middle" class="sans label" fill="#9a4eb5">Music Gear</text>
+        <text x="22" y="88" class="sans h3">Swaralaya Acoustic &amp; Strings</text>
+        <text x="22" y="114" class="sans" font-size="13.5" fill="#525260">Acoustic guitars, ukuleles, tuners, capos,</text>
+        <text x="22" y="134" class="sans" font-size="13.5" fill="#525260">sheet music stands, and basic repairs.</text>
+        <text x="22" y="158" class="sans" font-size="12.5" fill="#767686">Sadashiv Peth • Open 10:30 AM - 8 PM</text>
+        <rect x="22" y="174" width="320" height="30" rx="15" fill="#FFFFFF" stroke="#C9C9D8"/>
+        <text x="182" y="193.5" text-anchor="middle" class="sans btn-text" fill="#1B1B24">Store Details &amp; Contact</text>
+      </g>
+
+      <!-- Store 3 -->
+      <g transform="translate(776, 48)" filter="url(#shadowSm)">
+        <rect x="0" y="0" width="364" height="218" rx="14" fill="#FFFFFF" stroke="#E2E2EC"/>
+        <rect x="22" y="20" width="42" height="42" rx="12" fill="#F6F6FA" stroke="#E2E2EC"/>
+        <path d="M43 51 V34 M43 41 C37 39 37 33 43 34 M43 39 C49 37 49 31 43 33" stroke="#2F8D54" stroke-width="2" stroke-linecap="round"/>
+        <rect x="222" y="20" width="120" height="24" rx="12" fill="#FAD0D0"/>
+        <text x="282" y="36" text-anchor="middle" class="sans label" fill="#8E2C2C">Baking &amp; Garden</text>
+        <text x="22" y="88" class="sans h3">Hearth &amp; Soil Maker Mart</text>
+        <text x="22" y="114" class="sans" font-size="13.5" fill="#525260">Banneton proofing baskets, bread lames,</text>
+        <text x="22" y="134" class="sans" font-size="13.5" fill="#525260">herb seeds, terracotta pots, and compost.</text>
+        <text x="22" y="158" class="sans" font-size="12.5" fill="#767686">Baner Road • Open 9:30 AM - 8 PM</text>
+        <rect x="22" y="174" width="320" height="30" rx="15" fill="#FFFFFF" stroke="#C9C9D8"/>
+        <text x="182" y="193.5" text-anchor="middle" class="sans btn-text" fill="#1B1B24">Store Details &amp; Contact</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- SECTION 3: RATINGS & REVIEWS -->
+  <g transform="translate(150, 968)">
+    <text x="0" y="0" class="sans h2">Learner Ratings, Reviews &amp; Feedback</text>
+    <text x="0" y="26" class="sans body">Read authentic experiences from fellow hobbyists or share your own rating.</text>
+
+    <rect x="888" y="-4" width="114" height="34" rx="17" fill="#FFFFFF" stroke="#C9C9D8"/>
+    <text x="945" y="17.5" text-anchor="middle" class="sans btn-text" fill="#1B1B24">Take Survey</text>
+    <rect x="1012" y="-4" width="128" height="34" rx="17" fill="#f8a2a2"/>
+    <text x="1076" y="17.5" text-anchor="middle" class="sans btn-text" fill="#FFFFFF">Write a Review</text>
+
+    <!-- Review 1 -->
+    <g transform="translate(0, 50)" filter="url(#shadowSm)">
+      <rect x="0" y="0" width="364" height="172" rx="14" fill="#FFFFFF" stroke="#E2E2EC"/>
+      <text x="22" y="38" class="sans" font-size="16" font-weight="700" fill="#1B1B24">Watercolor Painting</text>
+      <text x="22" y="58" class="sans" font-size="16" font-weight="700" fill="#1B1B24">Roadmap</text>
+      <rect x="274" y="22" width="68" height="24" rx="12" fill="#C8C4E4"/>
+      <text x="308" y="38" text-anchor="middle" class="sans label" fill="#9a4eb5">5 / 5 ★</text>
+      <text x="22" y="92" class="sans" font-size="13.5" fill="#525260">Having the starter kit list and curated</text>
+      <text x="22" y="112" class="sans" font-size="13.5" fill="#525260">YouTube washes saved hours of searching.</text>
+      <text x="22" y="148" class="sans" font-size="12.5" fill="#767686">By Aditi Kulkarni • 2 days ago</text>
+    </g>
+
+    <!-- Review 2 -->
+    <g transform="translate(388, 50)" filter="url(#shadowSm)">
+      <rect x="0" y="0" width="364" height="172" rx="14" fill="#FFFFFF" stroke="#E2E2EC"/>
+      <text x="22" y="38" class="sans" font-size="16" font-weight="700" fill="#1B1B24">Wheel-Thrown Pottery</text>
+      <text x="22" y="58" class="sans" font-size="16" font-weight="700" fill="#1B1B24">Workshop</text>
+      <rect x="274" y="22" width="68" height="24" rx="12" fill="#C8C4E4"/>
+      <text x="308" y="38" text-anchor="middle" class="sans label" fill="#9a4eb5">5 / 5 ★</text>
+      <text x="22" y="92" class="sans" font-size="13.5" fill="#525260">Small batch size meant plenty of hands-on</text>
+      <text x="22" y="112" class="sans" font-size="13.5" fill="#525260">guidance. Great atmosphere for beginners.</text>
+      <text x="22" y="148" class="sans" font-size="12.5" fill="#767686">By Pranav Kulkarni • 5 days ago</text>
+    </g>
+
+    <!-- Review 3 -->
+    <g transform="translate(776, 50)" filter="url(#shadowSm)">
+      <rect x="0" y="0" width="364" height="172" rx="14" fill="#FFFFFF" stroke="#E2E2EC"/>
+      <text x="22" y="38" class="sans" font-size="16" font-weight="700" fill="#1B1B24">Acoustic Guitar Basics</text>
+      <rect x="274" y="22" width="68" height="24" rx="12" fill="#C8C4E4"/>
+      <text x="308" y="38" text-anchor="middle" class="sans label" fill="#9a4eb5">4 / 5 ★</text>
+      <text x="22" y="92" class="sans" font-size="13.5" fill="#525260">The 1-minute chord drill challenge helped</text>
+      <text x="22" y="112" class="sans" font-size="13.5" fill="#525260">me finally switch cleanly between G and C.</text>
+      <text x="22" y="148" class="sans" font-size="12.5" fill="#767686">By Sneha Patil • 1 week ago</text>
+    </g>
+  </g>
+
+  <!-- FOOTER -->
+  <rect x="0" y="1232" width="1440" height="88" fill="#9a4eb5"/>
+  <text x="150" y="1282" class="sans" font-size="13.5" fill="#FFFFFF" fill-opacity="0.82">© 2026 Hobbyvio • Module 4: Workshops, Stores, Surveys &amp; Feedback</text>
+  <text x="1290" y="1282" text-anchor="end" class="sans" font-size="13.5" font-weight="600" fill="#FFFFFF">Admin Dashboard →</text>
+</svg>
