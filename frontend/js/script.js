@@ -187,6 +187,9 @@
     if (!modal) return;
     modal.classList.remove("is-open");
     modal.setAttribute("aria-hidden", "true");
+    // Stop any playing YouTube embed immediately when closing a modal
+    const iframe = modal.querySelector("iframe");
+    if (iframe) iframe.src = "";
     resetPasswordVisibility(modal);
     if (!document.querySelector(".modal-overlay.is-open")) {
       document.body.style.overflow = "";
@@ -198,6 +201,8 @@
     document.querySelectorAll(".modal-overlay.is-open").forEach((m) => {
       m.classList.remove("is-open");
       m.setAttribute("aria-hidden", "true");
+      const iframe = m.querySelector("iframe");
+      if (iframe) iframe.src = "";
       resetPasswordVisibility(m);
     });
     document.body.style.overflow = "";
@@ -741,7 +746,7 @@
   }
 
   /* ------------------------------------------------------------------------
-5. Learning Roadmap, Lesson Tracking & Tutorial Popup
+5. Learning Roadmap, Lesson Tracking & Embedded YouTube Tutorial Popup
      ------------------------------------------------------------------------ */
   function completeLesson(id) {
     if (appState.completedLessons.includes(id)) return;
@@ -820,23 +825,48 @@
     refreshProgress();
   }
 
+  function toYouTubeEmbedUrl(url) {
+    if (!url) return "";
+    const trimmed = String(url).trim();
+    if (trimmed.includes("/embed/")) return trimmed;
+    const match = trimmed.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+    if (match && match[1]) {
+      return `https://www.youtube-nocookie.com/embed/${match[1]}?rel=0`;
+    }
+    return "";
+  }
+
   function openTutorialPopup(trigger) {
     const title = trigger.getAttribute("data-tutorial-title") || "Curated Video Tutorial";
     const creator = trigger.getAttribute("data-tutorial-creator") || "Hobbyvio Curated";
     const duration = trigger.getAttribute("data-tutorial-duration") || "18 mins";
     const summary = trigger.getAttribute("data-tutorial-summary") || "";
     const lessonId = trigger.getAttribute("data-lesson-target") || "";
+    const rawUrl = trigger.getAttribute("data-tutorial-url") || "";
+    const embedUrl = toYouTubeEmbedUrl(rawUrl);
 
     const tTitle = document.getElementById("tutorialModalTitle");
     const tCreator = document.getElementById("tutorialModalCreator");
     const tDuration = document.getElementById("tutorialModalDuration");
     const tSummary = document.getElementById("tutorialModalSummary");
     const tCompleteBtn = document.getElementById("tutorialMarkCompleteBtn");
+    const tFrame = document.getElementById("tutorialVideoFrame");
+    const tWrap = document.getElementById("tutorialVideoWrap");
 
     if (tTitle) tTitle.textContent = title;
     if (tCreator) tCreator.textContent = creator;
     if (tDuration) tDuration.textContent = duration;
     if (tSummary) tSummary.textContent = summary;
+
+    if (tFrame && tWrap) {
+      if (embedUrl) {
+        tFrame.src = embedUrl;
+        tWrap.style.display = "block";
+      } else {
+        tFrame.src = "";
+        tWrap.style.display = "none";
+      }
+    }
 
     if (tCompleteBtn) {
       tCompleteBtn.style.display = lessonId ? "inline-flex" : "none";
