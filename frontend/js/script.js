@@ -829,9 +829,13 @@
     if (!url) return "";
     const trimmed = String(url).trim();
     if (trimmed.includes("/embed/")) return trimmed;
-    const match = trimmed.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{11})/);
-    if (match && match[1]) {
-      return `https://www.youtube-nocookie.com/embed/${match[1]}?rel=0`;
+    const videoMatch = trimmed.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+    if (videoMatch && videoMatch[1]) {
+      return `https://www.youtube-nocookie.com/embed/${videoMatch[1]}?rel=0`;
+    }
+    const listMatch = trimmed.match(/[?&]list=([A-Za-z0-9_-]+)/);
+    if (listMatch && listMatch[1]) {
+      return `https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(listMatch[1])}&rel=0`;
     }
     return "";
   }
