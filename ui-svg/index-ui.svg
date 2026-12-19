@@ -1,0 +1,510 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="3080" viewBox="0 0 1440 3080" fill="none">
+  <defs>
+    <style>
+      .sans { font-family: 'Plus Jakarta Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif; }
+      .h1 { font-size: 48px; font-weight: 700; letter-spacing: -0.7px; }
+      .h2 { font-size: 30px; font-weight: 700; letter-spacing: -0.4px; fill: #1B1B24; }
+      .h3 { font-size: 21px; font-weight: 700; letter-spacing: -0.2px; fill: #1B1B24; }
+      .body { font-size: 15px; font-weight: 400; fill: #525260; }
+      .small { font-size: 13px; font-weight: 400; fill: #767686; }
+      .label { font-size: 12px; font-weight: 700; }
+      .btn-text { font-size: 13.5px; font-weight: 600; }
+    </style>
+
+    <!-- Hero vertical stripe pattern matching CSS data-URI -->
+    <pattern id="heroStripes" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M0 0v36M18 0v36" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="2"/>
+    </pattern>
+
+    <!-- Soft card shadow -->
+    <filter id="shadowSm" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#1B1B24" flood-opacity="0.06"/>
+    </filter>
+    <filter id="shadowLg" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#1B1B24" flood-opacity="0.22"/>
+    </filter>
+
+    <clipPath id="potteryClip">
+      <rect x="0" y="0" width="465" height="175" rx="18"/>
+    </clipPath>
+    <clipPath id="paintingClip">
+      <rect x="0" y="0" width="465" height="175" rx="18"/>
+    </clipPath>
+  </defs>
+
+  <!-- Page Background -->
+  <rect width="1440" height="3080" fill="#FFFFFF"/>
+
+  <!-- ==================== 1. HEADER BAR ==================== -->
+  <rect x="0" y="0" width="1440" height="62" fill="#9a4eb5"/>
+  <line x1="0" y1="62" x2="1440" y2="62" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/>
+
+  <!-- Brand -->
+  <g transform="translate(150, 17)">
+    <rect x="0" y="0" width="28" height="28" rx="8" fill="#f8a2a2"/>
+    <text x="14" y="19" text-anchor="middle" class="sans" font-size="14" font-weight="700" fill="#FFFFFF">H</text>
+    <text x="38" y="20" class="sans" font-size="20" font-weight="700" fill="#FFFFFF">HobbyVio</text>
+  </g>
+
+  <!-- Nav Links -->
+  <g transform="translate(360, 15)" class="sans" font-size="13.5" font-weight="600">
+    <rect x="0" y="0" width="66" height="32" rx="16" fill="#f8a2a2"/>
+    <text x="33" y="20.5" text-anchor="middle" fill="#FFFFFF">Home</text>
+    <text x="128" y="20.5" text-anchor="middle" fill="#FFFFFF" fill-opacity="0.88">Discover Hobbies</text>
+    <text x="242" y="20.5" text-anchor="middle" fill="#FFFFFF" fill-opacity="0.88">Learning Hub</text>
+    <text x="338" y="20.5" text-anchor="middle" fill="#FFFFFF" fill-opacity="0.88">Challenges</text>
+    <text x="454" y="20.5" text-anchor="middle" fill="#FFFFFF" fill-opacity="0.88">Workshops &amp; Stores</text>
+    <text x="568" y="20.5" text-anchor="middle" fill="#FFFFFF" fill-opacity="0.88">My Profile</text>
+    <text x="642" y="20.5" text-anchor="middle" fill="#FFFFFF" fill-opacity="0.88">Admin</text>
+  </g>
+
+  <!-- Nav Guest Actions -->
+  <g transform="translate(1110, 15)">
+    <rect x="0" y="0" width="80" height="32" rx="16" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="40" y="20.5" text-anchor="middle" class="sans" font-size="13" font-weight="600" fill="#FFFFFF">Sign In</text>
+    <rect x="88" y="0" width="92" height="32" rx="16" fill="#f8a2a2"/>
+    <text x="134" y="20.5" text-anchor="middle" class="sans" font-size="13" font-weight="600" fill="#FFFFFF">Join Free</text>
+  </g>
+
+  <!-- ==================== 2. HERO SECTION ==================== -->
+  <rect x="0" y="62" width="1440" height="538" fill="#9a4eb5"/>
+  <rect x="0" y="62" width="1440" height="538" fill="url(#heroStripes)"/>
+
+  <!-- Hero Left Column -->
+  <g transform="translate(150, 118)">
+    <!-- Eyebrow -->
+    <rect x="0" y="0" width="224" height="28" rx="14" fill="#F9A9A9" fill-opacity="0.22" stroke="#F9A9A9" stroke-width="1"/>
+    <text x="112" y="18" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="#F9A9A9">CENTRALIZED HOBBY WORKSPACE</text>
+
+    <!-- Display Heading -->
+    <text x="0" y="76" class="sans h1" fill="#FFFFFF">Dive in and explore</text>
+    <text x="0" y="130" class="sans h1" fill="#FFFFFF">your hobbies today!</text>
+
+    <!-- Lead Text -->
+    <text x="0" y="172" class="sans" font-size="16.5" fill="#FFFFFF" fill-opacity="0.85">Your calm gateway to discovering crafts, following structured</text>
+    <text x="0" y="198" class="sans" font-size="16.5" fill="#FFFFFF" fill-opacity="0.85">roadmaps, tracking completed lessons, joining challenges, and</text>
+    <text x="0" y="224" class="sans" font-size="16.5" fill="#FFFFFF" fill-opacity="0.85">finding local workshops.</text>
+
+    <!-- Quick Preview Chips -->
+    <g transform="translate(0, 254)">
+      <text x="0" y="20" class="sans" font-size="11.5" font-weight="700" letter-spacing="0.7" fill="#F9A9A9">QUICK PREVIEW:</text>
+
+      <rect x="118" y="0" width="98" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.12" stroke="#FFFFFF" stroke-opacity="0.32"/>
+      <text x="167" y="19.5" text-anchor="middle" class="sans" font-size="13" font-weight="600" fill="#FFFFFF">Watercolor</text>
+
+      <rect x="224" y="0" width="126" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.12" stroke="#FFFFFF" stroke-opacity="0.32"/>
+      <text x="287" y="19.5" text-anchor="middle" class="sans" font-size="13" font-weight="600" fill="#FFFFFF">Acoustic Guitar</text>
+
+      <rect x="358" y="0" width="96" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.12" stroke="#FFFFFF" stroke-opacity="0.32"/>
+      <text x="406" y="19.5" text-anchor="middle" class="sans" font-size="13" font-weight="600" fill="#FFFFFF">Sourdough</text>
+
+      <rect x="462" y="0" width="106" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.12" stroke="#FFFFFF" stroke-opacity="0.32"/>
+      <text x="515" y="19.5" text-anchor="middle" class="sans" font-size="13" font-weight="600" fill="#FFFFFF">Photography</text>
+    </g>
+
+    <!-- Hero Stats -->
+    <g transform="translate(0, 314)">
+      <line x1="0" y1="0" x2="540" y2="0" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1"/>
+      <g transform="translate(0, 24)">
+        <text x="0" y="0" class="sans" font-size="13" font-weight="700" letter-spacing="0.6" fill="#f8a2a2">EXPLORE</text>
+        <text x="0" y="22" class="sans" font-size="14" fill="#FFFFFF" fill-opacity="0.82">Try something new</text>
+      </g>
+      <g transform="translate(185, 24)">
+        <text x="0" y="0" class="sans" font-size="13" font-weight="700" letter-spacing="0.6" fill="#f8a2a2">LEARN</text>
+        <text x="0" y="22" class="sans" font-size="14" fill="#FFFFFF" fill-opacity="0.82">Guided roadmaps</text>
+      </g>
+      <g transform="translate(370, 24)">
+        <text x="0" y="0" class="sans" font-size="13" font-weight="700" letter-spacing="0.6" fill="#f8a2a2">CONNECT</text>
+        <text x="0" y="22" class="sans" font-size="14" fill="#FFFFFF" fill-opacity="0.82">Workshops &amp; stores</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Hero Right Column: Staggered Collage Cards -->
+  <g transform="translate(740, 88)">
+    <!-- Top Staggered Card: Pottery -->
+    <g filter="url(#shadowLg)">
+      <rect x="0" y="0" width="465" height="222" rx="18" fill="#FFFFFF" stroke="#FFFFFF" stroke-opacity="0.25"/>
+      <!-- Vector Pottery Art -->
+      <g clip-path="url(#potteryClip)">
+        <rect x="0" y="0" width="465" height="162" fill="#F4ECE6"/>
+        <circle cx="380" cy="40" r="64" fill="#FAD0D0" fill-opacity="0.55"/>
+        <circle cx="95" cy="135" r="78" fill="#C8C4E4" fill-opacity="0.45"/>
+        <!-- Pottery Wheel & Vase -->
+        <ellipse cx="232" cy="142" rx="95" ry="16" fill="#D5C8BE"/>
+        <ellipse cx="232" cy="136" rx="82" ry="12" fill="#BFAEA2"/>
+        <path d="M190 132 C175 104, 185 68, 206 54 L258 54 C279 68, 289 104, 274 132 Z" fill="#C67D5C"/>
+        <ellipse cx="232" cy="54" rx="26" ry="7" fill="#A45E40"/>
+        <path d="M196 92 Q232 104 268 92" stroke="#E8B8A2" stroke-width="2.5" fill="none"/>
+      </g>
+      <!-- Caption -->
+      <rect x="0" y="160" width="465" height="62" rx="0" fill="#FFFFFF"/>
+      <rect x="0" y="196" width="465" height="26" rx="18" fill="#FFFFFF"/>
+      <text x="18" y="185" class="sans" font-size="15" font-weight="700" fill="#1B1B24">Hand-Built &amp; Wheel Pottery</text>
+      <text x="18" y="205" class="sans" font-size="12.5" fill="#767686">Arts &amp; Crafts • Intermediate</text>
+      <rect x="372" y="176" width="76" height="30" rx="15" fill="#FFFFFF" stroke="#C9C9D8"/>
+      <text x="410" y="195.5" text-anchor="middle" class="sans" font-size="12.5" font-weight="600" fill="#1B1B24">Preview</text>
+    </g>
+
+    <!-- Bottom Staggered Card: Painting -->
+    <g transform="translate(85, 240)" filter="url(#shadowLg)">
+      <rect x="0" y="0" width="465" height="222" rx="18" fill="#FFFFFF" stroke="#FFFFFF" stroke-opacity="0.25"/>
+      <!-- Vector Painting Easel Art -->
+      <g clip-path="url(#paintingClip)">
+        <rect x="0" y="0" width="465" height="162" fill="#EAF4EE"/>
+        <circle cx="80" cy="45" r="58" fill="#BFE8CF" fill-opacity="0.6"/>
+        <circle cx="395" cy="120" r="68" fill="#FAD0D0" fill-opacity="0.5"/>
+        <!-- Easel & Canvas -->
+        <line x1="232" y1="22" x2="178" y2="154" stroke="#8C6D53" stroke-width="5" stroke-linecap="round"/>
+        <line x1="232" y1="22" x2="286" y2="154" stroke="#8C6D53" stroke-width="5" stroke-linecap="round"/>
+        <rect x="174" y="34" width="116" height="86" rx="4" fill="#FFFFFF" stroke="#D7D2C8" stroke-width="2"/>
+        <!-- Botanical Painting inside Canvas -->
+        <path d="M182 110 Q218 70 282 96" stroke="#2F8D54" stroke-width="3" fill="none"/>
+        <ellipse cx="212" cy="76" rx="14" ry="7" transform="rotate(-28 212 76)" fill="#81C79D"/>
+        <ellipse cx="238" cy="68" rx="16" ry="8" transform="rotate(20 238 68)" fill="#5AA87A"/>
+        <circle cx="258" cy="84" r="10" fill="#F9A9A9"/>
+      </g>
+      <!-- Caption -->
+      <rect x="0" y="160" width="465" height="62" fill="#FFFFFF"/>
+      <rect x="0" y="196" width="465" height="26" rx="18" fill="#FFFFFF"/>
+      <text x="18" y="185" class="sans" font-size="15" font-weight="700" fill="#1B1B24">Watercolor &amp; Studio Painting</text>
+      <text x="18" y="205" class="sans" font-size="12.5" fill="#767686">Arts &amp; Crafts • Beginner</text>
+      <rect x="350" y="176" width="98" height="30" rx="15" fill="#f8a2a2"/>
+      <text x="399" y="195.5" text-anchor="middle" class="sans" font-size="12.5" font-weight="600" fill="#FFFFFF">Watch Intro</text>
+    </g>
+  </g>
+
+  <!-- ==================== 3. SECTION 1: BENTO FEATURE GRID ==================== -->
+  <g transform="translate(150, 654)">
+    <text x="0" y="0" class="sans h2">Grow Your Skills, Learn from Anywhere</text>
+    <text x="0" y="28" class="sans body">Structured modules built to help you stay consistent, learn practically, and connect locally.</text>
+    <text x="1140" y="14" text-anchor="end" class="sans" font-size="15" font-weight="700" fill="#1B1B24">Explore Now →</text>
+    <line x1="1038" y1="21" x2="1140" y2="21" stroke="#9a4eb5" stroke-width="2"/>
+
+    <!-- Wide Green Bento Card -->
+    <g transform="translate(0, 56)">
+      <rect x="0" y="0" width="1140" height="196" rx="18" fill="#BFE8CF" stroke="#9ED6B5" stroke-width="1"/>
+      <rect x="32" y="34" width="232" height="24" rx="12" fill="#f8a2a2"/>
+      <text x="148" y="50" text-anchor="middle" class="sans label" fill="#FFFFFF">Module 4 • Community Engagement</text>
+      <text x="32" y="92" class="sans h3">Challenges, Points &amp; Milestone Badges</text>
+      <text x="32" y="120" class="sans" font-size="14.5" fill="#2E2E3A">Stay motivated with themed hobby challenges like our 30-Day Sketchbook Habit.</text>
+      <text x="32" y="142" class="sans" font-size="14.5" fill="#2E2E3A">Log daily progress, collect points, and unlock badges alongside fellow learners.</text>
+
+      <!-- Inner White Challenge Progress Box -->
+      <g transform="translate(720, 28)">
+        <rect x="0" y="0" width="388" height="140" rx="12" fill="#FFFFFF" stroke="#9ED6B5"/>
+        <text x="20" y="34" class="sans" font-size="14.5" font-weight="700" fill="#1B1B24">30-Day Sketchbook Habit</text>
+        <rect x="294" y="17" width="74" height="24" rx="12" fill="#BFE8CF"/>
+        <text x="331" y="33" text-anchor="middle" class="sans label" fill="#1D6138">+150 pts</text>
+
+        <rect x="20" y="54" width="348" height="10" rx="5" fill="#E9E9F2"/>
+        <rect x="20" y="54" width="156" height="10" rx="5" fill="#f8a2a2"/>
+
+        <rect x="20" y="84" width="110" height="34" rx="17" fill="#FFFFFF" stroke="#C9C9D8"/>
+        <text x="75" y="105.5" text-anchor="middle" class="sans btn-text" fill="#1B1B24">All Badges</text>
+
+        <rect x="220" y="84" width="148" height="34" rx="17" fill="#f8a2a2"/>
+        <text x="294" y="105.5" text-anchor="middle" class="sans btn-text" fill="#FFFFFF">Inspect Challenge</text>
+      </g>
+    </g>
+
+    <!-- 2-Column Split Bento Cards -->
+    <g transform="translate(0, 274)">
+      <!-- Indigo Box -->
+      <rect x="0" y="0" width="558" height="218" rx="18" fill="#C8C4E4" stroke="#ACA6D6"/>
+      <rect x="28" y="28" width="194" height="24" rx="12" fill="#FFFFFF"/>
+      <text x="125" y="44" text-anchor="middle" class="sans label" fill="#9a4eb5">Module 2 • Learning Tracker</text>
+      <text x="28" y="82" class="sans h3">Curated Roadmaps &amp; Lesson Tracking</text>
+      <text x="28" y="110" class="sans" font-size="14" fill="#2E2E3A">Follow curated YouTube tutorials in sequence, monitor completed</text>
+      <text x="28" y="132" class="sans" font-size="14" fill="#2E2E3A">lessons, and hit clear skill milestones without endless playlists.</text>
+      <rect x="28" y="160" width="142" height="34" rx="17" fill="#9a4eb5"/>
+      <text x="99" y="181.5" text-anchor="middle" class="sans btn-text" fill="#FFFFFF">Open Roadmaps</text>
+      <rect x="180" y="160" width="146" height="34" rx="17" fill="#FFFFFF" stroke="#C9C9D8"/>
+      <text x="253" y="181.5" text-anchor="middle" class="sans btn-text" fill="#1B1B24">Preview Lesson 1</text>
+
+      <!-- Coral Box -->
+      <g transform="translate(582, 0)">
+        <rect x="0" y="0" width="558" height="218" rx="18" fill="#FAD0D0" stroke="#F4B0B0"/>
+        <rect x="28" y="28" width="218" height="24" rx="12" fill="#FFFFFF"/>
+        <text x="137" y="44" text-anchor="middle" class="sans label" fill="#8E2C2C">Module 4 • Workshops &amp; Stores</text>
+        <text x="28" y="82" class="sans h3">Hands-On Classes &amp; Local Supply Shops</text>
+        <text x="28" y="110" class="sans" font-size="14" fill="#2E2E3A">Reserve seats in weekend craft workshops around Pune and locate</text>
+        <text x="28" y="132" class="sans" font-size="14" fill="#2E2E3A">trusted local stores for clay, paper, strings, and baking tools.</text>
+        <rect x="28" y="160" width="174" height="34" rx="17" fill="#9a4eb5"/>
+        <text x="115" y="181.5" text-anchor="middle" class="sans btn-text" fill="#FFFFFF">Reserve Pottery Seat</text>
+        <rect x="212" y="160" width="144" height="34" rx="17" fill="#FFFFFF" stroke="#C9C9D8"/>
+        <text x="284" y="181.5" text-anchor="middle" class="sans btn-text" fill="#1B1B24">Local Store Info</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- ==================== 4. SECTION 2: CRAFT EXPLORER ==================== -->
+  <g transform="translate(0, 1200)">
+    <rect x="0" y="0" width="1440" height="538" fill="#F6F6FA"/>
+    <line x1="0" y1="0" x2="1440" y2="0" stroke="#E2E2EC"/>
+    <line x1="0" y1="538" x2="1440" y2="538" stroke="#E2E2EC"/>
+
+    <g transform="translate(150, 54)">
+      <text x="0" y="0" class="sans h2">Pick a Craft &amp; Preview the Path</text>
+      <text x="0" y="28" class="sans body">Switch categories below to inspect starter kits, save favourites to your profile, or open Lesson 1.</text>
+
+      <!-- Tabs -->
+      <g transform="translate(0, 56)">
+        <rect x="0" y="0" width="128" height="36" rx="18" fill="#9a4eb5"/>
+        <text x="64" y="22.5" text-anchor="middle" class="sans btn-text" fill="#FFFFFF">Arts &amp; Crafts</text>
+
+        <rect x="138" y="0" width="142" height="36" rx="18" fill="#FFFFFF" stroke="#C9C9D8"/>
+        <text x="209" y="22.5" text-anchor="middle" class="sans btn-text" fill="#525260">Music &amp; Rhythm</text>
+
+        <rect x="290" y="0" width="156" height="36" rx="18" fill="#FFFFFF" stroke="#C9C9D8"/>
+        <text x="368" y="22.5" text-anchor="middle" class="sans btn-text" fill="#525260">Culinary &amp; Baking</text>
+
+        <rect x="456" y="0" width="122" height="36" rx="18" fill="#FFFFFF" stroke="#C9C9D8"/>
+        <text x="517" y="22.5" text-anchor="middle" class="sans btn-text" fill="#525260">Photography</text>
+
+        <line x1="0" y1="50" x2="1140" y2="50" stroke="#E2E2EC"/>
+      </g>
+
+      <!-- Bento Explorer Grid -->
+      <g transform="translate(0, 128)">
+        <!-- Left Feature Card -->
+        <g filter="url(#shadowSm)">
+          <rect x="0" y="0" width="582" height="316" rx="14" fill="#FFFFFF" stroke="#E2E2EC"/>
+          <path d="M0 14 Q0 0 14 0 L568 0 Q582 0 582 14 L582 4 L0 4 Z" fill="#9a4eb5"/>
+          <rect x="26" y="26" width="142" height="24" rx="12" fill="#FAD0D0"/>
+          <text x="97" y="42" text-anchor="middle" class="sans label" fill="#8E2C2C">Featured • Beginner</text>
+          <rect x="474" y="24" width="82" height="28" rx="14" fill="#FFFFFF" stroke="#C9C9D8"/>
+          <text x="515" y="42" text-anchor="middle" class="sans" font-size="13" font-weight="600" fill="#1B1B24">♡ Save</text>
+
+          <text x="26" y="84" class="sans" font-size="22" font-weight="700" fill="#1B1B24">Watercolor Botanicals</text>
+          <text x="26" y="112" class="sans" font-size="14" fill="#525260">Learn clean flat washes, wet-on-wet pigment blending, and expressive leaf</text>
+          <text x="26" y="133" class="sans" font-size="14" fill="#525260">studies with minimal tools and steady 30-minute sessions.</text>
+
+          <text x="26" y="168" class="sans" font-size="11.5" font-weight="700" letter-spacing="0.6" fill="#767686">STARTER KIT CHECKLIST</text>
+          <g transform="translate(26, 180)">
+            <rect x="0" y="0" width="160" height="28" rx="14" fill="#F6F6FA" stroke="#E2E2EC"/>
+            <text x="80" y="18.5" text-anchor="middle" class="sans" font-size="12.5" font-weight="600" fill="#1B1B24">300gsm Cold-Press Pad</text>
+            <rect x="168" y="0" width="154" height="28" rx="14" fill="#F6F6FA" stroke="#E2E2EC"/>
+            <text x="245" y="18.5" text-anchor="middle" class="sans" font-size="12.5" font-weight="600" fill="#1B1B24">Round Brushes #4 &amp; #8</text>
+            <rect x="330" y="0" width="114" height="28" rx="14" fill="#F6F6FA" stroke="#E2E2EC"/>
+            <text x="387" y="18.5" text-anchor="middle" class="sans" font-size="12.5" font-weight="600" fill="#1B1B24">12-Pan Palette</text>
+            <rect x="0" y="36" width="108" height="28" rx="14" fill="#F6F6FA" stroke="#E2E2EC"/>
+            <text x="54" y="54.5" text-anchor="middle" class="sans" font-size="12.5" font-weight="600" fill="#1B1B24">Masking Tape</text>
+          </g>
+
+          <line x1="26" y1="256" x2="556" y2="256" stroke="#E2E2EC"/>
+          <rect x="26" y="270" width="96" height="24" rx="12" fill="#F6F6FA" stroke="#E2E2EC"/>
+          <text x="74" y="286" text-anchor="middle" class="sans label" fill="#525260">3 hrs / week</text>
+          <rect x="410" y="266" width="146" height="34" rx="17" fill="#9a4eb5"/>
+          <text x="483" y="287" text-anchor="middle" class="sans btn-text" fill="#FFFFFF">Inspect Full Guide</text>
+        </g>
+
+        <!-- Right Roadmap Card -->
+        <g transform="translate(604, 0)" filter="url(#shadowSm)">
+          <rect x="0" y="0" width="536" height="316" rx="14" fill="#FFFFFF" stroke="#E2E2EC"/>
+          <path d="M0 14 Q0 0 14 0 L522 0 Q536 0 536 14 L536 4 L0 4 Z" fill="#f8a2a2"/>
+          <rect x="26" y="26" width="136" height="24" rx="12" fill="#BFE8CF"/>
+          <text x="94" y="42" text-anchor="middle" class="sans label" fill="#1D6138">Module 2 Roadmap</text>
+          <rect x="434" y="26" width="76" height="24" rx="12" fill="#F6F6FA" stroke="#E2E2EC"/>
+          <text x="472" y="42" text-anchor="middle" class="sans label" fill="#525260">4 Lessons</text>
+
+          <text x="26" y="80" class="sans h3">From Blank Sheet to Framed Study</text>
+
+          <!-- Mini Step 01 -->
+          <g transform="translate(26, 98)">
+            <rect x="0" y="0" width="484" height="44" rx="8" fill="#F6F6FA"/>
+            <rect x="12" y="10" width="28" height="22" rx="6" fill="#9a4eb5"/>
+            <text x="26" y="25" text-anchor="middle" class="sans label" fill="#FFFFFF">01</text>
+            <text x="52" y="20" class="sans" font-size="13.5" font-weight="700" fill="#1B1B24">Paper &amp; Water Control</text>
+            <text x="52" y="36" class="sans" font-size="12" fill="#525260">14 min tutorial • Damping &amp; puddle balance</text>
+          </g>
+          <!-- Mini Step 02 -->
+          <g transform="translate(26, 150)">
+            <rect x="0" y="0" width="484" height="44" rx="8" fill="#F6F6FA"/>
+            <rect x="12" y="10" width="28" height="22" rx="6" fill="#9a4eb5"/>
+            <text x="26" y="25" text-anchor="middle" class="sans label" fill="#FFFFFF">02</text>
+            <text x="52" y="20" class="sans" font-size="13.5" font-weight="700" fill="#1B1B24">Flat &amp; Graded Washes</text>
+            <text x="52" y="36" class="sans" font-size="12" fill="#525260">19 min tutorial • Streak-free sky transitions</text>
+          </g>
+          <!-- Mini Step 03 -->
+          <g transform="translate(26, 202)">
+            <rect x="0" y="0" width="484" height="44" rx="8" fill="#F6F6FA"/>
+            <rect x="12" y="10" width="28" height="22" rx="6" fill="#9a4eb5"/>
+            <text x="26" y="25" text-anchor="middle" class="sans label" fill="#FFFFFF">03</text>
+            <text x="52" y="20" class="sans" font-size="13.5" font-weight="700" fill="#1B1B24">Eucalyptus Milestone Piece</text>
+            <text x="52" y="36" class="sans" font-size="12" fill="#525260">24 min tutorial • Layered botanical glazing</text>
+          </g>
+
+          <line x1="26" y1="256" x2="510" y2="256" stroke="#E2E2EC"/>
+          <rect x="26" y="266" width="122" height="34" rx="17" fill="#FFFFFF" stroke="#C9C9D8"/>
+          <text x="87" y="287" text-anchor="middle" class="sans btn-text" fill="#1B1B24">Track Lessons</text>
+          <rect x="368" y="266" width="142" height="34" rx="17" fill="#f8a2a2"/>
+          <text x="439" y="287" text-anchor="middle" class="sans btn-text" fill="#FFFFFF">Preview Lesson 1</text>
+        </g>
+      </g>
+    </g>
+  </g>
+
+  <!-- ==================== 5. SECTION 3: TESTIMONIALS (3 + 2) ==================== -->
+  <g transform="translate(150, 1790)">
+    <text x="570" y="0" text-anchor="middle" class="sans h2">Learner Testimonials</text>
+    <text x="570" y="28" text-anchor="middle" class="sans body">Real stories from hobbyists learning new crafts, joining workshops, and hitting weekly milestones.</text>
+
+    <!-- Row 1 (3 Cards) -->
+    <g transform="translate(0, 62)">
+      <g filter="url(#shadowSm)">
+        <rect x="0" y="0" width="366" height="148" rx="14" fill="#FFFFFF" stroke="#C9C9D8"/>
+        <circle cx="38" cy="38" r="19" fill="#4C4185"/>
+        <text x="38" y="43" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#FFFFFF">AK</text>
+        <text x="68" y="34" class="sans" font-size="14.5" font-weight="700" fill="#1B1B24">Aditi Kulkarni</text>
+        <text x="68" y="52" class="sans" font-size="12.5" fill="#767686">Watercolor Learner</text>
+        <text x="20" y="84" class="sans" font-size="13.5" fill="#525260">"Having the starter kit checklist and curated</text>
+        <text x="20" y="104" class="sans" font-size="13.5" fill="#525260">wash tutorials in one roadmap kept me from</text>
+        <text x="20" y="124" class="sans" font-size="13.5" fill="#525260">buying unnecessary brushes."</text>
+      </g>
+
+      <g transform="translate(387, 0)" filter="url(#shadowSm)">
+        <rect x="0" y="0" width="366" height="148" rx="14" fill="#FFFFFF" stroke="#C9C9D8"/>
+        <circle cx="38" cy="38" r="19" fill="#48B774"/>
+        <text x="38" y="43" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#FFFFFF">PK</text>
+        <text x="68" y="34" class="sans" font-size="14.5" font-weight="700" fill="#1B1B24">Pranav Kulkarni</text>
+        <text x="68" y="52" class="sans" font-size="12.5" fill="#767686">Pottery Enthusiast</text>
+        <text x="20" y="84" class="sans" font-size="13.5" fill="#525260">"Found a weekend wheel-throwing class ten</text>
+        <text x="20" y="104" class="sans" font-size="13.5" fill="#525260">minutes away and picked up extra clay from</text>
+        <text x="20" y="124" class="sans" font-size="13.5" fill="#525260">the listed local store."</text>
+      </g>
+
+      <g transform="translate(774, 0)" filter="url(#shadowSm)">
+        <rect x="0" y="0" width="366" height="148" rx="14" fill="#FFFFFF" stroke="#C9C9D8"/>
+        <circle cx="38" cy="38" r="19" fill="#D96B6B"/>
+        <text x="38" y="43" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#FFFFFF">SP</text>
+        <text x="68" y="34" class="sans" font-size="14.5" font-weight="700" fill="#1B1B24">Sneha Patil</text>
+        <text x="68" y="52" class="sans" font-size="12.5" fill="#767686">Acoustic Guitarist</text>
+        <text x="20" y="84" class="sans" font-size="13.5" fill="#525260">"Checking off daily lessons and earning</text>
+        <text x="20" y="104" class="sans" font-size="13.5" fill="#525260">challenge points kept me picking up my</text>
+        <text x="20" y="124" class="sans" font-size="13.5" fill="#525260">guitar every single evening."</text>
+      </g>
+    </g>
+
+    <!-- Row 2 (2 Centered Cards) -->
+    <g transform="translate(190, 230)">
+      <g filter="url(#shadowSm)">
+        <rect x="0" y="0" width="370" height="142" rx="14" fill="#FFFFFF" stroke="#C9C9D8"/>
+        <circle cx="38" cy="38" r="19" fill="#4C4185"/>
+        <text x="38" y="43" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#FFFFFF">RD</text>
+        <text x="68" y="34" class="sans" font-size="14.5" font-weight="700" fill="#1B1B24">Rohan Deshmukh</text>
+        <text x="68" y="52" class="sans" font-size="12.5" fill="#767686">Home Baker</text>
+        <text x="20" y="84" class="sans" font-size="13.5" fill="#525260">"The sourdough roadmap broke fermentation into</text>
+        <text x="20" y="104" class="sans" font-size="13.5" fill="#525260">three clear steps. My first Dutch oven loaf</text>
+        <text x="20" y="124" class="sans" font-size="13.5" fill="#525260">came out crisp and airy."</text>
+      </g>
+
+      <g transform="translate(390, 0)" filter="url(#shadowSm)">
+        <rect x="0" y="0" width="370" height="142" rx="14" fill="#FFFFFF" stroke="#C9C9D8"/>
+        <circle cx="38" cy="38" r="19" fill="#48B774"/>
+        <text x="38" y="43" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#FFFFFF">MJ</text>
+        <text x="68" y="34" class="sans" font-size="14.5" font-weight="700" fill="#1B1B24">Meera Joshi</text>
+        <text x="68" y="52" class="sans" font-size="12.5" fill="#767686">Botanical Sketcher</text>
+        <text x="20" y="84" class="sans" font-size="13.5" fill="#525260">"The 30-Day Sketchbook challenge turned a</text>
+        <text x="20" y="104" class="sans" font-size="13.5" fill="#525260">Sunday-only hobby into a relaxing 15-minute</text>
+        <text x="20" y="124" class="sans" font-size="13.5" fill="#525260">daily habit."</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- ==================== 6. SECTION 4: FAQs ==================== -->
+  <g transform="translate(0, 2220)">
+    <rect x="0" y="0" width="1440" height="420" fill="#F6F6FA"/>
+    <line x1="0" y1="0" x2="1440" y2="0" stroke="#E2E2EC"/>
+    <line x1="0" y1="420" x2="1440" y2="420" stroke="#E2E2EC"/>
+
+    <text x="720" y="52" text-anchor="middle" class="sans h2">FAQs</text>
+    <text x="720" y="80" text-anchor="middle" class="sans body">Quick answers about how HobbyVio roadmaps, challenges, workshops, and administration work.</text>
+
+    <g transform="translate(310, 108)">
+      <!-- FAQ 1 (closed) -->
+      <rect x="0" y="0" width="820" height="48" rx="12" fill="#FFFFFF" stroke="#C9C9D8"/>
+      <text x="20" y="29" class="sans" font-size="14.5" font-weight="600" fill="#1B1B24">How can I discover hobbies and save my favourites?</text>
+      <text x="795" y="31" text-anchor="middle" class="sans" font-size="19" font-weight="700" fill="#9a4eb5">+</text>
+
+      <!-- FAQ 2 (open) -->
+      <g transform="translate(0, 60)">
+        <rect x="0" y="0" width="820" height="96" rx="12" fill="#FFFFFF" stroke="#9a4eb5" stroke-width="1.5"/>
+        <text x="20" y="29" class="sans" font-size="14.5" font-weight="600" fill="#1B1B24">How does HobbyVio track my learning progress?</text>
+        <text x="795" y="30" text-anchor="middle" class="sans" font-size="19" font-weight="700" fill="#9a4eb5">−</text>
+        <text x="20" y="58" class="sans" font-size="13.5" fill="#525260">In the Learning Hub, each hobby includes a step-by-step roadmap with curated video lessons. Checking off</text>
+        <text x="20" y="78" class="sans" font-size="13.5" fill="#525260">completed lessons updates your live progress bar and awards milestone points.</text>
+      </g>
+
+      <!-- FAQ 3 (closed) -->
+      <g transform="translate(0, 168)">
+        <rect x="0" y="0" width="820" height="48" rx="12" fill="#FFFFFF" stroke="#C9C9D8"/>
+        <text x="20" y="29" class="sans" font-size="14.5" font-weight="600" fill="#1B1B24">How do community challenges, points, and badges work?</text>
+        <text x="795" y="31" text-anchor="middle" class="sans" font-size="19" font-weight="700" fill="#9a4eb5">+</text>
+      </g>
+
+      <!-- FAQ 4 (closed) -->
+      <g transform="translate(0, 228)">
+        <rect x="0" y="0" width="820" height="48" rx="12" fill="#FFFFFF" stroke="#C9C9D8"/>
+        <text x="20" y="29" class="sans" font-size="14.5" font-weight="600" fill="#1B1B24">Where do I find local workshops and hobby supply stores?</text>
+        <text x="795" y="31" text-anchor="middle" class="sans" font-size="19" font-weight="700" fill="#9a4eb5">+</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- ==================== 7. SECTION 5: SHOWCASE BOX ==================== -->
+  <g transform="translate(150, 2678)" filter="url(#shadowSm)">
+    <rect x="0" y="0" width="1140" height="136" rx="18" fill="#FFFFFF" stroke="#C9C9D8"/>
+    <rect x="36" y="26" width="128" height="24" rx="12" fill="#FAD0D0"/>
+    <text x="100" y="42" text-anchor="middle" class="sans label" fill="#8E2C2C">Community Input</text>
+    <text x="36" y="78" class="sans" font-size="24" font-weight="700" fill="#1B1B24">Share Your Hobby Experience</text>
+    <text x="36" y="106" class="sans" font-size="14" fill="#525260">Help shape upcoming roadmaps and local workshop listings by completing our quick learner survey (+30 points) or writing a review.</text>
+
+    <rect x="786" y="48" width="166" height="40" rx="20" fill="#f8a2a2"/>
+    <text x="869" y="73" text-anchor="middle" class="sans btn-text" fill="#FFFFFF">Take Quick Survey</text>
+
+    <rect x="964" y="48" width="140" height="40" rx="20" fill="#9a4eb5"/>
+    <text x="1034" y="73" text-anchor="middle" class="sans btn-text" fill="#FFFFFF">Write a Review</text>
+  </g>
+
+  <!-- ==================== 8. FOOTER ==================== -->
+  <g transform="translate(0, 2850)">
+    <rect x="0" y="0" width="1440" height="230" fill="#9a4eb5"/>
+    <g transform="translate(150, 42)" class="sans">
+      <!-- Col 1 -->
+      <text x="0" y="0" font-size="15.5" font-weight="700" fill="#FFFFFF">HobbyVio</text>
+      <text x="0" y="28" font-size="13.5" fill="#FFFFFF" fill-opacity="0.78">A centralized, interactive platform to discover hobbies,</text>
+      <text x="0" y="48" font-size="13.5" fill="#FFFFFF" fill-opacity="0.78">follow structured learning roadmaps, track progress, and</text>
+      <text x="0" y="68" font-size="13.5" fill="#FFFFFF" fill-opacity="0.78">connect with local workshops and stores.</text>
+
+      <!-- Col 2 -->
+      <g transform="translate(410, 0)">
+        <text x="0" y="0" font-size="15.5" font-weight="700" fill="#FFFFFF">Explore</text>
+        <text x="0" y="28" font-size="13.5" fill="#FFFFFF">Hobby Directory</text>
+        <text x="0" y="50" font-size="13.5" fill="#FFFFFF">Learning Roadmaps</text>
+        <text x="0" y="72" font-size="13.5" fill="#FFFFFF">Challenges &amp; Badges</text>
+        <text x="0" y="94" font-size="13.5" fill="#FFFFFF">Workshops &amp; Stores</text>
+      </g>
+
+      <!-- Col 3 -->
+      <g transform="translate(650, 0)">
+        <text x="0" y="0" font-size="15.5" font-weight="700" fill="#FFFFFF">Account &amp; Admin</text>
+        <text x="0" y="28" font-size="13.5" fill="#FFFFFF">My Profile</text>
+        <text x="0" y="50" font-size="13.5" fill="#FFFFFF">Sign In</text>
+        <text x="0" y="72" font-size="13.5" fill="#FFFFFF">Register</text>
+        <text x="0" y="94" font-size="13.5" fill="#FFFFFF">Admin Dashboard</text>
+      </g>
+
+      <!-- Col 4 -->
+      <g transform="translate(890, 0)">
+        <text x="0" y="0" font-size="15.5" font-weight="700" fill="#FFFFFF">Project Info</text>
+        <text x="0" y="28" font-size="13.5" fill="#FFFFFF" fill-opacity="0.78">Capstone Project • Group 95 (Caffeine++)</text>
+        <text x="0" y="48" font-size="13.5" fill="#FFFFFF" fill-opacity="0.78">MES IMCC, Pune • FY MCA</text>
+      </g>
+    </g>
+
+    <line x1="150" y1="172" x2="1290" y2="172" stroke="#FFFFFF" stroke-opacity="0.18"/>
+    <text x="150" y="200" class="sans" font-size="13" fill="#FFFFFF" fill-opacity="0.76">© 2026 HobbyVio. Frontend UI Prototype (HTML5, CSS3 &amp; JavaScript).</text>
+    <text x="1290" y="200" text-anchor="end" class="sans" font-size="13" fill="#FFFFFF" fill-opacity="0.76">All Modules Ready</text>
+  </g>
+</svg>
