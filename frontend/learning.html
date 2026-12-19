@@ -67,12 +67,12 @@
         <div class="banner-row" style="margin-bottom:0.85rem;">
           <div>
             <h2 style="font-size:1.35rem;margin-bottom:0.2rem;">Your Roadmap Progress</h2>
-            <p id="learningProgressText" style="margin-bottom:0;font-weight:600;color:var(--accent-primary);">2 of 4 lessons completed (50%)</p>
+            <p id="learningProgressText" style="margin-bottom:0;font-weight:600;color:var(--accent-primary);">0 of 3 lessons completed (0%)</p>
           </div>
           <a href="challenges.html" class="btn btn-outline btn-sm">View Earned Milestones</a>
         </div>
         <div class="progress-wrap" style="height:12px;">
-          <div id="learningProgressBar" class="progress-fill" style="width:50%;"></div>
+          <div id="learningProgressBar" class="progress-fill" style="width:0%;"></div>
         </div>
       </div>
 
@@ -81,94 +81,151 @@
         <div class="section-header">
           <div>
             <h2>Watercolor Painting Roadmap</h2>
-            <p>4 foundational lessons covering materials, washes, color mixing, and a finished botanical leaf study.</p>
+            <p>A 3-stage progression from your first brush &amp; water control lesson to moderate and advanced watercolor playlists.</p>
           </div>
-          <span class="badge badge-gold">Milestone: Botanical Mini-Print</span>
+          <span class="badge badge-gold">Milestone: Complete All 3 Levels</span>
         </div>
 
         <div class="roadmap-list">
           <div class="lesson-item">
-            <div class="lesson-left">
-              <input type="checkbox" class="lesson-check" data-lesson-id="wp-1" aria-label="Mark Lesson 1 complete" />
+            <div class="lesson-header">
+              <div class="lesson-left">
+                <input type="checkbox" class="lesson-check" data-lesson-id="wp-1" aria-label="Mark Watercolor Basic lesson complete" />
+                <div>
+                  <div class="lesson-meta">
+                    <span class="badge badge-sage">Basic • Beginner</span>
+                    <span class="badge badge-neutral">Video Lesson</span>
+                  </div>
+                  <div class="lesson-title">Level 1: The Very First Watercolor Lesson — Supplies &amp; Wash Basics</div>
+                  <p class="lesson-desc">Guided by Allison Lyon Art for first-time painters unpacking their brushes, paints, and paper.</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                class="btn btn-outline btn-sm"
+                data-open-tutorial
+                data-lesson-target="wp-1"
+                data-tutorial-title="Basic Watercolor: The Very First Watercolor Lesson"
+                data-tutorial-creator="Allison Lyon Art (YouTube)"
+                data-tutorial-duration="Basic Level"
+                data-tutorial-summary="Covers understanding your watercolor brushes, paper, and pigments, warming up without pressure, water-to-paint transparency ratios, and foundational wet-on-wet vs. wet-on-dry strokes."
+                data-tutorial-url="https://youtu.be/Sj1smvMCvBI?si=POLpNlbMvVeE7afm"
+              >Watch Tutorial</button>
+            </div>
+            <div class="lesson-body">
               <div>
-                <div class="lesson-title">Lesson 1: Paper Weights, Brushes &amp; Water Control</div>
-                <p class="lesson-desc">Understand cold-press vs. hot-press paper and how water-to-pigment ratios affect flow.</p>
+                <div class="lesson-steps-title">Roadmap Focus</div>
+                <ol class="lesson-steps">
+                  <li>Get comfortable with your basic watercolor brushes, pan/tube paints, and paper.</li>
+                  <li>Practice relaxed warm-up brush strokes and water-to-pigment transparency control.</li>
+                  <li>Test wet-on-wet vs. wet-on-dry washes before starting simple beginner exercises.</li>
+                </ol>
+              </div>
+              <div class="lesson-video-wrap">
+                <iframe
+                  src="https://www.youtube-nocookie.com/embed/Sj1smvMCvBI?rel=0"
+                  title="Basic Watercolor Tutorial — Allison Lyon Art"
+                  loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen>
+                </iframe>
               </div>
             </div>
-            <button
-              type="button"
-              class="btn btn-outline btn-sm"
-              data-open-tutorial
-              data-lesson-target="wp-1"
-              data-tutorial-title="Paper Weights, Brushes &amp; Water Control"
-              data-tutorial-creator="Studio Botanicals (YouTube Curated)"
-              data-tutorial-duration="14 mins"
-              data-tutorial-summary="Covers taping down 300gsm paper, loading round brushes, and practicing damp vs. wet puddle control."
-              data-tutorial-url="https://www.youtube.com/watch?v=REPLACE_WITH_WP_1"
-            >Watch Tutorial</button>
           </div>
 
           <div class="lesson-item">
-            <div class="lesson-left">
-              <input type="checkbox" class="lesson-check" data-lesson-id="wp-2" aria-label="Mark Lesson 2 complete" />
+            <div class="lesson-header">
+              <div class="lesson-left">
+                <input type="checkbox" class="lesson-check" data-lesson-id="wp-2" aria-label="Mark Watercolor Moderate lesson complete" />
+                <div>
+                  <div class="lesson-meta">
+                    <span class="badge badge-warm">Moderate • Intermediate</span>
+                    <span class="badge badge-neutral">Video Playlist</span>
+                  </div>
+                  <div class="lesson-title">Level 2: Layered Washes, Color Harmony &amp; Controlled Studies</div>
+                  <p class="lesson-desc">Follow the moderate watercolor playlist to build clean layering, value contrast, and smoother transitions.</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                class="btn btn-outline btn-sm"
+                data-open-tutorial
+                data-lesson-target="wp-2"
+                data-tutorial-title="Moderate Watercolor: Playlist Training"
+                data-tutorial-creator="Curated YouTube Playlist"
+                data-tutorial-duration="Moderate Level"
+                data-tutorial-summary="Structured intermediate watercolor playlist focused on controlled glazing, value balance, color mixing, and multi-stage painting studies."
+                data-tutorial-url="https://youtube.com/playlist?list=PLPmpyl8k9vZ66bSPc1zkZ4wDF47NjYgf9&si=S0JuUlIBXP9hjq4u"
+              >Watch Tutorial</button>
+            </div>
+            <div class="lesson-body">
               <div>
-                <div class="lesson-title">Lesson 2: Flat, Graded &amp; Wet-on-Wet Washes</div>
-                <p class="lesson-desc">Paint smooth skies and soft transitions without streaks or hard watermarks.</p>
+                <div class="lesson-steps-title">Roadmap Focus</div>
+                <ol class="lesson-steps">
+                  <li>Build transparent glazes over dry underwashes without lifting pigment unevenly.</li>
+                  <li>Balance light, midtone, and shadow values across multi-step watercolor studies.</li>
+                  <li>Practice clean soft-to-hard edge transitions across each playlist episode.</li>
+                </ol>
+              </div>
+              <div class="lesson-video-wrap">
+                <iframe
+                  src="https://www.youtube-nocookie.com/embed/videoseries?list=PLPmpyl8k9vZ66bSPc1zkZ4wDF47NjYgf9&rel=0"
+                  title="Moderate Watercolor Tutorial Playlist"
+                  loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen>
+                </iframe>
               </div>
             </div>
-            <button
-              type="button"
-              class="btn btn-outline btn-sm"
-              data-open-tutorial
-              data-lesson-target="wp-2"
-              data-tutorial-title="Flat, Graded &amp; Wet-on-Wet Washes"
-              data-tutorial-creator="Calm Palette Academy (YouTube Curated)"
-              data-tutorial-duration="19 mins"
-              data-tutorial-summary="Step-by-step angle tilts, bead control across paper, and soft edge blooms."
-              data-tutorial-url="https://www.youtube.com/watch?v=REPLACE_WITH_WP_2"
-            >Watch Tutorial</button>
           </div>
 
           <div class="lesson-item">
-            <div class="lesson-left">
-              <input type="checkbox" class="lesson-check" data-lesson-id="wp-3" aria-label="Mark Lesson 3 complete" />
+            <div class="lesson-header">
+              <div class="lesson-left">
+                <input type="checkbox" class="lesson-check" data-lesson-id="wp-3" aria-label="Mark Watercolor Advance lesson complete" />
+                <div>
+                  <div class="lesson-meta">
+                    <span class="badge badge-gold">Advance</span>
+                    <span class="badge badge-neutral">Video Playlist</span>
+                  </div>
+                  <div class="lesson-title">Level 3: Expressive Depth, Atmospheric Light &amp; Complete Compositions</div>
+                  <p class="lesson-desc">Progress through the advanced watercolor playlist to refine composition, lighting, and intricate detail.</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                class="btn btn-primary btn-sm"
+                data-open-tutorial
+                data-lesson-target="wp-3"
+                data-tutorial-title="Advance Watercolor: Playlist Mastery"
+                data-tutorial-creator="Curated YouTube Playlist"
+                data-tutorial-duration="Advance Level"
+                data-tutorial-summary="Advanced watercolor series covering multi-layer depth, atmospheric light and shadow, expressive wet-in-wet blooms, and complete finished paintings."
+                data-tutorial-url="https://youtube.com/playlist?list=PLaZG5_7kmMRhzvhwFI_-DjhptK1F5_UcH&si=AQOoNNvgwmNoLO7M"
+              >Watch Tutorial</button>
+            </div>
+            <div class="lesson-body">
               <div>
-                <div class="lesson-title">Lesson 3: Mixing Natural Greens &amp; Warm Shadows</div>
-                <p class="lesson-desc">Mix natural olive, sage, and terracotta tones using just three primary pigments.</p>
+                <div class="lesson-steps-title">Roadmap Focus</div>
+                <ol class="lesson-steps">
+                  <li>Plan preserved paper highlights and luminous multi-layer atmospheric depth.</li>
+                  <li>Combine loose wet-in-wet washes with crisp dry-brush focal details.</li>
+                  <li>Complete full multi-stage watercolor pieces using the advanced playlist.</li>
+                </ol>
+              </div>
+              <div class="lesson-video-wrap">
+                <iframe
+                  src="https://www.youtube-nocookie.com/embed/videoseries?list=PLaZG5_7kmMRhzvhwFI_-DjhptK1F5_UcH&rel=0"
+                  title="Advance Watercolor Tutorial Playlist"
+                  loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen>
+                </iframe>
               </div>
             </div>
-            <button
-              type="button"
-              class="btn btn-outline btn-sm"
-              data-open-tutorial
-              data-lesson-target="wp-3"
-              data-tutorial-title="Mixing Natural Greens &amp; Warm Shadows"
-              data-tutorial-creator="Earth &amp; Pigment (YouTube Curated)"
-              data-tutorial-duration="16 mins"
-              data-tutorial-summary="Create a 12-swatch botanical palette and avoid muddy mixtures when layering glazes."
-              data-tutorial-url="https://www.youtube.com/watch?v=REPLACE_WITH_WP_3"
-            >Watch Tutorial</button>
-          </div>
-
-          <div class="lesson-item">
-            <div class="lesson-left">
-              <input type="checkbox" class="lesson-check" data-lesson-id="wp-4" aria-label="Mark Lesson 4 complete" />
-              <div>
-                <div class="lesson-title">Lesson 4: Milestone Project — Eucalyptus Branch Study</div>
-                <p class="lesson-desc">Combine light pencil layout, transparent leaf layers, and fine stem details into your first piece.</p>
-              </div>
-            </div>
-            <button
-              type="button"
-              class="btn btn-primary btn-sm"
-              data-open-tutorial
-              data-lesson-target="wp-4"
-              data-tutorial-title="Eucalyptus Branch Study"
-              data-tutorial-creator="Studio Botanicals (YouTube Curated)"
-              data-tutorial-duration="24 mins"
-              data-tutorial-summary="Full guided paint-along from light graphite sketch to final dry-brush leaf highlights."
-              data-tutorial-url="https://www.youtube.com/watch?v=REPLACE_WITH_WP_4"
-            >Watch Tutorial</button>
           </div>
         </div>
       </div>
@@ -178,73 +235,151 @@
         <div class="section-header">
           <div>
             <h2>Acoustic Guitar Roadmap</h2>
-            <p>4 structured sessions to help beginners tune up, switch chords cleanly, and strum full songs.</p>
+            <p>3 progressive video lessons moving from absolute beginner chords to intermediate fretboard fluency and advanced acoustic artistry.</p>
           </div>
-          <span class="badge badge-gold">Milestone: First 3-Chord Song</span>
+          <span class="badge badge-gold">Milestone: Complete All 3 Levels</span>
         </div>
 
         <div class="roadmap-list">
           <div class="lesson-item">
-            <div class="lesson-left">
-              <input type="checkbox" class="lesson-check" data-lesson-id="ag-1" aria-label="Mark Guitar Lesson 1 complete" />
+            <div class="lesson-header">
+              <div class="lesson-left">
+                <input type="checkbox" class="lesson-check" data-lesson-id="ag-1" aria-label="Mark Guitar Basic lesson complete" />
+                <div>
+                  <div class="lesson-meta">
+                    <span class="badge badge-sage">Basic • Beginner</span>
+                    <span class="badge badge-neutral">Video Lesson</span>
+                  </div>
+                  <div class="lesson-title">Level 1: Absolute Beginner Kickstart — First Chords &amp; Rhythm</div>
+                  <p class="lesson-desc">Andy Guitar&rsquo;s beginner Lesson 1 to hold the acoustic guitar comfortably, fret cleanly, and play with backing tracks.</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                class="btn btn-outline btn-sm"
+                data-open-tutorial
+                data-lesson-target="ag-1"
+                data-tutorial-title="Basic Acoustic Guitar: Absolute Beginner Lesson 1"
+                data-tutorial-creator="Andy Guitar (YouTube)"
+                data-tutorial-duration="Basic Level"
+                data-tutorial-summary="Absolute beginner acoustic kickstart covering posture, clean fretting, foundational open chords, and playing in time with backing tracks."
+                data-tutorial-url="https://youtu.be/vnBd5kL7ynE?si=chhSuUPz4rUR3hGO"
+              >Watch Tutorial</button>
+            </div>
+            <div class="lesson-body">
               <div>
-                <div class="lesson-title">Lesson 1: Posture, Tuning &amp; Fretboard Basics</div>
-                <p class="lesson-desc">Learn standard EADGBE tuning, relaxed fretting thumb placement, and clean single notes.</p>
+                <div class="lesson-steps-title">Roadmap Focus</div>
+                <ol class="lesson-steps">
+                  <li>Dial in relaxed guitar posture, pick grip, and thumb placement on the neck.</li>
+                  <li>Form your first beginner chords cleanly without muted or buzzing strings.</li>
+                  <li>Strum steadily along with audio backing tracks across the 10-day kickstart plan.</li>
+                </ol>
+              </div>
+              <div class="lesson-video-wrap">
+                <iframe
+                  src="https://www.youtube-nocookie.com/embed/vnBd5kL7ynE?rel=0"
+                  title="Basic Acoustic Guitar Lesson 1 — Andy Guitar"
+                  loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen>
+                </iframe>
               </div>
             </div>
-            <button
-              type="button"
-              class="btn btn-outline btn-sm"
-              data-open-tutorial
-              data-lesson-target="ag-1"
-              data-tutorial-title="Posture, Tuning &amp; Fretboard Basics"
-              data-tutorial-creator="Fretboard Foundations (YouTube Curated)"
-              data-tutorial-duration="12 mins"
-              data-tutorial-summary="Shows how to hold an acoustic guitar comfortably and tune accurately before every practice."
-              data-tutorial-url="https://www.youtube.com/watch?v=REPLACE_WITH_AG_1"
-            >Watch Tutorial</button>
           </div>
 
           <div class="lesson-item">
-            <div class="lesson-left">
-              <input type="checkbox" class="lesson-check" data-lesson-id="ag-2" aria-label="Mark Guitar Lesson 2 complete" />
+            <div class="lesson-header">
+              <div class="lesson-left">
+                <input type="checkbox" class="lesson-check" data-lesson-id="ag-2" aria-label="Mark Guitar Moderate lesson complete" />
+                <div>
+                  <div class="lesson-meta">
+                    <span class="badge badge-warm">Moderate • Intermediate</span>
+                    <span class="badge badge-neutral">Video Course</span>
+                  </div>
+                  <div class="lesson-title">Level 2: Complete Intermediate Guitar — Barre Chords, Scales &amp; Dynamics</div>
+                  <p class="lesson-desc">Bridge beginner open chords to full-neck fretboard fluency, barre shapes, and expressive rhythm/lead control.</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                class="btn btn-outline btn-sm"
+                data-open-tutorial
+                data-lesson-target="ag-2"
+                data-tutorial-title="Moderate Acoustic Guitar: Intermediate Guitar Course"
+                data-tutorial-creator="Curated YouTube Course"
+                data-tutorial-duration="Moderate Level"
+                data-tutorial-summary="Intermediate guitar training focused on barre chords, triads and scale shapes up the neck, hammer-ons/pull-offs, and dynamic strumming."
+                data-tutorial-url="https://youtu.be/-j7zgg-eMAY?si=7Puxj9VVJ337HYQR"
+              >Watch Tutorial</button>
+            </div>
+            <div class="lesson-body">
               <div>
-                <div class="lesson-title">Lesson 2: Open Chords — Em, C, G, and D</div>
-                <p class="lesson-desc">Shape four versatile open chords cleanly with zero string buzz.</p>
+                <div class="lesson-steps-title">Roadmap Focus</div>
+                <ol class="lesson-steps">
+                  <li>Build clean barre chord strength and smooth transitions across neck positions.</li>
+                  <li>Connect triad shapes and pentatonic scale patterns beyond the open frets.</li>
+                  <li>Add hammer-ons, pull-offs, and accent dynamics to elevate your rhythm playing.</li>
+                </ol>
+              </div>
+              <div class="lesson-video-wrap">
+                <iframe
+                  src="https://www.youtube-nocookie.com/embed/-j7zgg-eMAY?rel=0"
+                  title="Intermediate Guitar Course Video"
+                  loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen>
+                </iframe>
               </div>
             </div>
-            <button
-              type="button"
-              class="btn btn-outline btn-sm"
-              data-open-tutorial
-              data-lesson-target="ag-2"
-              data-tutorial-title="Open Chords — Em, C, G, and D"
-              data-tutorial-creator="Fretboard Foundations (YouTube Curated)"
-              data-tutorial-duration="18 mins"
-              data-tutorial-summary="1-minute chord change drills to build smooth transitions between essential folk chords."
-              data-tutorial-url="https://www.youtube.com/watch?v=REPLACE_WITH_AG_2"
-            >Watch Tutorial</button>
           </div>
 
           <div class="lesson-item">
-            <div class="lesson-left">
-              <input type="checkbox" class="lesson-check" data-lesson-id="ag-3" aria-label="Mark Guitar Lesson 3 complete" />
+            <div class="lesson-header">
+              <div class="lesson-left">
+                <input type="checkbox" class="lesson-check" data-lesson-id="ag-3" aria-label="Mark Guitar Advance lesson complete" />
+                <div>
+                  <div class="lesson-meta">
+                    <span class="badge badge-gold">Advance</span>
+                    <span class="badge badge-neutral">Video Guide</span>
+                  </div>
+                  <div class="lesson-title">Level 3: Quick Guide to Advanced Acoustic Guitar</div>
+                  <p class="lesson-desc">Andy Guitar &amp; Mike Bradley break down keys, blues chord voicings, percussive muting, acoustic lead, and ear training.</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                class="btn btn-primary btn-sm"
+                data-open-tutorial
+                data-lesson-target="ag-3"
+                data-tutorial-title="Advance Acoustic Guitar: Keys, Voicings &amp; Percussive Fingerstyle"
+                data-tutorial-creator="Andy Guitar feat. Mike Bradley (YouTube)"
+                data-tutorial-duration="Advance Level"
+                data-tutorial-summary="Covers matching musical keys and context, advanced blues voicings and thumb-over-top fretting, percussive muting and fingerstyle groove, melodic lead fills, and learning songs by ear."
+                data-tutorial-url="https://youtu.be/bAAMIAq09PE?si=Y36isZVjhxz-UjUO"
+              >Watch Tutorial</button>
+            </div>
+            <div class="lesson-body">
               <div>
-                <div class="lesson-title">Lesson 3: Steady Down-Up Strumming &amp; Metronome Timing</div>
-                <p class="lesson-desc">Keep your strumming wrist moving steadily on the beat while switching chords.</p>
+                <div class="lesson-steps-title">Roadmap Focus</div>
+                <ol class="lesson-steps">
+                  <li>Recognize musical keys and choose voicings and scales that fit the song&rsquo;s style.</li>
+                  <li>Use thumb-over-top fretting, percussive muting, and fingerstyle rhythm taps.</li>
+                  <li>Weave melodic acoustic lead embellishments and train your ear to improvise without tabs.</li>
+                </ol>
+              </div>
+              <div class="lesson-video-wrap">
+                <iframe
+                  src="https://www.youtube-nocookie.com/embed/bAAMIAq09PE?rel=0"
+                  title="Quick Guide To Advanced Acoustic Guitar — Andy Guitar"
+                  loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen>
+                </iframe>
               </div>
             </div>
-            <button
-              type="button"
-              class="btn btn-outline btn-sm"
-              data-open-tutorial
-              data-lesson-target="ag-3"
-              data-tutorial-title="Steady Strumming &amp; Metronome Timing"
-              data-tutorial-creator="Acoustic Porch (YouTube Curated)"
-              data-tutorial-duration="15 mins"
-              data-tutorial-summary="Practice the classic D-DU-UDU pattern at 70 BPM and 90 BPM."
-              data-tutorial-url="https://www.youtube.com/watch?v=REPLACE_WITH_AG_3"
-            >Watch Tutorial</button>
           </div>
         </div>
       </div>
@@ -254,73 +389,151 @@
         <div class="section-header">
           <div>
             <h2>Sourdough Baking Roadmap</h2>
-            <p>3 focused guides from feeding an active starter to scoring and baking a golden country loaf.</p>
+            <p>3 progressive stages from building a starter from scratch to refining fermentation and baking daily artisan sourdough efficiently.</p>
           </div>
-          <span class="badge badge-gold">Milestone: First Country Loaf</span>
+          <span class="badge badge-gold">Milestone: Complete All 3 Levels</span>
         </div>
 
         <div class="roadmap-list">
           <div class="lesson-item">
-            <div class="lesson-left">
-              <input type="checkbox" class="lesson-check" data-lesson-id="sd-1" aria-label="Mark Sourdough Lesson 1 complete" />
+            <div class="lesson-header">
+              <div class="lesson-left">
+                <input type="checkbox" class="lesson-check" data-lesson-id="sd-1" aria-label="Mark Sourdough Basic lesson complete" />
+                <div>
+                  <div class="lesson-meta">
+                    <span class="badge badge-sage">Basic • Beginner</span>
+                    <span class="badge badge-neutral">Video Playlist</span>
+                  </div>
+                  <div class="lesson-title">Level 1: Sourdough for Beginners — Starter, Feeding &amp; No-Knead Loaf</div>
+                  <p class="lesson-desc">Baker Bettie&rsquo;s step-by-step beginner playlist covering day-by-day starter creation, maintenance, and your first country loaf.</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                class="btn btn-outline btn-sm"
+                data-open-tutorial
+                data-lesson-target="sd-1"
+                data-tutorial-title="Basic Sourdough: Sourdough for Beginners Playlist"
+                data-tutorial-creator="Baker Bettie (YouTube)"
+                data-tutorial-duration="Basic Level"
+                data-tutorial-summary="Day-by-day guide to making a sourdough starter from scratch, understanding feeding ratios and peak readiness, autolyse, stretch-and-folds, bulk fermentation, and beginner no-knead bread."
+                data-tutorial-url="https://youtube.com/playlist?list=PL1dleLLvCiHMYifKCjNINEi7hW2W0EvHf&si=wgs2K881G26HZe65"
+              >Watch Tutorial</button>
+            </div>
+            <div class="lesson-body">
               <div>
-                <div class="lesson-title">Lesson 1: Starter Feeding Ratios &amp; Peak Readiness</div>
-                <p class="lesson-desc">Spot when your starter has doubled with airy domes and a pleasant yogurt aroma.</p>
+                <div class="lesson-steps-title">Roadmap Focus</div>
+                <ol class="lesson-steps">
+                  <li>Create a wild sourdough starter from scratch with daily feeding checkpoints.</li>
+                  <li>Read starter rise, bubbles, and feeding ratios so you mix at peak activity.</li>
+                  <li>Walk through autolyse, stretch-and-folds, shaping, and baking an easy no-knead loaf.</li>
+                </ol>
+              </div>
+              <div class="lesson-video-wrap">
+                <iframe
+                  src="https://www.youtube-nocookie.com/embed/videoseries?list=PL1dleLLvCiHMYifKCjNINEi7hW2W0EvHf&rel=0"
+                  title="Basic Sourdough for Beginners Playlist — Baker Bettie"
+                  loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen>
+                </iframe>
               </div>
             </div>
-            <button
-              type="button"
-              class="btn btn-outline btn-sm"
-              data-open-tutorial
-              data-lesson-target="sd-1"
-              data-tutorial-title="Starter Feeding Ratios &amp; Peak Readiness"
-              data-tutorial-creator="Warm Hearth Kitchen (YouTube Curated)"
-              data-tutorial-duration="11 mins"
-              data-tutorial-summary="1:2:2 feeding schedule, water temperature cues, and float-test guidance."
-              data-tutorial-url="https://www.youtube.com/watch?v=REPLACE_WITH_SD_1"
-            >Watch Tutorial</button>
           </div>
 
           <div class="lesson-item">
-            <div class="lesson-left">
-              <input type="checkbox" class="lesson-check" data-lesson-id="sd-2" aria-label="Mark Sourdough Lesson 2 complete" />
+            <div class="lesson-header">
+              <div class="lesson-left">
+                <input type="checkbox" class="lesson-check" data-lesson-id="sd-2" aria-label="Mark Sourdough Moderate lesson complete" />
+                <div>
+                  <div class="lesson-meta">
+                    <span class="badge badge-warm">Moderate • Intermediate</span>
+                    <span class="badge badge-neutral">Video Playlist</span>
+                  </div>
+                  <div class="lesson-title">Level 2: Dough Hydration, Gluten Strength &amp; Fermentation Timing</div>
+                  <p class="lesson-desc">Follow the moderate sourdough playlist to dial in dough handling, bulk fermentation cues, and consistent oven spring.</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                class="btn btn-outline btn-sm"
+                data-open-tutorial
+                data-lesson-target="sd-2"
+                data-tutorial-title="Moderate Sourdough: Intermediate Technique Playlist"
+                data-tutorial-creator="Curated YouTube Playlist"
+                data-tutorial-duration="Moderate Level"
+                data-tutorial-summary="Intermediate sourdough playlist focusing on hydration management, structured fold intervals, reading bulk fermentation cues, and building tight surface tension."
+                data-tutorial-url="https://youtube.com/playlist?list=PLdmeNMUOG4dw&si=aBVKwCsNue5zMUT6"
+              >Watch Tutorial</button>
+            </div>
+            <div class="lesson-body">
               <div>
-                <div class="lesson-title">Lesson 2: Autolyse, Stretch &amp; Fold, and Bulk Fermentation</div>
-                <p class="lesson-desc">Develop strong dough structure gently without heavy stand-mixer kneading.</p>
+                <div class="lesson-steps-title">Roadmap Focus</div>
+                <ol class="lesson-steps">
+                  <li>Balance water hydration and dough temperature for stronger gluten networks.</li>
+                  <li>Judge bulk fermentation by dough volume, jiggle, and airy edges rather than the clock.</li>
+                  <li>Refine pre-shaping, final tension, and crisp scoring for reliable oven spring.</li>
+                </ol>
+              </div>
+              <div class="lesson-video-wrap">
+                <iframe
+                  src="https://www.youtube-nocookie.com/embed/videoseries?list=PLdmeNMUOG4dw&rel=0"
+                  title="Moderate Sourdough Tutorial Playlist"
+                  loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen>
+                </iframe>
               </div>
             </div>
-            <button
-              type="button"
-              class="btn btn-outline btn-sm"
-              data-open-tutorial
-              data-lesson-target="sd-2"
-              data-tutorial-title="Autolyse &amp; Bulk Fermentation"
-              data-tutorial-creator="Warm Hearth Kitchen (YouTube Curated)"
-              data-tutorial-duration="21 mins"
-              data-tutorial-summary="Visual signs that bulk fermentation is ready for shaping."
-              data-tutorial-url="https://www.youtube.com/watch?v=REPLACE_WITH_SD_2"
-            >Watch Tutorial</button>
           </div>
 
           <div class="lesson-item">
-            <div class="lesson-left">
-              <input type="checkbox" class="lesson-check" data-lesson-id="sd-3" aria-label="Mark Sourdough Lesson 3 complete" />
+            <div class="lesson-header">
+              <div class="lesson-left">
+                <input type="checkbox" class="lesson-check" data-lesson-id="sd-3" aria-label="Mark Sourdough Advance lesson complete" />
+                <div>
+                  <div class="lesson-meta">
+                    <span class="badge badge-gold">Advance</span>
+                    <span class="badge badge-neutral">Video Guide</span>
+                  </div>
+                  <div class="lesson-title">Level 3: Daily Artisan Sourdough in Under 30 Minutes Hands-On</div>
+                  <p class="lesson-desc">True Food TV&rsquo;s streamlined artisan workflow for slap-and-fold kneading, bulk timing, shaping, and everyday baking.</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                class="btn btn-primary btn-sm"
+                data-open-tutorial
+                data-lesson-target="sd-3"
+                data-tutorial-title="Advance Sourdough: Everyday Artisan Bread Under 30 Mins Hands-On"
+                data-tutorial-creator="True Food TV (YouTube)"
+                data-tutorial-duration="Advance Level"
+                data-tutorial-summary="Fast, repeatable artisan sourdough workflow covering rapid mixing, slap-and-fold kneading, hands-off bulk fermentation, confident shaping, and daily crusty loaves."
+                data-tutorial-url="https://youtu.be/s4ZGeRQDOZw?si=9PjbySWKkeaNqnFR"
+              >Watch Tutorial</button>
+            </div>
+            <div class="lesson-body">
               <div>
-                <div class="lesson-title">Lesson 3: Shaping, Scoring &amp; Dutch Oven Bake</div>
-                <p class="lesson-desc">Build surface tension, score a clean ear, and bake with steam for a blistered crust.</p>
+                <div class="lesson-steps-title">Roadmap Focus</div>
+                <ol class="lesson-steps">
+                  <li>Streamline mixing and slap-and-fold kneading to cut active bench time under 30 minutes.</li>
+                  <li>Schedule hands-off bulk fermentation and cold proofing around a daily routine.</li>
+                  <li>Shape cleanly and bake blistered, open-crumb artisan sourdough loaves consistently.</li>
+                </ol>
+              </div>
+              <div class="lesson-video-wrap">
+                <iframe
+                  src="https://www.youtube-nocookie.com/embed/s4ZGeRQDOZw?rel=0"
+                  title="Advance Sourdough Workflow — True Food TV"
+                  loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen>
+                </iframe>
               </div>
             </div>
-            <button
-              type="button"
-              class="btn btn-primary btn-sm"
-              data-open-tutorial
-              data-lesson-target="sd-3"
-              data-tutorial-title="Shaping, Scoring &amp; Dutch Oven Bake"
-              data-tutorial-creator="Warm Hearth Kitchen (YouTube Curated)"
-              data-tutorial-duration="17 mins"
-              data-tutorial-summary="Covers cold-proofing overnight and baking covered vs. uncovered temperatures."
-              data-tutorial-url="https://www.youtube.com/watch?v=REPLACE_WITH_SD_3"
-            >Watch Tutorial</button>
           </div>
         </div>
       </div>
@@ -341,22 +554,22 @@
         <article class="card">
           <div>
             <div class="card-top">
-              <span class="badge badge-sage">Video Guide</span>
-              <span class="badge badge-neutral">18 mins</span>
+              <span class="badge badge-sage">Basic • Watercolor</span>
+              <span class="badge badge-neutral">Video Lesson</span>
             </div>
-            <h3>Color Mixing Wheel Explained</h3>
-            <p>Visual demonstration on creating muted earth tones using warm and cool primaries.</p>
+            <h3>First Watercolor Lesson &amp; Supply Warm-Up</h3>
+            <p>Allison Lyon Art&rsquo;s relaxed introduction to brushes, paper, and water-to-paint transparency.</p>
           </div>
           <div class="card-actions">
             <button
               type="button"
               class="btn btn-outline btn-sm btn-block"
               data-open-tutorial
-              data-tutorial-title="Color Mixing Wheel Explained"
-              data-tutorial-creator="Earth &amp; Pigment (YouTube Curated)"
-              data-tutorial-duration="18 mins"
-              data-tutorial-summary="Learn split-primary palettes and how complementary pigments neutralize bright colors naturally."
-              data-tutorial-url="https://www.youtube.com/watch?v=REPLACE_WITH_RES_1"
+              data-tutorial-title="The Very First Watercolor Lesson for Beginners"
+              data-tutorial-creator="Allison Lyon Art (YouTube)"
+              data-tutorial-duration="Basic Level"
+              data-tutorial-summary="Covers watercolor brushes, paints, paper, water-to-paint ratios, and foundational wet-on-wet vs. wet-on-dry techniques."
+              data-tutorial-url="https://youtu.be/Sj1smvMCvBI?si=POLpNlbMvVeE7afm"
             >Open Preview Popup</button>
           </div>
         </article>
@@ -364,22 +577,22 @@
         <article class="card">
           <div>
             <div class="card-top">
-              <span class="badge badge-warm">Practice Sheet</span>
-              <span class="badge badge-neutral">Beginner</span>
+              <span class="badge badge-warm">Basic • Guitar</span>
+              <span class="badge badge-neutral">10-Day Course</span>
             </div>
-            <h3>15-Minute Daily Chord Routine</h3>
-            <p>Structured warm-up sequence for finger independence and smooth chord switching.</p>
+            <h3>Absolute Beginner Acoustic Guitar</h3>
+            <p>Andy Guitar&rsquo;s Lesson 1 kickstart for clean chords, strumming, and playing with backing tracks.</p>
           </div>
           <div class="card-actions">
             <button
               type="button"
               class="btn btn-outline btn-sm btn-block"
               data-open-tutorial
-              data-tutorial-title="15-Minute Daily Chord Routine"
-              data-tutorial-creator="Fretboard Foundations (YouTube Curated)"
-              data-tutorial-duration="15 mins"
-              data-tutorial-summary="5 minutes finger stretching, 5 minutes chord transitions, 5 minutes metronome strumming."
-              data-tutorial-url="https://www.youtube.com/watch?v=REPLACE_WITH_RES_2"
+              data-tutorial-title="Acoustic Guitar Lesson 1 — Absolute Beginner"
+              data-tutorial-creator="Andy Guitar (YouTube)"
+              data-tutorial-duration="Basic Level"
+              data-tutorial-summary="Beginner acoustic setup, comfortable fretting, first chords, and playing along with backing tracks."
+              data-tutorial-url="https://youtu.be/vnBd5kL7ynE?si=chhSuUPz4rUR3hGO"
             >Open Preview Popup</button>
           </div>
         </article>
@@ -387,22 +600,22 @@
         <article class="card">
           <div>
             <div class="card-top">
-              <span class="badge badge-gold">Reference Guide</span>
-              <span class="badge badge-neutral">Checklist</span>
+              <span class="badge badge-gold">Basic • Sourdough</span>
+              <span class="badge badge-neutral">Full Playlist</span>
             </div>
-            <h3>Beginner Photography Exposure Cheat Sheet</h3>
-            <p>Quick reference comparing aperture, shutter speed, and ISO in outdoor daylight.</p>
+            <h3>Sourdough for Beginners Track</h3>
+            <p>Baker Bettie&rsquo;s day-by-day playlist from wild starter creation to your first no-knead loaf.</p>
           </div>
           <div class="card-actions">
             <button
               type="button"
               class="btn btn-outline btn-sm btn-block"
               data-open-tutorial
-              data-tutorial-title="Exposure Triangle Cheat Sheet"
-              data-tutorial-creator="Lens &amp; Light (YouTube Curated)"
-              data-tutorial-duration="13 mins"
-              data-tutorial-summary="Practical outdoor examples showing motion freeze, shallow depth of field, and low-light balance."
-              data-tutorial-url="https://www.youtube.com/watch?v=REPLACE_WITH_RES_3"
+              data-tutorial-title="Sourdough for Beginners — Full Playlist"
+              data-tutorial-creator="Baker Bettie (YouTube)"
+              data-tutorial-duration="Basic Level"
+              data-tutorial-summary="Step-by-step playlist covering starter creation, feeding ratios, autolyse, stretch-and-folds, bulk fermentation, and beginner no-knead sourdough."
+              data-tutorial-url="https://youtube.com/playlist?list=PL1dleLLvCiHMYifKCjNINEi7hW2W0EvHf&si=wgs2K881G26HZe65"
             >Open Preview Popup</button>
           </div>
         </article>
@@ -434,6 +647,7 @@
             src=""
             title="Hobbyvio Tutorial Video"
             style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"
+            referrerpolicy="strict-origin-when-cross-origin"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowfullscreen>
           </iframe>
