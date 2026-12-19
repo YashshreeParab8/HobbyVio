@@ -1124,14 +1124,14 @@ textarea:focus {
 
 .lesson-item {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1rem 1.15rem;
+  flex-direction: column;
+  gap: 0.95rem;
+  padding: 1.15rem 1.25rem;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-light);
   border-radius: var(--radius-md);
-  transition: border-color var(--transition);
+  transition: border-color var(--transition), box-shadow var(--transition);
+  box-shadow: var(--shadow-sm);
 }
 
 .lesson-item.completed {
@@ -1139,10 +1139,25 @@ textarea:focus {
   border-color: var(--success);
 }
 
+.lesson-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
 .lesson-left {
   display: flex;
   align-items: flex-start;
   gap: 0.85rem;
+}
+
+.lesson-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.3rem;
 }
 
 .lesson-check {
@@ -1164,6 +1179,57 @@ textarea:focus {
   font-size: 0.9rem;
   color: var(--text-secondary);
   margin-bottom: 0;
+}
+
+.lesson-body {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 1.15rem;
+  align-items: start;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border-light);
+}
+
+.lesson-steps-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 0.45rem;
+}
+
+.lesson-steps {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.lesson-steps li::marker {
+  color: var(--color-indigo);
+  font-weight: 700;
+}
+
+.lesson-video-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background-color: #1b1b24;
+  border: 1px solid var(--border-light);
+}
+
+.lesson-video-wrap iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
 }
 
 /* Tabs */
@@ -1558,6 +1624,10 @@ tr:hover td {
   .filter-bar {
     grid-template-columns: 1fr 1fr;
   }
+
+  .lesson-body {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 768px) {
@@ -1603,6 +1673,11 @@ tr:hover td {
   .collage-card-top,
   .collage-card-bottom {
     width: 100%;
+  }
+
+  .lesson-header {
+    flex-direction: column;
+    align-items: stretch;
   }
 }
 
