@@ -187,7 +187,7 @@
     if (!modal) return;
     modal.classList.remove("is-open");
     modal.setAttribute("aria-hidden", "true");
-    // Stop any playing YouTube embed immediately when closing a modal
+    // Stop any playing YouTube video/playlist immediately when closing the modal
     const iframe = modal.querySelector("iframe");
     if (iframe) iframe.src = "";
     resetPasswordVisibility(modal);
@@ -746,7 +746,7 @@
   }
 
   /* ------------------------------------------------------------------------
-5. Learning Roadmap, Lesson Tracking & Embedded YouTube Tutorial Popup
+5. Learning Roadmap, Lesson Tracking & Embedded YouTube Player
      ------------------------------------------------------------------------ */
   function completeLesson(id) {
     if (appState.completedLessons.includes(id)) return;
@@ -829,14 +829,19 @@
     if (!url) return "";
     const trimmed = String(url).trim();
     if (trimmed.includes("/embed/")) return trimmed;
-    const videoMatch = trimmed.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+
+    // 1. Check for YouTube playlist link (?list=PL...)
+    const listMatch = trimmed.match(/[?&]list=([A-Za-z0-9_-]+)/);
+    if (listMatch && listMatch[1]) {
+      return `https://www.youtube-nocookie.com/embed/videoseries?list=${listMatch[1]}`;
+    }
+
+    // 2. Check for single video link (watch?v=... or youtu.be/...)
+    const videoMatch = trimmed.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{11})/);
     if (videoMatch && videoMatch[1]) {
       return `https://www.youtube-nocookie.com/embed/${videoMatch[1]}?rel=0`;
     }
-    const listMatch = trimmed.match(/[?&]list=([A-Za-z0-9_-]+)/);
-    if (listMatch && listMatch[1]) {
-      return `https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(listMatch[1])}&rel=0`;
-    }
+
     return "";
   }
 
