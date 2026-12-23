@@ -68,8 +68,6 @@
             <option value="Music">Music</option>
             <option value="Culinary">Culinary</option>
             <option value="Photography">Photography</option>
-            <option value="Gardening">Gardening</option>
-            <option value="Makers & DIY">Makers &amp; DIY</option>
           </select>
         </div>
         <div class="form-group">
@@ -84,7 +82,7 @@
         <button type="button" id="resetHobbyFilters" class="btn btn-outline">Reset</button>
       </div>
 
-      <p id="hobbyResultCount" style="font-weight:600;margin-bottom:1.25rem;color:var(--text-primary);">Showing 9 hobbies</p>
+      <p id="hobbyResultCount" style="font-weight:600;margin-bottom:1.25rem;color:var(--text-primary);">Showing 6 hobbies</p>
 
       <div class="grid-3">
         <!-- Card 1 -->
@@ -107,6 +105,7 @@
               type="button"
               class="btn btn-primary btn-sm"
               data-open-hobby
+              data-roadmap="watercolor"
               data-title="Watercolor Painting"
               data-category="Arts &amp; Crafts"
               data-skill="Beginner"
@@ -137,6 +136,7 @@
               type="button"
               class="btn btn-primary btn-sm"
               data-open-hobby
+              data-roadmap="guitar"
               data-title="Acoustic Guitar"
               data-category="Music"
               data-skill="Beginner"
@@ -167,6 +167,7 @@
               type="button"
               class="btn btn-primary btn-sm"
               data-open-hobby
+              data-roadmap="sourdough"
               data-title="Sourdough Baking"
               data-category="Culinary"
               data-skill="Intermediate"
@@ -197,6 +198,7 @@
               type="button"
               class="btn btn-primary btn-sm"
               data-open-hobby
+              data-roadmap="photography"
               data-title="Street &amp; Portrait Photography"
               data-category="Photography"
               data-skill="Beginner"
@@ -208,36 +210,6 @@
         </article>
 
         <!-- Card 5 -->
-        <article class="card" data-hobby-card data-title="Balcony Herb Gardening" data-category="Gardening" data-skill="Beginner" data-desc="Grow basil, mint, rosemary, and cherry tomatoes in compact terracotta pots with simple watering routines.">
-          <div>
-            <div class="card-top">
-              <div class="card-icon">&#127793;</div>
-              <span class="badge badge-sage">Gardening</span>
-            </div>
-            <h3>Balcony Herb Gardening</h3>
-            <p>Grow basil, mint, rosemary, and cherry tomatoes in compact terracotta pots with simple watering routines.</p>
-            <div class="card-meta">
-              <span class="badge badge-gold">Beginner</span>
-              <span>15 mins / day</span>
-            </div>
-          </div>
-          <div class="card-actions">
-            <button type="button" class="fav-btn" data-fav-hobby="Balcony Herb Gardening">&#9825; Save</button>
-            <button
-              type="button"
-              class="btn btn-primary btn-sm"
-              data-open-hobby
-              data-title="Balcony Herb Gardening"
-              data-category="Gardening"
-              data-skill="Beginner"
-              data-time="15 mins / day"
-              data-desc="Learn sunlight mapping, well-draining potting mixes, pruning techniques, and organic compost feeding for home balconies."
-              data-gear="Terracotta Pots with Drainage|Organic Potting Soil &amp; Cocopeat|Hand Trowel &amp; Pruning Shears|Heirloom Herb Seeds"
-            >View Details</button>
-          </div>
-        </article>
-
-        <!-- Card 6 -->
         <article class="card" data-hobby-card data-title="Hand-Built Pottery" data-category="Arts & Crafts" data-skill="Intermediate" data-desc="Shape pinch pots, coil vessels, and glazed mugs using air-dry or kiln stoneware clay.">
           <div>
             <div class="card-top">
@@ -257,6 +229,7 @@
               type="button"
               class="btn btn-primary btn-sm"
               data-open-hobby
+              data-roadmap="pottery"
               data-title="Hand-Built Pottery"
               data-category="Arts &amp; Crafts"
               data-skill="Intermediate"
@@ -267,67 +240,7 @@
           </div>
         </article>
 
-        <!-- Card 7 -->
-        <article class="card" data-hobby-card data-title="Calligraphy & Brush Lettering" data-category="Arts & Crafts" data-skill="Beginner" data-desc="Practice thick downstrokes, thin upstrokes, and modern letterforms for cards and journals.">
-          <div>
-            <div class="card-top">
-              <div class="card-icon">&#9999;</div>
-              <span class="badge badge-sage">Arts &amp; Crafts</span>
-            </div>
-            <h3>Calligraphy &amp; Brush Lettering</h3>
-            <p>Practice thick downstrokes, thin upstrokes, and modern letterforms for cards and journals.</p>
-            <div class="card-meta">
-              <span class="badge badge-gold">Beginner</span>
-              <span>2 hrs / week</span>
-            </div>
-          </div>
-          <div class="card-actions">
-            <button type="button" class="fav-btn" data-fav-hobby="Calligraphy &amp; Brush Lettering">&#9825; Save</button>
-            <button
-              type="button"
-              class="btn btn-primary btn-sm"
-              data-open-hobby
-              data-title="Calligraphy &amp; Brush Lettering"
-              data-category="Arts &amp; Crafts"
-              data-skill="Beginner"
-              data-time="2 hrs / week"
-              data-desc="Build muscle memory with foundational strokes, bounce lettering layouts, and greeting card composition."
-              data-gear="Fudenosuke or Tombow Brush Pens|Smooth Marker Practice Pad|Ruler &amp; Light Pencil|Dot-Grid Journal"
-            >View Details</button>
-          </div>
-        </article>
-
-        <!-- Card 8 -->
-        <article class="card" data-hobby-card data-title="Woodcarving & Spoon Making" data-category="Makers & DIY" data-skill="Advanced" data-desc="Whittle functional wooden spoons and small relief carvings safely with hand knives and gouges.">
-          <div>
-            <div class="card-top">
-              <div class="card-icon">&#129683;</div>
-              <span class="badge badge-warm">Makers &amp; DIY</span>
-            </div>
-            <h3>Woodcarving &amp; Spoon Making</h3>
-            <p>Whittle functional wooden spoons and small relief carvings safely with hand knives and gouges.</p>
-            <div class="card-meta">
-              <span class="badge badge-neutral">Advanced</span>
-              <span>4 hrs / week</span>
-            </div>
-          </div>
-          <div class="card-actions">
-            <button type="button" class="fav-btn" data-fav-hobby="Woodcarving &amp; Spoon Making">&#9825; Save</button>
-            <button
-              type="button"
-              class="btn btn-primary btn-sm"
-              data-open-hobby
-              data-title="Woodcarving &amp; Spoon Making"
-              data-category="Makers &amp; DIY"
-              data-skill="Advanced"
-              data-time="4 hrs / week"
-              data-desc="Learn wood grain direction, safe knife grips, hook-knife bowl hollowing, and food-safe walnut oil finishing."
-              data-gear="Basswood Blanks|Sloyd Carving Knife &amp; Hook Knife|Cut-Resistant Carving Gloves|Leather Strop &amp; Compound"
-            >View Details</button>
-          </div>
-        </article>
-
-        <!-- Card 9 -->
+        <!-- Card 6 -->
         <article class="card" data-hobby-card data-title="Manual Pour-Over Coffee" data-category="Culinary" data-skill="Beginner" data-desc="Dial in grind size, water temperature, and bloom timing for clean, flavorful single-origin coffee.">
           <div>
             <div class="card-top">
@@ -347,6 +260,7 @@
               type="button"
               class="btn btn-primary btn-sm"
               data-open-hobby
+              data-roadmap="coffee"
               data-title="Manual Pour-Over Coffee"
               data-category="Culinary"
               data-skill="Beginner"
@@ -394,7 +308,7 @@
       </div>
       <div class="modal-footer">
         <button type="button" id="hobbyModalFavBtn" class="fav-btn" data-fav-hobby="">&#9825; Save</button>
-        <a href="learning.html" class="btn btn-primary">Go to Learning Roadmap</a>
+        <a href="learning.html" id="hobbyModalRoadmapLink" class="btn btn-primary">Go to Learning Roadmap</a>
       </div>
     </div>
   </div>
