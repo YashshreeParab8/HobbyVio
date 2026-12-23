@@ -153,10 +153,11 @@
               type="button"
               class="btn btn-primary btn-sm"
               data-open-tutorial
-              data-tutorial-title="Paper Weights, Brushes &amp; Water Control"
-              data-tutorial-creator="Studio Botanicals (YouTube Curated)"
-              data-tutorial-duration="14 mins"
-              data-tutorial-summary="Covers taping down 300gsm paper, loading round brushes, and practicing damp vs. wet puddle control."
+              data-tutorial-title="The Very First Watercolor Lesson for Beginners"
+              data-tutorial-creator="Allison Lyon Art (YouTube)"
+              data-tutorial-duration="Basic Level"
+              data-tutorial-summary="Covers watercolor brushes, paints, paper, water-to-paint transparency ratios, and foundational wet-on-wet vs. wet-on-dry techniques."
+              data-tutorial-url="https://youtu.be/Sj1smvMCvBI?si=POLpNlbMvVeE7afm"
             >Watch Intro</button>
           </div>
         </article>
@@ -225,10 +226,11 @@
               class="btn btn-outline btn-sm"
               data-open-tutorial
               data-lesson-target="wp-1"
-              data-tutorial-title="Paper Weights, Brushes &amp; Water Control"
-              data-tutorial-creator="Studio Botanicals (YouTube Curated)"
-              data-tutorial-duration="14 mins"
-              data-tutorial-summary="Covers taping down 300gsm paper, loading round brushes, and practicing damp vs. wet puddle control."
+              data-tutorial-title="The Very First Watercolor Lesson for Beginners"
+              data-tutorial-creator="Allison Lyon Art (YouTube)"
+              data-tutorial-duration="Basic Level"
+              data-tutorial-summary="Covers watercolor brushes, paints, paper, water-to-paint transparency ratios, and foundational wet-on-wet vs. wet-on-dry techniques."
+              data-tutorial-url="https://youtu.be/Sj1smvMCvBI?si=POLpNlbMvVeE7afm"
             >Preview Lesson 1</button>
           </div>
         </article>
@@ -349,10 +351,11 @@
                 class="btn btn-primary btn-sm"
                 data-open-tutorial
                 data-lesson-target="wp-1"
-                data-tutorial-title="Paper Weights, Brushes &amp; Water Control"
-                data-tutorial-creator="Studio Botanicals (YouTube Curated)"
-                data-tutorial-duration="14 mins"
-                data-tutorial-summary="Covers taping down 300gsm paper, loading round brushes, and practicing damp vs. wet puddle control."
+                data-tutorial-title="The Very First Watercolor Lesson for Beginners"
+                data-tutorial-creator="Allison Lyon Art (YouTube)"
+                data-tutorial-duration="Basic Level"
+                data-tutorial-summary="Covers watercolor brushes, paints, paper, water-to-paint transparency ratios, and foundational wet-on-wet vs. wet-on-dry techniques."
+                data-tutorial-url="https://youtu.be/Sj1smvMCvBI?si=POLpNlbMvVeE7afm"
               >Preview Lesson 1</button>
             </div>
           </article>
@@ -423,10 +426,11 @@
                 class="btn btn-primary btn-sm"
                 data-open-tutorial
                 data-lesson-target="ag-1"
-                data-tutorial-title="Posture, Tuning &amp; Fretboard Basics"
-                data-tutorial-creator="Fretboard Foundations (YouTube Curated)"
-                data-tutorial-duration="12 mins"
-                data-tutorial-summary="Shows how to hold an acoustic guitar comfortably and tune accurately before every practice."
+                data-tutorial-title="Acoustic Guitar Lesson 1 — Absolute Beginner"
+                data-tutorial-creator="Andy Guitar (YouTube)"
+                data-tutorial-duration="Basic Level"
+                data-tutorial-summary="Absolute beginner acoustic kickstart covering posture, clean fretting, foundational open chords, and playing in time with backing tracks."
+                data-tutorial-url="https://youtu.be/vnBd5kL7ynE?si=chhSuUPz4rUR3hGO"
               >Preview Lesson 1</button>
             </div>
           </article>
@@ -497,10 +501,11 @@
                 class="btn btn-primary btn-sm"
                 data-open-tutorial
                 data-lesson-target="sd-1"
-                data-tutorial-title="Starter Feeding Ratios &amp; Peak Readiness"
-                data-tutorial-creator="Warm Hearth Kitchen (YouTube Curated)"
-                data-tutorial-duration="11 mins"
-                data-tutorial-summary="1:2:2 feeding schedule, water temperature cues, and float-test guidance."
+                data-tutorial-title="Sourdough for Beginners — Full Playlist"
+                data-tutorial-creator="Baker Bettie (YouTube)"
+                data-tutorial-duration="Basic Level"
+                data-tutorial-summary="Day-by-day guide to making a sourdough starter from scratch, understanding feeding ratios and peak readiness, autolyse, stretch-and-folds, bulk fermentation, and beginner no-knead bread."
+                data-tutorial-url="https://youtube.com/playlist?list=PL1dleLLvCiHMYifKCjNINEi7hW2W0EvHf&si=wgs2K881G26HZe65"
               >Preview Lesson 1</button>
             </div>
           </article>
@@ -814,13 +819,19 @@
         <button type="button" class="modal-close" data-close-modal="tutorialModal" aria-label="Close">&times;</button>
       </div>
       <div class="modal-body">
-        <div class="video-placeholder">
-          <div style="font-size:2.2rem;margin-bottom:0.4rem;">&#9654;</div>
-          <strong id="tutorialModalCreator">Curated YouTube Tutorial</strong>
-          <span style="font-size:0.88rem;color:rgba(255,255,255,0.8);">Video player frame ready for backend/YouTube embed integration</span>
+        <div id="tutorialVideoWrap" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin-bottom:1rem;background:#1b1b24;">
+          <iframe
+            id="tutorialVideoFrame"
+            src=""
+            title="Hobbyvio Tutorial Video"
+            style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
         </div>
-        <div style="display:flex;gap:0.5rem;margin-bottom:0.85rem;">
-          <span class="badge badge-sage">Curated Resource</span>
+        <div style="display:flex;gap:0.5rem;margin-bottom:0.85rem;flex-wrap:wrap;align-items:center;">
+          <span id="tutorialModalCreator" class="badge badge-sage">Curated YouTube Tutorial</span>
           <span id="tutorialModalDuration" class="badge badge-gold">15 mins</span>
         </div>
         <p id="tutorialModalSummary" style="margin-bottom:0;"></p>
@@ -1069,4 +1080,3 @@
   <script src="js/script.js"></script>
 </body>
 </html>
-<!-- my name is krushna -->
