@@ -711,6 +711,33 @@
     applyFilter();
   }
 
+  const HOBBY_ROADMAP_MAP = {
+    "watercolor painting": "watercolor",
+    "acoustic guitar": "guitar",
+    "sourdough baking": "sourdough",
+    "street & portrait photography": "photography",
+    "hand-built pottery": "pottery",
+    "manual pour-over coffee": "coffee"
+  };
+
+  const HOBBY_KEYWORD_FALLBACKS = [
+    ["watercolor", "watercolor"],
+    ["guitar", "guitar"],
+    ["sourdough", "sourdough"],
+    ["photography", "photography"],
+    ["pottery", "pottery"],
+    ["coffee", "coffee"],
+    ["pour-over", "coffee"]
+  ];
+
+  function getRoadmapKeyForHobby(title, explicitKey) {
+    if (explicitKey) return String(explicitKey).trim().toLowerCase();
+    const normalized = cleanText(title).toLowerCase();
+    if (HOBBY_ROADMAP_MAP[normalized]) return HOBBY_ROADMAP_MAP[normalized];
+    const match = HOBBY_KEYWORD_FALLBACKS.find(([keyword]) => normalized.includes(keyword));
+    return match ? match[1] : "watercolor";
+  }
+
   function openHobbyDetailPopup(trigger) {
     const title = trigger.getAttribute("data-title") || "Hobby Overview";
     const category = trigger.getAttribute("data-category") || "General";
@@ -718,6 +745,7 @@
     const time = trigger.getAttribute("data-time") || "3-4 hrs / week";
     const desc = trigger.getAttribute("data-desc") || "";
     const gear = trigger.getAttribute("data-gear") || "Basic starter kit";
+    const roadmapKey = getRoadmapKeyForHobby(title, trigger.getAttribute("data-roadmap"));
 
     const modalTitle = document.getElementById("hobbyModalTitle");
     const modalCat = document.getElementById("hobbyModalCategory");
@@ -726,6 +754,9 @@
     const modalDesc = document.getElementById("hobbyModalDesc");
     const modalGear = document.getElementById("hobbyModalGear");
     const modalFavBtn = document.getElementById("hobbyModalFavBtn");
+    const modalRoadmapLink =
+      document.getElementById("hobbyModalRoadmapLink") ||
+      document.querySelector("#hobbyDetailModal a[href^='learning.html']");
 
     if (modalTitle) modalTitle.textContent = title;
     if (modalCat) modalCat.textContent = category;
@@ -741,6 +772,9 @@
     if (modalFavBtn) {
       modalFavBtn.setAttribute("data-fav-hobby", title);
       syncFavoriteButtons();
+    }
+    if (modalRoadmapLink) {
+      modalRoadmapLink.href = `learning.html?hobby=${encodeURIComponent(roadmapKey)}`;
     }
     openModal("hobbyDetailModal");
   }
@@ -812,17 +846,41 @@
       });
     });
 
+    function selectRoadmapGroup(val) {
+      const normalized = String(val || "").trim().toLowerCase();
+      const valid = Array.from(roadmapSections).some(
+        (sec) => sec.getAttribute("data-roadmap-group") === normalized
+      );
+      const target = valid
+        ? normalized
+        : roadmapSections[0] && roadmapSections[0].getAttribute("data-roadmap-group");
+      if (!target) return;
+      if (selector && selector.value !== target) selector.value = target;
+      roadmapSections.forEach((sec) => {
+        sec.hidden = sec.getAttribute("data-roadmap-group") !== target;
+      });
+      refreshProgress();
+    }
+
     if (selector) {
       selector.addEventListener("change", () => {
-        const val = selector.value;
-        roadmapSections.forEach((sec) => {
-          sec.hidden = sec.getAttribute("data-roadmap-group") !== val;
-        });
-        refreshProgress();
+        selectRoadmapGroup(selector.value);
+        if (window.history && history.replaceState) {
+          const nextUrl = `${window.location.pathname}?hobby=${encodeURIComponent(selector.value)}`;
+          history.replaceState(null, "", nextUrl);
+        }
       });
     }
 
-    refreshProgress();
+    const params = new URLSearchParams(window.location.search);
+    const requestedHobby = params.get("hobby");
+    if (requestedHobby) {
+      selectRoadmapGroup(requestedHobby);
+    } else if (selector) {
+      selectRoadmapGroup(selector.value);
+    } else {
+      refreshProgress();
+    }
   }
 
   function toYouTubeEmbedUrl(url) {
