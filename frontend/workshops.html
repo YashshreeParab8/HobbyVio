@@ -58,6 +58,22 @@
   <!-- Workshops & Classes -->
   <section class="section">
     <div class="container">
+      <!-- Auto-Location 5-10 km Filter Bar -->
+      <div class="card" style="margin-bottom:1.75rem;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;">
+        <div>
+          <strong style="display:block;margin-bottom:0.15rem;">Find Workshops &amp; Stores Near You</strong>
+          <span id="nearbyStatusText" style="font-size:0.88rem;color:var(--text-secondary);">Click to detect your location automatically—no typing needed.</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;">
+          <select id="radiusSelect" style="width:auto;" aria-label="Filter radius">
+            <option value="5">Within 5 km</option>
+            <option value="10" selected>Within 10 km</option>
+            <option value="999">Show All</option>
+          </select>
+          <button type="button" id="findNearbyBtn" class="btn btn-primary btn-sm">&#128205; Use My Location</button>
+        </div>
+      </div>
+
       <div class="section-header">
         <div>
           <h2>Upcoming Workshops &amp; Classes</h2>
@@ -65,8 +81,8 @@
         </div>
       </div>
 
-      <div class="grid-3">
-        <article class="card">
+      <div id="workshopsGrid" class="grid-3">
+        <article class="card" data-geo-card data-lat="18.5074" data-lng="73.8077">
           <div>
             <div class="card-top">
               <span class="badge badge-warm">Pottery</span>
@@ -80,11 +96,15 @@
             </div>
           </div>
           <div class="card-actions">
-            <strong>&#8377;850</strong>
+            <div style="display:flex;align-items:center;gap:0.4rem;">
+              <strong>&#8377;850</strong>
+              <span class="badge badge-warm">Paid</span>
+            </div>
             <button
               type="button"
               class="btn btn-primary btn-sm"
               data-open-workshop
+              data-listing-id="1"
               data-workshop-title="Wheel-Thrown Pottery Basics"
               data-workshop-host="Meera Kulkarni (Ceramicist)"
               data-workshop-schedule="Saturday, 10:30 AM - 1:30 PM"
@@ -94,7 +114,7 @@
           </div>
         </article>
 
-        <article class="card">
+        <article class="card" data-geo-card data-lat="18.5196" data-lng="73.8415">
           <div>
             <div class="card-top">
               <span class="badge badge-sage">Painting</span>
@@ -108,11 +128,15 @@
             </div>
           </div>
           <div class="card-actions">
-            <strong>&#8377;600</strong>
+            <div style="display:flex;align-items:center;gap:0.4rem;">
+              <strong>&#8377;600</strong>
+              <span class="badge badge-warm">Paid</span>
+            </div>
             <button
               type="button"
               class="btn btn-primary btn-sm"
               data-open-workshop
+              data-listing-id="2"
               data-workshop-title="Botanical Watercolor Morning"
               data-workshop-host="Rohan Deshmukh"
               data-workshop-schedule="Sunday, 9:00 AM - 11:30 AM"
@@ -122,7 +146,7 @@
           </div>
         </article>
 
-        <article class="card">
+        <article class="card" data-geo-card data-lat="18.5308" data-lng="73.8475">
           <div>
             <div class="card-top">
               <span class="badge badge-gold">Music</span>
@@ -136,11 +160,15 @@
             </div>
           </div>
           <div class="card-actions">
-            <strong>Free</strong>
+            <div style="display:flex;align-items:center;gap:0.4rem;">
+              <strong>Free</strong>
+              <span class="badge badge-sage">Unpaid</span>
+            </div>
             <button
               type="button"
               class="btn btn-primary btn-sm"
               data-open-workshop
+              data-listing-id="3"
               data-workshop-title="Acoustic Guitar Campfire Circle"
               data-workshop-host="Aniket Joshi"
               data-workshop-schedule="Saturday, 5:00 PM - 6:30 PM"
@@ -163,8 +191,8 @@
         </div>
       </div>
 
-      <div class="grid-3">
-        <article class="card">
+      <div id="storesGrid" class="grid-3">
+        <article class="card" data-geo-card data-lat="18.5285" data-lng="73.8411">
           <div>
             <div class="card-top">
               <div class="card-icon">&#127978;</div>
@@ -190,7 +218,7 @@
           </div>
         </article>
 
-        <article class="card">
+        <article class="card" data-geo-card data-lat="18.5091" data-lng="73.8478">
           <div>
             <div class="card-top">
               <div class="card-icon">&#127926;</div>
@@ -216,7 +244,7 @@
           </div>
         </article>
 
-        <article class="card">
+        <article class="card" data-geo-card data-lat="18.5590" data-lng="73.7868">
           <div>
             <div class="card-top">
               <div class="card-icon">&#127807;</div>
@@ -321,6 +349,9 @@
             <div><strong>Schedule:</strong> <span id="workshopModalSchedule"></span></div>
             <div><strong>Venue:</strong> <span id="workshopModalLocation"></span></div>
             <div><strong>Fee:</strong> <span id="workshopModalFee"></span></div>
+            <div style="margin-top:0.65rem;">
+              <a id="workshopMapLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">&#128205; Open in Google Maps</a>
+            </div>
           </div>
           <div class="form-group">
             <label for="wsName">Your Full Name</label>
@@ -350,7 +381,8 @@
         <p><strong>Area:</strong> <span id="storeModalArea"></span></p>
         <p><strong>Hours:</strong> <span id="storeModalHours"></span></p>
         <p><strong>Specialties:</strong> <span id="storeModalSpecialty"></span></p>
-        <p style="margin-bottom:0;"><strong>Phone:</strong> <span id="storeModalContact"></span></p>
+        <p style="margin-bottom:0.85rem;"><strong>Phone:</strong> <span id="storeModalContact"></span></p>
+        <a id="storeMapLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">&#128205; Open in Google Maps</a>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-primary" data-close-modal="storeModal">Done</button>
