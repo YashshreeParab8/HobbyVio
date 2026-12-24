@@ -57,6 +57,24 @@
     }
   ];
 
+  const CHALLENGE_TASKS = {
+    "30-Day Sketchbook Habit": [
+      "Day 1: Sketch a household object using only contour lines (no erasing).",
+      "Day 2: Draw 3 different leaves or flowers using light watercolor washes.",
+      "Day 3: Practice shading a sphere, cube, and cylinder from one light source."
+    ],
+    "14-Day Clean Chord Sprint": [
+      "Drill Em ↔ G switches for 1 minute at 75 BPM.",
+      "Drill C ↔ D switches for 1 minute with zero muted strings.",
+      "Record a 30-second audio clip of your cleanest 4-chord loop."
+    ],
+    "Weekend Artisan Bake-Off": [
+      "Feed your starter at a 1:2:2 ratio and mark peak rise time.",
+      "Complete 4 sets of stretch-and-folds spaced 30 minutes apart.",
+      "Score the dough, bake in a preheated Dutch oven, and log crumb notes."
+    ]
+  };
+
   function cleanText(value) {
     return String(value == null ? "" : value).replace(/\s+/g, " ").trim();
   }
@@ -74,6 +92,7 @@
       favorites: [],
       completedLessons: [],
       joinedChallenges: [],
+      challengeTasks: {},
       points: 0,
       milestones: {},
       surveyDone: false,
@@ -88,6 +107,7 @@
       favorites: Array.isArray(p.favorites) ? p.favorites : base.favorites,
       completedLessons: Array.isArray(p.completedLessons) ? p.completedLessons : base.completedLessons,
       joinedChallenges: Array.isArray(p.joinedChallenges) ? p.joinedChallenges : base.joinedChallenges,
+      challengeTasks: p.challengeTasks && typeof p.challengeTasks === "object" && !Array.isArray(p.challengeTasks) ? p.challengeTasks : {},
       points: Number.isFinite(p.points) && p.points >= 0 ? p.points : 0,
       milestones: p.milestones && typeof p.milestones === "object" && !Array.isArray(p.milestones) ? p.milestones : {},
       surveyDone: p.surveyDone === true,
@@ -1145,25 +1165,97 @@
     document.getElementById("challengeModalDuration").textContent = duration;
     document.getElementById("challengeModalRules").textContent = rules;
 
+    // Render interactive checklist
+    const checklistEl = document.getElementById("challengeChecklist");
+    const proofInput = document.getElementById("challengeProofInput");
+    if (proofInput) proofInput.value = "";
+
+    if (checklistEl) {
+      if (!appState.challengeTasks) appState.challengeTasks = {};
+      const savedTasks = appState.challengeTasks[title] || [];
+      const tasks = CHALLENGE_TASKS[title] || [
+        "Complete one 15-minute focused practice session.",
+        "Note one thing you improved today.",
+        "Log your milestone below to earn +25 points."
+      ];
+
+      checklistEl.innerHTML = tasks
+        .map((task, idx) => {
+          const isChecked = savedTasks.includes(idx);
+          return `
+            <label class="checkbox-item" style="align-items:flex-start;">
+              <input type="checkbox" data-challenge-task="${idx}" ${isChecked ? "checked" : ""} style="margin-top:0.2rem;" />
+              <span style="${isChecked ? "text-decoration:line-through;color:var(--text-muted);" : ""}">${escapeHtml(task)}</span>
+            </label>`;
+        })
+        .join("");
+
+      checklistEl.querySelectorAll("[data-challenge-task]").forEach((cb) => {
+        cb.addEventListener("change", () => {
+          const idx = Number(cb.getAttribute("data-challenge-task"));
+          if (!appState.challengeTasks[title]) appState.challengeTasks[title] = [];
+          const list = appState.challengeTasks[title];
+          if (cb.checked && !list.includes(idx)) list.push(idx);
+          if (!cb.checked) appState.challengeTasks[title] = list.filter((i) => i !== idx);
+          saveState(appState);
+
+          const span = cb.nextElementSibling;
+          if (span) {
+            span.style.textDecoration = cb.checked ? "line-through" : "none";
+            span.style.color = cb.checked ? "var(--text-muted)" : "";
+          }
+
+          // If user unchecks ALL tasks, reset today's milestone state so the button goes back
+          if (appState.challengeTasks[title].length === 0 && appState.milestones[title] === today()) {
+            delete appState.milestones[title];
+            saveState(appState);
+            const joinBtnEl = document.getElementById("joinChallengeBtn");
+            if (joinBtnEl) {
+              joinBtnEl.textContent = appState.joinedChallenges.includes(title)
+                ? "Joined (Log Milestone +25 pts)"
+                : "Join Challenge";
+            }
+          }
+        });
+      });
+    }
+
     const joinBtn = document.getElementById("joinChallengeBtn");
     const joined = appState.joinedChallenges.includes(title);
     const loggedToday = appState.milestones[title] === today();
-    joinBtn.textContent = !joined ? "Join Challenge" : loggedToday ? "Milestone logged today ✓" : "Joined (Log Milestone +25 pts)";
+    joinBtn.textContent = !joined
+      ? "Join Challenge"
+      : loggedToday
+      ? "Milestone logged today ✓"
+      : "Joined (Log Milestone +25 pts)";
 
     joinBtn.onclick = function () {
       if (!requireLogin("join challenges")) return;
+      const note = proofInput ? cleanText(proofInput.value) : "";
+
       if (!appState.joinedChallenges.includes(title)) {
         appState.joinedChallenges.push(title);
         appState.points += 50;
-        showToast("Joined \"" + title + "\"! +50 bonus points.", "gold");
+        showToast(
+          note
+            ? `Joined "${title}" — logged: "${note}" (+50 pts)`
+            : `Joined "${title}"! +50 bonus points.`,
+          "gold"
+        );
       } else if (appState.milestones[title] === today()) {
         showToast("You already logged a milestone today. Come back tomorrow!", "warm");
         return;
       } else {
         appState.milestones[title] = today();
         appState.points += 25;
-        showToast("Progress logged for \"" + title + "\"! +25 points.", "gold");
+        showToast(
+          note
+            ? `Milestone logged: "${note}" (+25 pts)`
+            : `Progress logged for "${title}"! +25 points.`,
+          "gold"
+        );
       }
+      if (proofInput) proofInput.value = "";
       saveState(appState);
       updateAuthUI();
       renderProfileBadges();
@@ -1756,7 +1848,7 @@
           scheduleInfo: isStore ? "10:00 AM - 8:30 PM" : "Upcoming",
           feeOrContact: isStore ? "Contact Venue" : "Free / Contact Venue",
           seatsLeft: isStore ? 0 : 10,
-          hobbyId: 1,
+          hobbyId: 2,
           isActive: status !== "Draft"
         };
       } else if (tableId === "adminFeedbackTable") {
