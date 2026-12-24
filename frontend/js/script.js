@@ -162,6 +162,7 @@
   let refreshLearningUI = function () {};
   let currentWorkshopTrigger = null;
   let lastFocused = null;
+  let userCoords = null;
 
   function isAdmin() {
     return !!(appState.user && appState.user.role === "admin");
@@ -959,6 +960,178 @@
   }
 
   /* ------------------------------------------------------------------------
+5.5 Nearby Workshops & Stores (Auto-Geolocation + 5–10 km Haversine Filter)
+     ------------------------------------------------------------------------ */
+  function haversineKm(lat1, lon1, lat2, lon2) {
+    const R = 6371; // Earth radius in km
+    const toRad = (deg) => (deg * Math.PI) / 180;
+    const dLat = toRad(lat2 - lat1);
+    const dLon = toRad(lon2 - lon1);
+    const a =
+      Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+      Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return R * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+  }
+
+  function buildDirectionsUrl(destLat, destLng, label) {
+    const dest = destLat && destLng ? `${destLat},${destLng}` : encodeURIComponent(label);
+    if (userCoords) {
+      return `https://www.google.com/maps/dir/?api=1&origin=${userCoords.lat},${userCoords.lng}&destination=${dest}&travelmode=driving`;
+    }
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(label)}`;
+  }
+
+  function applyRadiusFilter() {
+    if (!userCoords) return;
+    const radiusEl = document.getElementById("radiusSelect");
+    const maxKm = radiusEl ? Number(radiusEl.value) : 10;
+    const statusEl = document.getElementById("nearbyStatusText");
+
+    let shown = 0;
+    document.querySelectorAll("[data-geo-card]").forEach((card) => {
+      const lat = parseFloat(card.getAttribute("data-lat"));
+      const lng = parseFloat(card.getAttribute("data-lng"));
+      if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
+
+      const km = haversineKm(userCoords.lat, userCoords.lng, lat, lng);
+      const inRange = km <= maxKm;
+      card.style.display = inRange ? "flex" : "none";
+      if (inRange) shown++;
+
+      let distBadge = card.querySelector(".distance-badge");
+      if (!distBadge) {
+        distBadge = document.createElement("span");
+        distBadge.className = "badge badge-sage distance-badge";
+        const top = card.querySelector(".card-top");
+        if (top) top.appendChild(distBadge);
+      }
+      distBadge.textContent = `${km.toFixed(1)} km away`;
+    });
+
+    if (statusEl) {
+      if (shown === 0 && userCoords) {
+        const searchUrl = `https://www.google.com/maps/search/art+and+craft+stores+workshops/@${userCoords.lat},${userCoords.lng},13z`;
+        statusEl.innerHTML = `No Hobbyvio-listed venues found within ${maxKm} km. <a href="${searchUrl}" target="_blank" rel="noopener noreferrer" style="font-weight:600;text-decoration:underline;">Search nearby on Google Maps &rarr;</a>`;
+      } else {
+        statusEl.textContent = `Showing ${shown} venue${shown === 1 ? "" : "s"} within ${maxKm === 999 ? "all areas" : maxKm + " km"} of your location.`;
+      }
+    }
+  }
+
+  function initNearbyFilter() {
+    const btn = document.getElementById("findNearbyBtn");
+    const radiusEl = document.getElementById("radiusSelect");
+    const statusEl = document.getElementById("nearbyStatusText");
+    if (!btn) return;
+
+    btn.addEventListener("click", () => {
+      if (!navigator.geolocation) {
+        if (statusEl) statusEl.textContent = "Geolocation is not supported by this browser.";
+        return;
+      }
+      if (statusEl) statusEl.textContent = "Detecting your location...";
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          userCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+          applyRadiusFilter();
+          showToast("Filtered workshops & stores near your location!");
+        },
+        () => {
+          if (statusEl) statusEl.textContent = "Location access denied. Please allow location permission in your browser.";
+          showToast("Location permission denied.", "warm");
+        }
+      );
+    });
+
+    if (radiusEl) radiusEl.addEventListener("change", applyRadiusFilter);
+  }
+
+  async function loadDynamicWorkshopsAndStores() {
+    const workshopsGrid = document.getElementById("workshopsGrid");
+    const storesGrid = document.getElementById("storesGrid");
+    if (!workshopsGrid && !storesGrid) return;
+
+    try {
+      const res = await fetch(`${API_BASE}/workshops`);
+      if (!res.ok) return;
+      const listings = await res.json();
+
+      // Track titles already shown in hardcoded HTML so we don't duplicate them
+      const existingTitles = new Set(
+        Array.from(document.querySelectorAll("[data-workshop-title], [data-store-name]"))
+          .map((el) => (el.getAttribute("data-workshop-title") || el.getAttribute("data-store-name") || "").trim().toLowerCase())
+      );
+
+      listings.forEach((item) => {
+        const title = cleanText(item.title);
+        if (!title || existingTitles.has(title.toLowerCase()) || item.isActive === false) return;
+
+        const isStore = String(item.listingType || "").toLowerCase().includes("store");
+        const location = cleanText(item.addressOrLocation || "Pune");
+        const schedule = cleanText(item.scheduleInfo || "Upcoming");
+        const fee = cleanText(item.feeOrContact || "Check details");
+
+        const card = document.createElement("article");
+        card.className = "card";
+
+        if (isStore && storesGrid) {
+          card.innerHTML = `
+            <div>
+              <div class="card-top">
+                <div class="card-icon">&#127978;</div>
+                <span class="badge badge-sage">Local Store</span>
+              </div>
+              <h3>${escapeHtml(title)}</h3>
+              <p>Newly added local hobby supply store from the database.</p>
+              <div class="card-meta"><span>${escapeHtml(location)}</span></div>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn btn-outline btn-sm btn-block"
+                data-open-store
+                data-store-name="${escapeHtml(title)}"
+                data-store-area="${escapeHtml(location)}"
+                data-store-hours="${escapeHtml(schedule)}"
+                data-store-specialty="Hobby &amp; Craft Supplies"
+                data-store-contact="${escapeHtml(fee)}"
+              >Store Details &amp; Contact</button>
+            </div>`;
+          storesGrid.appendChild(card);
+        } else if (workshopsGrid) {
+          const seatsText = item.seatsLeft != null ? `${item.seatsLeft} Seats Left` : "Open";
+          card.innerHTML = `
+            <div>
+              <div class="card-top">
+                <span class="badge badge-warm">Workshop</span>
+                <span class="badge badge-neutral">${escapeHtml(seatsText)}</span>
+              </div>
+              <h3>${escapeHtml(title)}</h3>
+              <p>Newly added community workshop managed via the Admin Dashboard.</p>
+              <div class="card-meta"><span>${escapeHtml(schedule)}</span><span>• ${escapeHtml(location)}</span></div>
+            </div>
+            <div class="card-actions">
+              <strong>${escapeHtml(fee)}</strong>
+              <button type="button" class="btn btn-primary btn-sm"
+                data-open-workshop
+                data-listing-id="${escapeHtml(item.listingId || "")}"
+                data-workshop-title="${escapeHtml(title)}"
+                data-workshop-host="Hobbyvio Mentor"
+                data-workshop-schedule="${escapeHtml(schedule)}"
+                data-workshop-location="${escapeHtml(location)}"
+                data-workshop-fee="${escapeHtml(fee)}"
+              >Reserve Seat</button>
+            </div>`;
+          workshopsGrid.appendChild(card);
+        }
+      });
+
+      updateSeatBadges();
+    } catch (err) {
+      console.warn("Could not load dynamic workshops from backend:", err);
+    }
+  }
+
+  /* ------------------------------------------------------------------------
 6. Challenges, Workshops, Stores, Surveys & Reviews
      ------------------------------------------------------------------------ */
   function openChallengePopup(trigger) {
@@ -1055,6 +1228,16 @@
     document.getElementById("workshopModalLocation").textContent = location;
     document.getElementById("workshopModalFee").textContent = fee;
 
+    const wsCard = trigger.closest("[data-geo-card]");
+    const wsMapLink = document.getElementById("workshopMapLink");
+    if (wsMapLink) {
+      wsMapLink.href = buildDirectionsUrl(
+        wsCard ? wsCard.getAttribute("data-lat") : "",
+        wsCard ? wsCard.getAttribute("data-lng") : "",
+        location
+      );
+    }
+
     const hiddenTitle = document.getElementById("workshopFormTarget");
     if (hiddenTitle) hiddenTitle.value = title;
 
@@ -1078,6 +1261,16 @@
     document.getElementById("storeModalHours").textContent = hours;
     document.getElementById("storeModalSpecialty").textContent = specialty;
     document.getElementById("storeModalContact").textContent = contact;
+
+    const stCard = trigger.closest("[data-geo-card]");
+    const stMapLink = document.getElementById("storeMapLink");
+    if (stMapLink) {
+      stMapLink.href = buildDirectionsUrl(
+        stCard ? stCard.getAttribute("data-lat") : "",
+        stCard ? stCard.getAttribute("data-lng") : "",
+        `${name}, ${area}`
+      );
+    }
 
     openModal("storeModal");
   }
@@ -1554,7 +1747,18 @@
         payload = { lessonTitle: title, description: category, durationMinutes: 15, pointsReward: 20 };
       } else if (tableId === "adminListingsTable") {
         endpoint = "workshops-stores";
-        payload = { title, listingType: "Workshop", addressOrLocation: category, isActive: status !== "Draft" };
+        const isStore = category.toLowerCase().includes("store");
+        payload = {
+          title,
+          description: category,
+          listingType: isStore ? "Store" : "Workshop",
+          addressOrLocation: category,
+          scheduleInfo: isStore ? "10:00 AM - 8:30 PM" : "Upcoming",
+          feeOrContact: isStore ? "Contact Venue" : "Free / Contact Venue",
+          seatsLeft: isStore ? 0 : 10,
+          hobbyId: 1,
+          isActive: status !== "Draft"
+        };
       } else if (tableId === "adminFeedbackTable") {
         endpoint = "reviews";
         payload = {
@@ -1780,6 +1984,8 @@
     initAuthForms();
     initHobbyFilters();
     initLearningTracker();
+    initNearbyFilter();
+    loadDynamicWorkshopsAndStores();
     initModule4Forms();
     initProfileEdit();
     initTabs();
