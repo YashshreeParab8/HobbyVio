@@ -235,7 +235,17 @@
           <span id="challengeModalDuration" class="badge badge-sage">Duration</span>
         </div>
         <h4 style="font-size:1rem;margin-bottom:0.4rem;">How It Works</h4>
-        <p id="challengeModalRules" style="margin-bottom:0;"></p>
+        <p id="challengeModalRules"></p>
+
+        <!-- Mini Daily Checklist -->
+        <h4 style="font-size:0.95rem;margin-bottom:0.45rem;">Action Checklist</h4>
+        <div id="challengeChecklist" style="display:flex;flex-direction:column;gap:0.45rem;margin-bottom:1rem;background:var(--bg-subtle);padding:0.75rem;border-radius:var(--radius-sm);"></div>
+
+        <!-- Optional Proof / Practice Note -->
+        <div class="form-group" style="margin-bottom:0;">
+          <label for="challengeProofInput">What did you practice or finish today? (Optional)</label>
+          <input type="text" id="challengeProofInput" placeholder="e.g., Completed today's practice session for 15 mins" maxlength="120" />
+        </div>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-outline" data-close-modal="challengeModal">Close</button>
